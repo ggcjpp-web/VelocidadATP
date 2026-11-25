@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.49 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.50 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -298,8 +298,8 @@ body.mode-imu .imuLive .imuPkStatus{font-size:11px;margin:6px 0}
 .navDepthState{position:absolute;bottom:24px;right:11px;z-index:5;font-size:9px;font-weight:950;letter-spacing:.09em;color:#bddbd8;background:rgba(6,21,24,.87);padding:10px 9px;border-radius:11px;border:1px solid #244649;max-width:35%;text-align:right}
 .navSign{position:absolute;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;width:92px;max-width:30%;pointer-events:none;transform-origin:center center}
 .navSign[hidden]{display:none!important}
-.navSignStart{right:2%;top:104px}
-.navSignEnd{right:2%;top:190px}
+.navSignStart{left:1%;top:130px}
+.navSignEnd{right:2%;top:130px}
 .navTriangle{position:relative;display:grid;place-items:center;isolation:isolate;width:70px;height:67px;clip-path:polygon(50% 0%,100% 94%,0% 94%);background:#f8b521;filter:drop-shadow(0 5px 7px #0006)}
 .navTriangle::before{content:'';position:absolute;inset:6px 6px 7px;clip-path:polygon(50% 0%,100% 94%,0% 94%);background:#101b1c;z-index:-1}
 .navTriangle::after{content:'';position:absolute;inset:11px 12px 13px;clip-path:polygon(50% 0%,100% 94%,0% 94%);background:#f8b521;z-index:-1}
@@ -323,6 +323,42 @@ body.mode-imu .imuLive .imuPkStatus{font-size:11px;margin:6px 0}
 #recoveryNotice{margin-top:9px;margin-bottom:0}
 body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navDepthScene{height:270px}.navDepthTarget span{font-size:18px}.navPkChip{min-width:77px;padding:6px 7px}#navPkValue{font-size:13px}.navSign{width:76px}.navTriangle{width:60px;height:59px}.navSquare{width:50px;height:50px}.navTimerBox{gap:5px}#navMainTimer{font-size:37px}.navTimersRight{min-width:96px}.navTimersRight strong{font-size:15px}}
+
+/* V7.50 · Una sola zona de avisos, tres posiciones fijas en el borde derecho. */
+#navCard{background:#0b1517;padding:11px 12px;border-color:#234346}
+.navDepthScene{height:306px;background:radial-gradient(ellipse at 50% 70%,#142d30 0%,#0a181b 56%,#081114 95%)}
+.navDepthScene::before{opacity:.14}
+.navDepthGlow{opacity:.2}.navRail{opacity:.46}.navSleeperField{opacity:.19}
+.navDepthTarget{left:28%;min-width:0;max-width:47%;padding:6px 9px;background:#152b2d;color:#c0e3e0;border:1px solid #315455;border-radius:10px;box-shadow:none!important;z-index:3}
+.navDepthTarget small{font-size:8px;letter-spacing:.04em;color:#92afad}
+.navDepthTarget span{font-size:13px;font-weight:850;line-height:1.12}
+.navDepthOrigin{max-width:46%;left:9px;bottom:18px;padding:6px 9px;opacity:.83}
+.navDepthOrigin span{font-size:13px}.navDepthOrigin small{font-size:8px}
+.navDepthState{display:none!important}
+.navPkChip{right:auto;left:8px;top:8px;padding:5px 7px;min-width:0;border-radius:9px;opacity:.72}
+#navPkValue{font-size:12px}#navPkMode{font-size:8px}
+.navSign{right:7px!important;left:auto!important;width:52%!important;max-width:52%!important;transform-origin:right center;gap:3px;align-items:flex-end;transition:opacity .3s linear,transform .3s linear;z-index:5}
+.navSignStart{top:66px}.navSignEnd{top:230px}
+.navSign .navTriangle{width:43px;height:42px;clip-path:polygon(50% 0,100% 94%,0 94%)}
+.navSign .navTriangle::before{inset:3px 3px 4px}.navSign .navTriangle::after{inset:7px 7px 8px}
+.navSign .navTriangle strong{font-size:13px;top:8px}
+.navSign>span{font-size:10px;max-width:98%;white-space:normal;line-height:1.2;text-align:right;padding:3px 5px}
+.navSignEnd .navSquare{width:46px;height:46px;border:3px solid #a8efc7;background:#35bc79}
+.navSignEnd .navSquare strong{font-size:14px}
+#navNotice{position:absolute!important;right:8px;left:auto;top:139px;z-index:8;display:none!important;align-items:center;gap:7px;width:55%;max-width:55%;min-height:74px;max-height:90px;overflow:hidden;margin:0;padding:9px 8px;background:rgba(51,40,14,.96);border:2px solid #eab93b;border-radius:13px;box-shadow:0 0 17px #bd8c2540;color:#fff7df}
+#navNotice.show{display:flex!important}
+#navNoticeIcon{font-size:25px;color:#ffcc36;flex:0 0 24px;line-height:1}
+#navNoticeText{font-size:13px;line-height:1.12;font-weight:950;overflow-wrap:anywhere}
+#navNoticeMeta{font-size:12px;line-height:1.15;margin-top:5px;font-weight:950;color:#ffe194;overflow-wrap:anywhere}
+.navNoticeCopy{flex:1;min-width:0}
+.navTimerBox{padding:11px 2px 3px;align-items:flex-end}
+#navMainTimer{font-size:clamp(42px,10vw,58px)}
+.navTimersRight{min-width:104px}.navTimersRight strong{font-size:17px}
+#imuBellotoCutBtn[hidden]{display:none!important}
+#imuLive>.imuQuickBar .imuQuickMsg{display:none!important}
+#navTrackTrain{display:none!important}
+@media(max-width:380px){.navDepthScene{height:296px}.navSign{width:55%!important;max-width:55%!important}#navNotice{width:57%;max-width:57%;top:139px}.navDepthTarget span{font-size:12px}}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -339,7 +375,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.49</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.50</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -389,6 +425,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <div class="navSquare"><strong>FIN</strong></div>
               <span id="navSignEndLabel">FIN</span>
             </div>
+            <div id="navNotice" role="status" aria-live="polite"><span id="navNoticeIcon">⚠</span><div class="navNoticeCopy"><div id="navNoticeText"></div><div id="navNoticeMeta"></div></div></div>
             <div class="navDepthOrigin"><small>ESTACIÓN ACTUAL</small><span id="navFrom">—</span></div>
             <div id="navDepthState" class="navDepthState">EN SERVICIO</div>
             <div class="navProgressShell" aria-hidden="true"><div id="navProgressFill"></div></div>
@@ -396,8 +433,6 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
           <div id="navNext" class="navNext">Recorrido pendiente</div>
           <div class="navTimerBox"><div><div id="navTimerTitle" class="navTimerTitle">TIEMPO DE VIAJE</div><div id="navMainTimer">00:00.0</div></div><div class="navTimersRight"><span id="navSecondaryLabel">TRAMO ACTUAL</span><strong id="navSecondaryTimer">00:00.0</strong><span id="navTertiaryLabel" style="margin-top:9px">ÚLTIMA DETENCIÓN</span><strong id="navTotalTimer">--:--</strong></div></div>
           <div id="navEstimate" aria-hidden="true"></div>
-          <div id="recoveryNotice" class="recoveryNotice" role="status" aria-live="polite"></div>
-          <div id="navNotice" role="status" aria-live="polite"><span id="navNoticeIcon">⚠️</span><div><div id="navNoticeText"></div><div id="navNoticeMeta"></div></div></div>
           <div class="navControls"><button id="navTableToggle" type="button" aria-expanded="false">VER ESTACIONES ▾</button></div>
         </section>
         <div id="imuState" class="imuState">ESPERANDO SALIDA</div>
@@ -420,6 +455,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
         <div class="liveNavigation"><button id="imuNextServiceBtn" class="primary" style="display:none">SIGUIENTE SERVICIO</button></div>
         <details id="advancedTools"><summary>Herramientas y pruebas <span>▾</span></summary>
           <div class="advancedContent">
+            <div id="recoveryNotice" class="recoveryNotice" role="status" aria-live="polite"></div>
             <div id="imuSignal" class="imuSignal">IMU: esperando calibración</div>
             <div id="imuCalLive" class="imuCalLive"></div>
             <div id="validationPanel" class="validationPanel">
@@ -485,7 +521,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <div id="voicePkTriggerOptions" style="display:none;margin-top:10px">
                 <div class="voiceField wide"><label>REFERENCIA PK GUARDADA (OPCIONAL)</label><select id="voicePkCatalogSelect"><option value="">Seleccionar referencia…</option></select></div>
                 <div class="voiceGrid" style="margin-top:9px">
-                  <div class="voiceField"><label>PK DE ACTIVACIÓN</label><input id="voiceTargetPk" maxlength="10" placeholder="Ej. 05+13"></div>
+                  <div class="voiceField"><label>PK DE ACTIVACIÓN</label><input id="voiceTargetPk" maxlength="10" placeholder="Ej. 05/13"></div>
                   <div class="voiceField"><label>ANTICIPACIÓN</label><select id="voicePkLeadMode"><option value="meters">Metros antes</option><option value="seconds">Segundos antes</option><option value="hybrid">Estación cercana o 1 km antes</option><option value="cross">Al paso por PK</option></select></div>
                   <div class="voiceField wide" id="voicePkLeadValueField"><label id="voicePkLeadValueLabel">ANTICIPACIÓN (m)</label><input id="voicePkLeadValue" type="number" min="0" max="3000" step="1" value="200"></div>
                 </div>
@@ -496,7 +532,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
                 <input id="voiceUseSpeed" type="checkbox" hidden>
                 <div class="voiceField"><label>VELOCIDAD (km/h)</label><input id="voiceSpeed" type="number" min="0" max="160" step="1" placeholder="Ej. 30"></div>
                 <input id="voiceUsePk" type="checkbox" hidden>
-                <div id="voicePkFields" class="voiceField wide"><label>PK DESDE / HASTA</label><div class="voicePkPair"><input id="voicePkStart" maxlength="10" placeholder="05+13"><input id="voicePkEnd" maxlength="10" placeholder="05+10"></div></div>
+                <div id="voicePkFields" class="voiceField wide"><label>PK DESDE / HASTA</label><div class="voicePkPair"><input id="voicePkStart" maxlength="10" placeholder="05/13"><input id="voicePkEnd" maxlength="10" placeholder="05/10"></div></div>
               </div>
               <details class="voiceExtras" style="margin-top:10px"><summary>Repetición y retraso</summary>
                 <div class="voiceGrid" style="margin-top:8px">
@@ -2393,6 +2429,7 @@ function normalizePk(v){
   let s=String(v||'').trim().replace(/[+.,/]/g,'-').replace(/[–—]/g,'-').replace(/\s*\-\s*/g,'-').replace(/\s+/g,'');
   s=s.replace(/-+/g,'-').replace(/^-|-$/g,'');return s;
 }
+function pkForScreen(v){return normalizePk(v).replace('-', '/');}
 function validPk(v){return /^\d{1,3}(?:-\d{1,3})?$/.test(normalizePk(v));}
 function pkSpeech(v){
   const p=normalizePk(v).split('-'),km=String(parseInt(p[0]||'0',10));
@@ -2414,7 +2451,7 @@ function pkScalarLabel(s){
   if(!Number.isFinite(s))return '--';
   const km=clamp(Math.floor(s),0,42),max=Number(PK_OBSERVED_POSTS[km])||20;
   let post=clamp(Math.round((s-km)*(max+1)),0,max);
-  return `${String(km).padStart(2,'0')}+${String(post).padStart(2,'0')}`;
+  return `${String(km).padStart(2,'0')}/${String(post).padStart(2,'0')}`;
 }
 function pkStationGeometry(via=gpsCurrentVia()){
   const pts=[];
@@ -2557,7 +2594,7 @@ function pkPopulateReferenceOptions(){
   voicePkCatalogSelect.innerHTML='<option value="">Seleccionar referencia registrada…</option>'+items.map((r,i)=>{
     const via=r[2]==='A'?'Ambas':r[2]==='1'?'Vía 1':r[2]==='2'?'Vía 2':'S/V';
     const note=r[5]?' · REVISAR':'';
-    return `<option value="${i}">${escHtml(r[0]+' · '+r[1]+' · '+via+note)}</option>`;
+    return `<option value="${i}">${escHtml(pkForScreen(r[0])+' · '+r[1]+' · '+via+note)}</option>`;
   }).join('');
 }
 function voiceSyncTriggerUi(){
@@ -2675,7 +2712,7 @@ function renderVoiceBar(){
 function voiceAlertWhereLabel(a){
   if(a.triggerMode==='pk'){
     const when=a.leadMode==='cross'?'al paso':a.leadMode==='hybrid'?'estación cercana / 1 km aprox.':`${a.leadValue||0} ${a.leadMode==='seconds'?'s':'m'} antes`;
-    return `PK ${normalizePk(a.triggerPk).replace('-', '+')} (${when}; estimado)`;
+    return `PK ${pkForScreen(a.triggerPk)} (${when}; estimado)`;
   }
   if(a.via==='both'&&a.segmentKey){const seg=voiceSegmentFromKey(a.segmentKey);if(seg)return `tramo ${seg.label}`;}
   return `al salir de ${a.location||'--'}`;
@@ -2687,11 +2724,11 @@ function renderVoiceList(){
   const active=alerts.filter(a=>a.enabled!==false).length;
   voiceListCount.textContent=`MENSAJES · ${active}/${alerts.length}`;
   voiceList.innerHTML=visible.length?visible.map(a=>{
-    const p1=a.usePk?normalizePk(a.pkStart).replace('-', '+'):'';
-    const p2=a.usePk?normalizePk(a.pkEnd).replace('-', '+'):'';
+    const p1=a.usePk?pkForScreen(a.pkStart):'';
+    const p2=a.usePk?pkForScreen(a.pkEnd):'';
     const title=a.bulletin?`Prevención a ${escHtml(a.speed)} · ${escHtml(p1)}${p2?' → '+escHtml(p2):''}`:
       escHtml((a.preset==='Personalizado'?a.customText:a.preset)||'Mensaje');
-    const shortMeta=`${a.via==='via1'?'V1':a.via==='via2'?'V2':'Ambas'} · ${a.triggerMode==='pk'?'PK '+normalizePk(a.triggerPk).replace('-', '+'):'Salida '+(a.location||'tramo')}${a.cargoOnly?' · Solo carga':''}`;
+    const shortMeta=`${a.via==='via1'?'V1':a.via==='via2'?'V2':'Ambas'} · ${a.triggerMode==='pk'?'PK '+pkForScreen(a.triggerPk):'Salida '+(a.location||'tramo')}${a.cargoOnly?' · Solo carga':''}`;
     return `<div class="voiceItem ${a.enabled===false?'isOff':''}">
       <label class="voiceEnabled" aria-label="Activar aviso"><input type="checkbox" data-v-enable="${escHtml(a.id)}" ${a.enabled===false?'':'checked'}></label>
       <div class="voiceItemContent"><div class="voiceItemText">${title}</div><div class="voiceItemMeta">${escHtml(shortMeta)}</div></div>
@@ -2739,8 +2776,8 @@ function voiceResetForm(){
 function voiceEdit(id){
   if(!voiceCanEdit())return;const a=voiceAlerts().find(x=>x.id===id);if(!a)return;voiceEditingId=id;voiceSelectedPreset=a.preset||'Personalizado';voiceText.value=a.customText||'';voiceDirection.value=a.via||'both';voicePopulateLocations();
   let loc=a.location||voiceLocation.value;if(voiceDirection.value==='both')loc=a.segmentKey||voiceLegacySegmentKey(a.location)||voiceLocation.value;if(loc&&[...voiceLocation.options].some(o=>o.value===loc))voiceLocation.value=loc;
-  voiceTriggerMode.value=a.triggerMode==='pk'?'pk':'departure';voiceTargetPk.value=a.triggerPk?normalizePk(a.triggerPk).replace('-', '+'):'';voicePkCatalogSelect.value='';voicePkLeadMode.value=a.leadMode||'meters';voicePkLeadValue.value=String(a.leadValue??200);voiceSyncTriggerUi();
-  voiceSpeed.value=a.useSpeed?a.speed||'':'';voicePkStart.value=a.usePk?normalizePk(a.pkStart||''):'';voicePkEnd.value=a.usePk?normalizePk(a.pkEnd||''):'';voiceDelay.value=String(Math.round((a.delayMs||0)/1000));voiceTimes.value=String(a.repeatCount||1);voiceSaveBtn.textContent='ACTUALIZAR MENSAJE';voiceCancelEditBtn.style.display='inline-block';renderVoicePresets();voiceCustomField.style.display=voiceSelectedPreset==='Personalizado'?'flex':'none';syncVoiceOptionalUi();showVoiceEditor(true);
+  voiceTriggerMode.value=a.triggerMode==='pk'?'pk':'departure';voiceTargetPk.value=a.triggerPk?pkForScreen(a.triggerPk):'';voicePkCatalogSelect.value='';voicePkLeadMode.value=a.leadMode||'meters';voicePkLeadValue.value=String(a.leadValue??200);voiceSyncTriggerUi();
+  voiceSpeed.value=a.useSpeed?a.speed||'':'';voicePkStart.value=a.usePk?pkForScreen(a.pkStart||''):'';voicePkEnd.value=a.usePk?pkForScreen(a.pkEnd||''):'';voiceDelay.value=String(Math.round((a.delayMs||0)/1000));voiceTimes.value=String(a.repeatCount||1);voiceSaveBtn.textContent='ACTUALIZAR MENSAJE';voiceCancelEditBtn.style.display='inline-block';renderVoicePresets();voiceCustomField.style.display=voiceSelectedPreset==='Personalizado'?'flex':'none';syncVoiceOptionalUi();showVoiceEditor(true);
 }
 function voiceDelete(id){if(!voiceCanEdit())return;const arr=voiceAlerts(),i=arr.findIndex(x=>x.id===id);if(i<0)return;arr.splice(i,1);saveVoiceSettings();if(voiceEditingId===id)voiceResetForm();renderVoiceBar();renderVoiceList();}
 function voiceSave(){
@@ -2748,9 +2785,9 @@ function voiceSave(){
   const custom=(voiceText.value||'').trim(),delaySec=Number(voiceDelay.value||0),repeatCount=parseInt(voiceTimes.value||'1',10),speed=String(voiceSpeed.value||'').trim(),pkStart=normalizePk(voicePkStart.value),pkEnd=normalizePk(voicePkEnd.value),via=voiceDirection.value;
   if(voiceSelectedPreset==='Personalizado'&&!custom){voiceLock.textContent='Escribe el mensaje personalizado.';return;}
   if(speed&&!Number.isFinite(Number(speed.replace(',','.')))){voiceLock.textContent='Ingresa una velocidad válida.';return;}
-  if(pkStart&&!validPk(pkStart)){voiceLock.textContent='Usa el PK como 07-13: kilómetro 7, poste 13.';return;}
+  if(pkStart&&!validPk(pkStart)){voiceLock.textContent='Usa el PK como 07/13: kilómetro 7, poste 13.';return;}
   if(pkEnd&&!pkStart){voiceLock.textContent='Ingresa primero el PK de inicio.';return;}
-  if(pkEnd&&!validPk(pkEnd)){voiceLock.textContent='Usa el PK final como 07-19.';return;}
+  if(pkEnd&&!validPk(pkEnd)){voiceLock.textContent='Usa el PK final como 07/19.';return;}
   if(!Number.isFinite(delaySec)||delaySec<0||delaySec>1800){voiceLock.textContent='El retraso debe estar entre 0 y 1800 segundos.';return;}
   if(!Number.isInteger(repeatCount)||repeatCount<1||repeatCount>10){voiceLock.textContent='La repetición debe estar entre 1 y 10 veces.';return;}
   const triggerMode=voiceTriggerMode.value==='pk'?'pk':'departure',triggerPk=normalizePk(voiceTargetPk.value),leadMode=voicePkLeadMode.value,leadValue=Number(voicePkLeadValue.value);
@@ -2784,15 +2821,24 @@ function scheduleVoiceEvent(location,eventAt=Date.now()){
   if(!imuOnlyTrip||voiceSettings?.enabled===false)return;const trip=imuOnlyTrip,now=Date.now();for(const a of voiceAlerts()){if(a.triggerMode==='pk'||!voiceEligible(a,trip)||!voiceMatchesDeparture(a,trip,location))continue;const due=eventAt+(a.delayMs||0),wait=Math.max(0,due-now),id=++voiceTimerSeq;const timer=setTimeout(()=>{voiceTimers.delete(id);if(imuOnlyTrip&&imuOnlyTrip.serviceNumber===trip.serviceNumber){navPresentNotice(a,'SALIDA',Date.now());speakVoiceRepeated(composeVoiceText(a),a.repeatCount||1,trip.serviceNumber);}},wait);voiceTimers.set(id,timer);}
 }
 function clearVoiceTimers(cancelSpeech=false){for(const t of voiceTimers.values())clearTimeout(t);voiceTimers.clear();if(cancelSpeech&&'speechSynthesis'in window)window.speechSynthesis.cancel();}
+function bellotoCutAvailable(trip=imuOnlyTrip){
+  if(!trip?.route?.length||trip.locationPending)return false;
+  const r=trip.route,iSalto=r.indexOf('El Salto'),iSol=r.indexOf('El Sol'),iBell=r.indexOf('El Belloto');
+  return iSalto>=0&&iSol>iSalto&&iBell===iSol+1&&trip.pos<=iSol;
+}
 function updateBellotoCutUi(msg=''){
-  if(!imuBellotoCutBtn)return;const armed=!!imuOnlyTrip?.doubleCutBellotoArmed;imuBellotoCutBtn.classList.toggle('armed',armed);imuBellotoCutBtn.textContent=armed?'CORTE DOBLE ARMADO ✓':'CORTE DOBLE · BELLOTO';if(imuQuickMsg&&msg)imuQuickMsg.textContent=msg;
+  if(!imuBellotoCutBtn)return;
+  imuBellotoCutBtn.hidden=!bellotoCutAvailable();
+  const armed=!!imuOnlyTrip?.doubleCutBellotoArmed;
+  imuBellotoCutBtn.classList.toggle('armed',armed);
+  imuBellotoCutBtn.textContent=armed?'CORTE DOBLE ARMADO ✓':'CORTE DOBLE · BELLOTO';
+  if(imuQuickMsg&&msg)imuQuickMsg.textContent=msg;
 }
 function armBellotoDoubleCut(){
-  if(!imuOnlyTrip){updateBellotoCutUi('No hay un servicio activo.');return;}
+  if(!bellotoCutAvailable())return;
   const r=imuOnlyTrip.route,iSol=r.indexOf('El Sol'),iBell=r.indexOf('El Belloto');
-  if(iSol<0||iBell!==iSol+1){updateBellotoCutUi('Este servicio no pasa por El Sol → El Belloto.');return;}
   const origin=r[imuOnlyTrip.pos],next=r[imuOnlyTrip.pos+1];
-  if(imuOnlyTrip.state==='MOVING'&&origin==='El Sol'&&next==='El Belloto'){imuOnlyTrip.doubleCutBellotoArmed=false;imuOnlyTrip.doubleCutBellotoDone=true;const emitted=speakVoice('Recuerda: corte doble en estación El Belloto.');updateBellotoCutUi(emitted?'Aviso reproducido ahora para este servicio.':'Aviso silenciado. Activa voz en AVISOS.');return;}
+  if(imuOnlyTrip.state==='MOVING'&&origin==='El Sol'&&next==='El Belloto'){imuOnlyTrip.doubleCutBellotoArmed=false;imuOnlyTrip.doubleCutBellotoDone=true;navInfoMessage('CORTE DOBLE · EL BELLOTO','🔔');const emitted=speakVoice('Recuerda: corte doble en estación El Belloto.');updateBellotoCutUi(emitted?'Aviso reproducido ahora para este servicio.':'Aviso silenciado. Activa voz en AVISOS.');return;}
   if(imuOnlyTrip.pos>iSol||(imuOnlyTrip.pos===iSol&&imuOnlyTrip.state!=='STATION'&&imuOnlyTrip.state!=='WAITING')){updateBellotoCutUi('El tramo El Sol → El Belloto ya pasó o está cerrándose.');return;}
   imuOnlyTrip.doubleCutBellotoArmed=true;imuOnlyTrip.doubleCutBellotoDone=false;updateBellotoCutUi('Armado: se dirá al iniciar El Sol → El Belloto.');
 }
@@ -2822,7 +2868,7 @@ function preventionDepartureAlerts(station,trip){
 }
 function scheduleDepartureVoice(station,nextStation,at){
   if(!voiceSettings)loadVoiceSettings();if(voiceSettings.announceStations&&nextStation){speakVoice(`Próxima estación ${nextStation}.`);navInfoMessage(`Próxima estación: ${nextStation}.`,'🚉');}if(voiceSettings.remindLights){speakVoice('Recuerda mantener luces encendidas.');navInfoMessage('Recuerda mantener luces encendidas.','💡');}
-  if(imuOnlyTrip?.doubleCutBellotoArmed&&station==='El Sol'&&nextStation==='El Belloto'){imuOnlyTrip.doubleCutBellotoArmed=false;imuOnlyTrip.doubleCutBellotoDone=true;const emitted=speakVoice('Recuerda: corte doble en estación El Belloto.');updateBellotoCutUi(emitted?'Aviso de corte doble reproducido.':'Aviso de corte doble silenciado.');}
+  if(imuOnlyTrip?.doubleCutBellotoArmed&&station==='El Sol'&&nextStation==='El Belloto'){imuOnlyTrip.doubleCutBellotoArmed=false;imuOnlyTrip.doubleCutBellotoDone=true;navInfoMessage('CORTE DOBLE · EL BELLOTO','🔔');const emitted=speakVoice('Recuerda: corte doble en estación El Belloto.');updateBellotoCutUi(emitted?'Aviso de corte doble reproducido.':'Aviso de corte doble silenciado.');}
   scheduleVoiceEvent(station,at);
   if(imuOnlyTrip)preventionDepartureAlerts(station,imuOnlyTrip);
 }
@@ -2951,8 +2997,8 @@ function navRenderNotice(now=Date.now()){
    }
    if(passed){navUi.notice.classList.remove('show');return;}
  }else if(now-item.at>30000){navUi.notice.classList.remove('show');return;}
- navUi.notice.classList.add('show');
- navUi.noticeIcon.textContent=item.icon||(item.bulletin?'⚠️':'🔊');
+ navUi.notice.classList.toggle('show',!item.bulletin);
+ navUi.noticeIcon.textContent=item.icon||(item.bulletin?'⚠':'🔊');
  const alert=item.bulletin?voiceAlerts().find(a=>a.id===item.id):null;
  navUi.noticeText.textContent=alert?.bulletin?`PREVENCIÓN ${alert.speed||'—'} km/h · ${normalizePk(alert.pkStart||'').replace('-', '+')}`:item.text;
  navUi.noticeMeta.textContent=item.source==='TIEMPO'?'ESTIMADO · SIN GPS':item.source==='GPS'?'POR GPS':item.source==='SALIDA'?'POR SALIDA':'AVISO';
@@ -3022,64 +3068,117 @@ function navScenePosition(trip,now,from,to,moving,stopped,finished){
  }
  return {fraction,chainage,mode,gps,via,ref,elapsed,gpsGood};
 }
-function navSceneSigns(trip,position){
+function navAlertShortText(a){
+ if(a.bulletin)return `PREVENCIÓN ${a.speed||''} km/h`;
+ const label=(a.preset==='Personalizado'?a.customText:a.preset)||a.customText||'AVISO';
+ return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
+}
+function navSceneSigns(trip,position,now=Date.now()){
+ // Una misma banda derecha para preventivas, otros mensajes de voz y Belloto.
+ // El GPS fiable tiene prioridad; el tramo por tiempo se usa sólo sin GPS.
  navUi.signStart.hidden=true;navUi.signEnd.hidden=true;
- if(trip.state!=='MOVING'||!Number.isFinite(position.chainage))return;
+ const notice=navRuntime.lastNotice;
+ const customRecent=notice&&!notice.bulletin&&now-notice.at<30000&&navUi.notice.classList.contains('show');
+ if(trip.state!=='MOVING'||!Number.isFinite(position.chainage)){
+   // Un corte doble armado queda señalado discretamente, incluso antes de salir.
+   if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
+     navUi.signStart.hidden=false;
+     navUi.signStart.style.top='66px';
+     navUi.signStart.style.transform='scale(.66)';
+     navUi.signStart.style.opacity='.45';
+     navUi.signSpeed.textContent='!';
+     navUi.signStartLabel.textContent='CORTE DOBLE · BELLOTO';
+   }
+   if(notice?.bulletin)navUi.notice.classList.remove('show');
+   return;
+ }
  const sign=trip.direction==='puerto'?-1:1,via=position.via;
- let upcoming=null,active=null,finished=null;
+ let nearestUpcoming=null,activePrevention=null,closing=null;
+ const pushUpcoming=(item)=>{
+   if(item.distance>2600||item.distance<=0)return;
+   if(!nearestUpcoming||item.distance<nearestUpcoming.distance)nearestUpcoming=item;
+ };
  for(const a of voiceAlerts()){
-   if(!a.bulletin||!voiceEligible(a,trip))continue;
-   const s=pkUnifiedTargetChainage(pkScalar(a.pkStart),via,true);
-   const e=pkUnifiedTargetChainage(pkScalar(a.pkEnd),via,true);
-   if(!Number.isFinite(s)||!Number.isFinite(e))continue;
-   const ds=(s-position.chainage)*sign,de=(e-position.chainage)*sign;
-   // Prevent start or end icons from referring to other segments far away.
-   if(ds<=0&&de>0&&(!active||de<active.de))active={a,ds,de};
-   else if(ds>0&&ds<2200&&(!upcoming||ds<upcoming.ds))upcoming={a,ds,de};
-   else if(de<=0&&de>=-280&&(!finished||de>finished.de))finished={a,ds,de};
+   if(!voiceEligible(a,trip))continue;
+   if(a.bulletin){
+     const s=pkUnifiedTargetChainage(pkScalar(a.pkStart),via,true),e=pkUnifiedTargetChainage(pkScalar(a.pkEnd),via,true);
+     if(!Number.isFinite(s)||!Number.isFinite(e))continue;
+     const ds=(s-position.chainage)*sign,de=(e-position.chainage)*sign;
+     if(ds<=0&&de>0&&(!activePrevention||de<activePrevention.remaining))activePrevention={a,remaining:de};
+     else if(ds>0)pushUpcoming({a,distance:ds,kind:'prevention'});
+     if(de>=-160&&de<=1250&&(!closing||Math.abs(de)<Math.abs(closing.remaining)))closing={a,remaining:de};
+   }else if(a.triggerMode==='pk'){
+     if(customRecent&&notice.id===a.id)continue; // Un solo lugar para el aviso emitido.
+     const target=pkUnifiedTargetChainage(pkScalar(a.triggerPk),via,true);
+     if(Number.isFinite(target))pushUpcoming({a,distance:(target-position.chainage)*sign,kind:'voice'});
+   }else{
+     if(customRecent&&notice.id===a.id)continue;
+     const targetStation=a.via==='both'&&a.segmentKey?(via==='via2'?a.locationVia2:a.locationVia1):a.location;
+     const stationPos=stationRailChainageM(targetStation,via);
+     if(Number.isFinite(stationPos))pushUpcoming({a,distance:(stationPos-position.chainage)*sign,kind:'voice'});
+   }
  }
- const startMarker=active||upcoming;
- if(startMarker){
-   const {a,ds}=startMarker,d=Math.max(0,ds),r=1-Math.min(1,d/1800);
+ // El aviso de corte doble sólo aparece si se armó y el servicio pasa por ese tramo.
+ if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
+   const target=stationRailChainageM('El Sol',via);
+   if(Number.isFinite(target))pushUpcoming({a:{preset:'CORTE DOBLE · BELLOTO'},distance:(target-position.chainage)*sign,kind:'voice'});
+ }
+ if(nearestUpcoming){
+   const {a,distance,kind}=nearestUpcoming;
+   const closeness=Math.max(0,Math.min(1,1-distance/2600));
    navUi.signStart.hidden=false;
-   navUi.signStart.style.top=`${Math.round(65+r*61)}px`;
-   navUi.signStart.style.transform=`scale(${(.63+r*.43).toFixed(3)})`;
-   navUi.signStart.style.opacity=String(.68+r*.32);
-   navUi.signSpeed.textContent=String(a.speed||'!');
-   navUi.signStartLabel.textContent=ds<=0?(position.mode==='EST.'?'PREV. ≈':'EN PREVENCIÓN'):`${position.mode==='EST.'?'≈ ':''}${Math.round(d/10)*10} m`;
+   navUi.signStart.style.top='66px';
+   navUi.signStart.style.transform=`scale(${(.62+closeness*.27).toFixed(3)})`;
+   navUi.signStart.style.opacity=String(.35+closeness*.45);
+   navUi.signSpeed.textContent=kind==='prevention'?(a.speed||'!'):'!';
+   const pk=kind==='prevention'?a.pkStart:a.triggerMode==='pk'?a.triggerPk:'';
+   navUi.signStartLabel.textContent=`${kind==='prevention'?'PREV.':navAlertShortText(a)}${pk?' · '+pkForScreen(pk):''}`;
  }
- const endMarker=(active&&active.de<=1400?active:null)||finished;
- if(endMarker){
-   const {a,de}=endMarker,d=Math.max(0,de),r=1-Math.min(1,d/1800);
+ if(closing){
+   // El cuadro verde ocupa su propia posición, sin cruzarse con los avisos.
+   const d=closing.remaining;
+   const closeness=Math.max(0,Math.min(1,1-Math.max(0,d)/1250));
    navUi.signEnd.hidden=false;
-   navUi.signEnd.style.top=`${Math.round(65+r*61)}px`;
-   navUi.signEnd.style.transform=`scale(${(.63+r*.43).toFixed(3)})`;
-   navUi.signEnd.style.opacity=String(.7+r*.3);
-   navUi.signEndLabel.textContent=de<=0?(position.mode==='EST.'?'FIN ≈':'FIN'):`${position.mode==='EST.'?'≈ ':''}${Math.round(d/10)*10} m`;
+   navUi.signEnd.style.top='230px';
+   navUi.signEnd.style.transform=`scale(${(.65+closeness*.3).toFixed(3)})`;
+   navUi.signEnd.style.opacity=String(d<0?1:.35+closeness*.55);
+   navUi.signEndLabel.textContent=`PK ${pkForScreen(closing.a.pkEnd)}${position.mode==='EST.'?' ≈':''}`;
+ }
+ // El aviso activo permanece fijo; no se duplica como mensaje separado.
+ if(customRecent)return;
+ if(activePrevention){
+   navUi.notice.classList.add('show');
+   navUi.noticeIcon.textContent='⚠';
+   navUi.noticeText.textContent=navAlertShortText(activePrevention.a);
+   navUi.noticeMeta.textContent=`PK ${pkForScreen(activePrevention.a.pkStart)} – ${pkForScreen(activePrevention.a.pkEnd)}${position.mode==='EST.'?' · EST.':''}`;
+ }else if(notice?.bulletin||!customRecent){
+   navUi.notice.classList.remove('show');
  }
 }
+
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
  const from=route[at]||t.startStation||'—',to=route[at+1]||t.finalStation||'—';
  const moving=t.state==='MOVING',stopped=t.state==='STATION',waiting=t.state==='WAITING'||t.state==='LOCATING',finished=t.state==='FINISHED';
  const view=navScenePosition(t,now,from,to,moving,stopped,finished);
+ updateBellotoCutUi();
  const p=view.fraction;
  const totalElapsed=t.actualStartAt?Math.max(0,(finished?t.endAt||now:now)-t.actualStartAt):0;
  const elapsed=Math.max(0,now-(moving?(t.segmentStartAt||now):t.eventStartAt||now));
  const lastSegment=(t.events||[]).filter(e=>e.type==='TRAMO'&&!e.partial).at(-1);
  const lastStop=(t.events||[]).filter(e=>e.type==='ESTACION').at(-1);
- const lastDuration=stopped?lastSegment?.durationMs:lastStop?.durationMs;
+ const lastDuration=lastStop?.durationMs;
  navUi.title.textContent=`${t.serviceNumber?'SERVICIO '+t.serviceNumber+' · ':''}${finished?'FINALIZADO':stopped?'DETENIDO':moving?'EN TRÁNSITO':waiting?'ESPERANDO SALIDA':'SERVICIO'}`;
  navUi.from.textContent=t.locationPending?'—':from;
  navUi.to.textContent=finished?'DESTINO':stopped?from:to;
  navUi.depthState.textContent=finished?'DESTINO':stopped?'DETENCIÓN':moving?'EN MARCHA':'ESPERA';
  navUi.progress.style.width=Math.round(p*100)+'%';navUi.track.setAttribute('aria-valuenow',String(Math.round(p*100)));
- const scale=.62+p*.65, top=61+p*68;
+ const scale=.65+p*.22, top=57+p*8;
  navUi.depthTarget.style.top=`${top.toFixed(1)}px`;
  navUi.depthTarget.style.transform=`translateX(-50%) scale(${scale.toFixed(3)})`;
  navUi.depthTarget.style.opacity=String(.78+p*.22);
- navUi.depthTarget.style.filter=`drop-shadow(0 0 ${Math.round(8+p*17)}px rgba(122,236,228,.5))`;
+ navUi.depthTarget.style.filter='none';
  navUi.source.textContent=view.mode==='GPS'?'GPS':view.mode==='EST.'?'SIN GPS · EST.':view.gpsGood?'GPS':'SIN GPS';
  navUi.source.classList.toggle('estimated',view.mode!=='GPS');
  const estimatedPk=view.mode==='EST.'?navEstimatedPk(from,to,view.via,p):'—';
@@ -3089,10 +3188,10 @@ function navRender(now=Date.now()){
  navUi.timer.textContent=fmtTenths(totalElapsed);
  navUi.secondaryLabel.textContent=stopped?'DETENCIÓN':moving?'TRAMO':'ESPERA';
  navUi.secondary.textContent=fmtTenths(finished?0:elapsed);
- navUi.tertiaryLabel.textContent=stopped?'ÚLTIMO TRAMO':moving?'ÚLTIMA DETENCIÓN':'ÚLTIMO REGISTRO';
- navUi.total.textContent=Number.isFinite(lastDuration)?fmtTenths(lastDuration):'--:--';
- navSceneSigns(t,view);
+ navUi.tertiaryLabel.textContent='ÚLTIMA DETENCIÓN';
+ navUi.total.textContent=Number.isFinite(lastDuration)?fmtTenths(lastDuration):'—';
  navRenderNotice(now);
+ navSceneSigns(t,view,now);
 }
 // La etiqueta PK estimada nunca se usa para despachar avisos o detectar estaciones.
 function navEstimatedPk(from,to,via,p){
