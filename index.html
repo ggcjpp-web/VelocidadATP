@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.50 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.52 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -324,7 +324,7 @@ body.mode-imu .imuLive .imuPkStatus{font-size:11px;margin:6px 0}
 body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navDepthScene{height:270px}.navDepthTarget span{font-size:18px}.navPkChip{min-width:77px;padding:6px 7px}#navPkValue{font-size:13px}.navSign{width:76px}.navTriangle{width:60px;height:59px}.navSquare{width:50px;height:50px}.navTimerBox{gap:5px}#navMainTimer{font-size:37px}.navTimersRight{min-width:96px}.navTimersRight strong{font-size:15px}}
 
-/* V7.50 · Una sola zona de avisos, tres posiciones fijas en el borde derecho. */
+/* V7.51 · Una sola zona de avisos, tres posiciones fijas en el borde derecho. */
 #navCard{background:#0b1517;padding:11px 12px;border-color:#234346}
 .navDepthScene{height:306px;background:radial-gradient(ellipse at 50% 70%,#142d30 0%,#0a181b 56%,#081114 95%)}
 .navDepthScene::before{opacity:.14}
@@ -359,6 +359,15 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navTrackTrain{display:none!important}
 @media(max-width:380px){.navDepthScene{height:296px}.navSign{width:55%!important;max-width:55%!important}#navNotice{width:57%;max-width:57%;top:139px}.navDepthTarget span{font-size:12px}}
 
+/* V7.51 · Lectura de velocidad del GPS. Independiente de IMU y avisos. */
+.navSpeedChip{position:absolute;z-index:6;bottom:83px;left:9px;min-width:111px;max-width:42%;padding:7px 11px 8px;border:1px solid #347173;border-radius:12px;background:rgba(5,21,24,.94);box-shadow:0 4px 16px rgba(0,0,0,.2);pointer-events:none}
+.navSpeedChip small{display:block;color:#9abebc;font-size:9px;font-weight:900;letter-spacing:.075em;line-height:1.3}
+.navSpeedReading{display:flex;align-items:baseline;gap:5px;white-space:nowrap;margin-top:1px}
+#navSpeedValue{font-size:clamp(28px,9vw,37px);font-weight:950;line-height:1.03;font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:#e8ffff}
+.navSpeedReading span{font-size:12px;font-weight:900;color:#b7d5d3}
+.navSpeedChip.unavailable{border-color:#324d4e;opacity:.62}
+@media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -375,7 +384,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.50</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.52</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -426,6 +435,10 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <span id="navSignEndLabel">FIN</span>
             </div>
             <div id="navNotice" role="status" aria-live="polite"><span id="navNoticeIcon">⚠</span><div class="navNoticeCopy"><div id="navNoticeText"></div><div id="navNoticeMeta"></div></div></div>
+            <div class="navSpeedChip unavailable" id="navSpeedChip" aria-label="Velocidad de desplazamiento por GPS">
+              <small>VELOCIDAD</small>
+              <div class="navSpeedReading"><strong id="navSpeedValue">--</strong><span>km/h</span></div>
+            </div>
             <div class="navDepthOrigin"><small>ESTACIÓN ACTUAL</small><span id="navFrom">—</span></div>
             <div id="navDepthState" class="navDepthState">EN SERVICIO</div>
             <div class="navProgressShell" aria-hidden="true"><div id="navProgressFill"></div></div>
@@ -831,7 +844,7 @@ const STATION_DEPARTURE_IMU_ONLY_MS=1700;
 // V7.40: coherencia temporal. Un viaje de menos de un minuto no se puede
 // adjudicar a la siguiente estación, aunque el GPS desaparezca en el túnel.
 // Se valida contra la HORA FÍSICA RETROSPECTIVA de llegada, no la confirmación
-// 10 s posterior, para evitar que el retardo del detector falsifique el tiempo.
+// 8 s posterior, para evitar que el retardo del detector falsifique el tiempo.
 const IMU_MIN_SEGMENT_MS=60000;
 function imuTravelTimeGuard(segmentDepartureAt,proposedStationArrivalAt){
   if(!Number.isFinite(segmentDepartureAt)||!Number.isFinite(proposedStationArrivalAt))
@@ -896,7 +909,7 @@ const PHYS_FAST_WINDOW_MS=450;
 const PHYS_SLOW_WINDOW_MS=900;
 const PHYS_DEPART_HOLD_MS=650;
 const PHYS_DEPART_BREAK_MS=280;
-const PHYS_STOP_MIN_MS=10000; // Confirmación física (10 s), en evaluación con nuevos registros. Distinta del ciclo de puertas.
+const PHYS_STOP_MIN_MS=8000; // Confirmación física (8 s). Independiente del ciclo de puertas.
 const PHYS_STOP_RELEASE_HOLD_MS=1900;
 const PHYS_STOP_REBOUND_GRACE_MS=1500; // Se conserva tolerancia de V7.27: probado solo en muestras registradas.
 // V7.28: control GPS de velocidad sobre el BORDE de llegada inferido retrospectivamente.
@@ -922,7 +935,7 @@ const VEHICLE_DETECTOR_PROFILES={
     departRatio:1.65,departAbsInc:.045,departFloor:.115,cohFirst:.48,cohAxis:.40,alignMin:.20,
     nativeRatio:1.10,nativeAbsInc:.016,departHoldMs:650,
     initialDepartG:.24,initialDepartN:.20,initialCoh:.36,initialHoldMs:520,initialIgnoreMs:3000,
-    stopOnsetG:.82,stopOnsetN:.88,stopSearchMinMs:10000,
+    stopOnsetG:.82,stopOnsetN:.88,stopSearchMinMs:PHYS_STOP_MIN_MS,
     stopRestGMax:.15,stopRestNMax:.20,stopRestP75Factor:1.50,stopFastP75Max:.22,
     arrivalAmbiguityFactor:.65,arrivalHighGMult:2.00,arrivalHighGAdd:.040,arrivalHighNMult:1.70,arrivalHighNAdd:.030,
     stopCandidateMaxMs:30000
@@ -931,7 +944,7 @@ const VEHICLE_DETECTOR_PROFILES={
     departRatio:1.45,departAbsInc:.028,departFloor:.095,cohFirst:.40,cohAxis:.34,alignMin:.16,
     nativeRatio:1.06,nativeAbsInc:.010,departHoldMs:520,
     initialDepartG:.17,initialDepartN:.15,initialCoh:.31,initialHoldMs:1400,initialIgnoreMs:1800,
-    stopOnsetG:.89,stopOnsetN:.93,stopSearchMinMs:10000,
+    stopOnsetG:.89,stopOnsetN:.93,stopSearchMinMs:PHYS_STOP_MIN_MS,
     // TCP puede circular muy suave. Además del nivel absoluto se exige que el canal rápido
     // permanezca bajo durante la candidata completa; esto evita confundir rodadura suave con reposo.
     stopRestGMax:.18,stopRestNMax:.22,stopRestP75Factor:1.32,stopFastP75Max:.22,
@@ -2892,7 +2905,7 @@ let navSegmentHistory=null;
 const navUi={
  card:document.getElementById('navCard'),title:document.getElementById('navTitle'),source:document.getElementById('navSource'),
  from:document.getElementById('navFrom'),to:document.getElementById('navTo'),progress:document.getElementById('navProgressFill'),track:document.getElementById('navTrack'),depthTarget:document.getElementById('navDepthTarget'),
- next:document.getElementById('navNext'),timerLabel:document.getElementById('navTimerTitle'),timer:document.getElementById('navMainTimer'),secondaryLabel:document.getElementById('navSecondaryLabel'),secondary:document.getElementById('navSecondaryTimer'),tertiaryLabel:document.getElementById('navTertiaryLabel'),total:document.getElementById('navTotalTimer'),pk:document.getElementById('navPkValue'),pkMode:document.getElementById('navPkMode'),depthState:document.getElementById('navDepthState'),signStart:document.getElementById('navSignStart'),signEnd:document.getElementById('navSignEnd'),signSpeed:document.getElementById('navSignSpeed'),signStartLabel:document.getElementById('navSignStartLabel'),signEndLabel:document.getElementById('navSignEndLabel'),
+ next:document.getElementById('navNext'),timerLabel:document.getElementById('navTimerTitle'),timer:document.getElementById('navMainTimer'),secondaryLabel:document.getElementById('navSecondaryLabel'),secondary:document.getElementById('navSecondaryTimer'),tertiaryLabel:document.getElementById('navTertiaryLabel'),total:document.getElementById('navTotalTimer'),pk:document.getElementById('navPkValue'),pkMode:document.getElementById('navPkMode'),depthState:document.getElementById('navDepthState'),speedChip:document.getElementById('navSpeedChip'),speed:document.getElementById('navSpeedValue'),signStart:document.getElementById('navSignStart'),signEnd:document.getElementById('navSignEnd'),signSpeed:document.getElementById('navSignSpeed'),signStartLabel:document.getElementById('navSignStartLabel'),signEndLabel:document.getElementById('navSignEndLabel'),
  estimate:document.getElementById('navEstimate'),notice:document.getElementById('navNotice'),noticeText:document.getElementById('navNoticeText'),
  noticeMeta:document.getElementById('navNoticeMeta'),noticeIcon:document.getElementById('navNoticeIcon'),tableToggle:document.getElementById('navTableToggle')
 };
@@ -3156,12 +3169,35 @@ function navSceneSigns(trip,position,now=Date.now()){
  }
 }
 
+// Solo GPS real. El respaldo temporal utilizado para PK/avisos NUNCA genera una velocidad.
+// Preferir la velocidad nativa del receptor; si falta, estimar con dos posiciones
+// GPS recientes y precisas. No extrapolar al perder señal.
+function navGpsSpeedKmh(now=Date.now()){
+ const p=gpsLast;
+ if(!gpsRequested||!p||!Number.isFinite(p.ts)||now-p.ts<0||now-p.ts>6000||
+    !Number.isFinite(p.accuracy)||p.accuracy>55||!Number.isFinite(p.lat)||!Number.isFinite(p.lon))return null;
+ if(Number.isFinite(p.speed)&&p.speed>=0&&p.speed<=50)return {value:Math.round(p.speed*3.6),derived:false};
+ const previous=gpsPositionHistory.filter(q=>q.ts<p.ts-3000&&q.ts>=p.ts-12000&&
+    Number.isFinite(q.lat)&&Number.isFinite(q.lon)&&Number.isFinite(q.accuracy)&&q.accuracy<=25).at(-1);
+ if(!previous||p.accuracy>25)return null;
+ const seconds=(p.ts-previous.ts)/1000;
+ const distance=gpsHaversineMeters({lat:previous.lat,lon:previous.lon},{lat:p.lat,lon:p.lon});
+ const uncertainty=Math.max(8,(p.accuracy+previous.accuracy)*.35);
+ if(!Number.isFinite(distance)||distance<uncertainty)return null;
+ const mps=distance/seconds;
+ if(mps<0||mps>50)return null;
+ return {value:Math.round(mps*3.6),derived:true};
+}
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
  const from=route[at]||t.startStation||'—',to=route[at+1]||t.finalStation||'—';
  const moving=t.state==='MOVING',stopped=t.state==='STATION',waiting=t.state==='WAITING'||t.state==='LOCATING',finished=t.state==='FINISHED';
  const view=navScenePosition(t,now,from,to,moving,stopped,finished);
+ const speedReading=navGpsSpeedKmh(now);
+ navUi.speed.textContent=speedReading?(speedReading.derived?'≈':'')+speedReading.value:'--';
+ navUi.speedChip.classList.toggle('unavailable',!speedReading);
+ navUi.speedChip.title=speedReading?(speedReading.derived?'Velocidad calculada entre posiciones GPS':'Velocidad indicada por GPS'):'Sin velocidad GPS fiable';
  updateBellotoCutUi();
  const p=view.fraction;
  const totalElapsed=t.actualStartAt?Math.max(0,(finished?t.endAt||now:now)-t.actualStartAt):0;
@@ -4847,7 +4883,7 @@ function imuOnlyTick(){
 
   // 3) CIRCULANDO: GPS verifica estación esperada y controla la coherencia retrospectiva de la llegada.
   // V7.20 no transforma la PRIMERA caída de vibración en hora de llegada. Primero exige
-  // una meseta final de reposo durante 10 s y, solo después, reconstruye retrospectivamente
+  // una meseta final de reposo durante 8 s y, solo después, reconstruye retrospectivamente
   // el borde de esa meseta. Las aproximaciones suaves rechazadas pasan a ser referencia de MOVIMIENTO.
   if(state==='MOVING'){
     gravityPushMotionTrace(now,gravityLevel,slowScore,gravityFastLevel,gravityVector.coherence);
@@ -5001,7 +5037,7 @@ function imuOnlyTick(){
             }
 
 
-            // Mantener los 10 s de V7.27 para el IMU, pero no aceptar como hora real
+            // Exigir los 8 s de confirmación física para el IMU, pero no aceptar como hora real
             // un inicio de meseta que el GPS de calidad contradice con movimiento.
             const inferredArrival=Number.isFinite(physStopInferredArrival)?physStopInferredArrival:physStopSince;
             if(now-inferredArrival<PHYS_STOP_MIN_MS)return;
@@ -5141,7 +5177,7 @@ function imuOnlyTick(){
   }
 
 
-  // 4) ESTACIÓN: el reposo se confirmó tras 10 s; la salida sigue protegida
+  // 4) ESTACIÓN: el reposo se confirmó tras 8 s; la salida sigue protegida
   // por el ciclo de puertas de 12 s y exige energía + coherencia vectorial,
   // y, desde la segunda salida, dirección compatible con el eje aprendido del tren.
   if(state==='STATION'){
