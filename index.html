@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.57 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.58 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.57 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.58 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* estaciones solo en el indicador izquierdo */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* Base de navegación anterior (reemplazada por V7.57). */
+/* Base de navegación anterior (reemplazada por V7.58). */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -475,7 +475,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.57: una sola baliza amarilla, espacial y estable. */
+/* V7.58: una sola baliza amarilla, espacial y estable. */
 .navSignEnd{display:none!important}
 .navSignStart{z-index:9!important}
 .navSign{transition:top .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s linear,filter .5s linear!important;will-change:top,transform,opacity;backface-visibility:hidden;contain:layout style;transform-origin:right top!important}
@@ -500,7 +500,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.57</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.58</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -3281,30 +3281,47 @@ function navAlertShortText(a){
  return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
 }
 function navSetPerspectiveMarker(el,close,profile='triangle'){
- // Un punto en la vía solo avanza en profundidad: la posición lateral es FIJA.
+ // La baliza nace cerca del punto focal y avanza por la derecha de la vía.
  close=Math.max(0,Math.min(1,close));
  const h=navUi.track?.clientHeight||360;
+ const w=navUi.track?.clientWidth||320;
  const active=el.classList.contains('is-active');
- // Horizonte al 34%, marca cercana al 46%. El tamaño da la profundidad.
- const y=h*(active ? .455 : (.355+.10*close));
- const scale=active?1:(.29+.71*close);
- const opacity=active?1:(.25+.75*close);
- const top=Math.round(y),size=Math.round(scale*100)/100;
+ let top,right,scale,opacity;
+ if(active){
+   top=Math.round(h*0.43);
+   right=14;
+   scale=1.06;
+   opacity=1;
+ }else{
+   const eased=Math.pow(close,0.92);
+   top=Math.round(h*(0.24 + 0.22*eased));
+   right=14 + (1-eased)*(w*0.26);
+   scale=0.18 + 0.80*eased;
+   opacity=0.34 + 0.46*eased;
+ }
  if(el.dataset.visTop!==String(top)){
-   el.style.setProperty('top',top+'px','important');el.dataset.visTop=String(top);
+   el.style.setProperty('top',top+'px','important');
+   el.dataset.visTop=String(top);
  }
- el.style.setProperty('right','12px','important');
+ const roundedRight=String(Math.round(right));
+ if(el.dataset.visRight!==roundedRight){
+   el.style.setProperty('right',roundedRight+'px','important');
+   el.dataset.visRight=roundedRight;
+ }
+ const size=Math.round(scale*100)/100;
  if(el.dataset.visScale!==String(size)){
-   el.style.transform=`scale(${size.toFixed(2)})`;el.dataset.visScale=String(size);
+   el.style.transform=`scale(${size.toFixed(2)})`;
+   el.dataset.visScale=String(size);
  }
- const light=el.classList.contains('is-estimated')?.82:1;
+ const light=el.classList.contains('is-estimated')?0.82:1;
  el.style.opacity=(opacity*light).toFixed(2);
- el.style.filter=active?'drop-shadow(0 0 10px rgba(255,207,34,.16))':'none';
+ el.style.filter=active?'drop-shadow(0 0 16px rgba(255,213,68,.26))':'none';
  const label=el.querySelector(':scope > span');
- if(label)label.style.opacity=active?'1':Math.max(.15,Math.min(1,(close-.2)/.6)).toFixed(2);
+ if(label)label.style.opacity=active?'1':Math.max(.12,Math.min(1,(close-.18)/.58)).toFixed(2);
 }
+
 function navHideMarker(el){
- if(!el.hidden){el.hidden=true;el.dataset.visTop='';el.dataset.visScale='';}
+ if(!el.hidden){el.hidden=true;el.dataset.visTop='';el.dataset.visRight='';el.dataset.visScale='';}
 }
 function navStableDistance(slot,id,target,stamp=null){
  // Procesar cada muestra GPS una sola vez; ignorar oscilaciones pequeñas.
