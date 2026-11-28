@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.54 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.56 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* estaciones solo en el indicador izquierdo */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.54 · Hitos en profundidad: el amarillo activo no tapa al verde. */
+/* V7.56 · Hitos en profundidad: el amarillo activo no tapa al verde. */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -3007,7 +3007,7 @@ const NAV_BASE_TOTAL_MINUTES=NAV_REFERENCE_MINUTES_PUERTO_LIMACHE.reduce((a,b)=>
 const NAV_SEGMENT_HISTORY_KEY='registro.imu.segmentHistory.v1';
 const NAV_MAX_SAMPLES=24;
 const NAV_OUTAGE_HOLD_MS=4500;
-const navRuntime={seen:new Set(),lastNotice:null,noticeAt:0,source:'',gpsLostSince:null,activePreventionId:null,greenFlash:null,lastReliableScene:null};
+const navRuntime={seen:new Set(),lastNotice:null,noticeAt:0,source:'',gpsLostSince:null,activePreventionId:null,greenFlash:null,lastReliableScene:null,markerMotion:{yellow:{id:null,value:null},green:{id:null,value:null}}};
 let navSegmentHistory=null;
 const navUi={
  card:document.getElementById('navCard'),title:document.getElementById('navTitle'),source:document.getElementById('navSource'),
@@ -3114,7 +3114,7 @@ function navRenderNotice(now=Date.now()){
  navUi.noticeMeta.textContent=item.source==='TIEMPO'?'EST. · SIN GPS':item.source==='GPS'?'GPS':'';
 }
 function navResetTrip(){
- navRuntime.seen.clear();navRuntime.lastNotice=null;navRuntime.noticeAt=0;navRuntime.source='';navRuntime.gpsLostSince=null;navRuntime.activePreventionId=null;navRuntime.greenFlash=null;navRuntime.lastReliableScene=null;navRailState.paintedTravel=null;
+ navRuntime.seen.clear();navRuntime.lastNotice=null;navRuntime.noticeAt=0;navRuntime.source='';navRuntime.gpsLostSince=null;navRuntime.activePreventionId=null;navRuntime.greenFlash=null;navRuntime.lastReliableScene=null;navRailState.paintedTravel=null;navRuntime.markerMotion={yellow:{id:null,value:null},green:{id:null,value:null}};
  navUi.notice.classList.remove('show');
  imuLiveEl.classList.remove('table-open');navUi.tableToggle.textContent='VER ESTACIONES ▾';navUi.tableToggle.setAttribute('aria-expanded','false');
 }
@@ -3271,35 +3271,32 @@ function navAlertShortText(a){
  return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
 }
 function navSetPerspectiveMarker(el,close,profile='triangle'){
- // A discrete PK is an object *ahead* of the user, not a fixed widget on the route.
- // It approaches from the vanishing point and grows until it reaches the foreground.
+ // The marker is anchored to a physical point along the track and should feel stable.
+ // We only move it through the depth axis; no sideways wobble.
  close=Math.max(0,Math.min(1,close));
  const h=navUi.track?.clientHeight||400,w=navUi.track?.clientWidth||360;
  const triangle=profile==='triangle',active=triangle&&el.classList.contains('is-active');
  let y,right,scale,opacity;
  if(active){
-   // Once the first marker is crossed, pin the yellow caution in view until the green limit.
-   y=h*.205;right=12;scale=1;opacity=1;
+   y=h*.225;right=14;scale=1;opacity=1;
  }else if(triangle){
-   // Incoming yellow marker: distant / dim -> larger / solid while advancing.
-   y=h*(.42-.215*close);
-   right=(w*.25)*(1-close)+12;
-   scale=.22+.78*close;
-   opacity=.18+.82*Math.pow(close,.75);
+   y=h*(.47-.24*close);
+   right=18+(1-close)*(w*.07);
+   scale=.28+.72*close;
+   opacity=.22+.78*Math.pow(close,.82);
  }else{
-   // The green boundary travels down toward the camera, never pinned beside yellow.
-   y=h*(.665+.175*Math.pow(close,1.22));
-   right=(w*.245)*(1-close)+12;
-   scale=.18+.94*close;
-   opacity=.12+.88*Math.pow(close,.85);
+   y=h*(.78-.34*close);
+   right=20+(1-close)*(w*.07);
+   scale=.18+.82*close;
+   opacity=.18+.82*Math.pow(close,.9);
  }
  el.style.setProperty('top',`${y.toFixed(1)}px`,'important');
  el.style.setProperty('right',`${right.toFixed(1)}px`,'important');
  el.style.opacity=opacity.toFixed(3);
  el.style.transform=`scale(${scale.toFixed(3)})`;
- el.style.filter=active?'drop-shadow(0 0 12px #ffcf255a)':`brightness(${(.56+.44*close).toFixed(2)})`;
+ el.style.filter=active?'drop-shadow(0 0 12px #ffcf255a)':`brightness(${(.62+.38*close).toFixed(2)})`;
  const label=el.querySelector(':scope > span');
- if(label)label.style.opacity=active?'1':Math.max(0,Math.min(1,(close-.43)/.39)).toFixed(2);
+ if(label)label.style.opacity=active?'1':Math.max(0,Math.min(1,(close-.33)/.42)).toFixed(2);
 }
 
 function navHideMarker(el){
@@ -3307,6 +3304,18 @@ function navHideMarker(el){
  el.style.opacity='';
  el.style.transform='';
  const label=el.querySelector(':scope > span');if(label)label.style.opacity='';
+}
+function navStableDistance(slot,id,target,alpha=.2,hardResetGap=650){
+ const store=navRuntime.markerMotion[slot]||(navRuntime.markerMotion[slot]={id:null,value:null});
+ if(!Number.isFinite(target))return null;
+ if(store.id!==id||store.value===null||Math.abs(target-store.value)>hardResetGap){
+   store.id=id;store.value=target;return target;
+ }
+ store.value += (target-store.value)*alpha;
+ return store.value;
+}
+function navClearDistance(slot){
+ if(navRuntime.markerMotion?.[slot])navRuntime.markerMotion[slot]={id:null,value:null};
 }
 // Puntos visuales unificados: un PK se proyecta en la vía. Si un pequeño
 // tramo carece de anclajes precisos, se usa una interpolación entre estaciones
@@ -3326,8 +3335,7 @@ function navVisualPoint(pk,via){
  return NaN;
 }
 function navSceneSigns(trip,position,now=Date.now()){
- // Visor 3D: toda referencia georreferenciada aparece delante, crece al aproximarse
- // y desaparece después de ser sobrepasada. La prevención activa se mantiene visible.
+ // Visor 3D estable: las marcas aparecen en la profundidad según su PK real.
  navHideMarker(navUi.signStart);
  navHideMarker(navUi.signEnd);
  navUi.signStart.classList.remove('is-active');
@@ -3352,21 +3360,21 @@ function navSceneSigns(trip,position,now=Date.now()){
      if(!Number.isFinite(start)||!Number.isFinite(end)||(!havePosition&&a.id!==savedId))continue;
      const ds=havePosition?(start-position.chainage)*sign:NaN;
      const de=havePosition?(end-position.chainage)*sign:NaN;
-     const closedByGps=gpsReliable&&de<=-40;
+     const insideRange=havePosition && ds<=0 && de>0;
+     const closedByGps=gpsReliable&&de<=0;
      const closedByStation=isStation&&Number.isFinite(stationChain)&&((stationChain-end)*sign)>=180;
      const closed=closedByGps||closedByStation;
      const wasActive=a.id===savedId;
-     if(wasActive&&closed){
+     if((wasActive||insideRange) && !closed){
+       if(!active||(Number.isFinite(de)&&de<active.remaining))active={a,remaining:de,startDist:ds,startChain:start,endChain:end};
+     }else if(wasActive&&closed){
        navRuntime.activePreventionId=null;
-       navRuntime.greenFlash={id:a.id,a,until:now+2600};
-     }else if(!closed&&(wasActive||(havePosition&&ds<=0&&de>0&&(trip.state==='MOVING'||isStation)))){
-       if(!active||(Number.isFinite(de)&&de<active.remaining))active={a,remaining:de};
      }else if(havePosition&&!closed&&ds>0){
        soon({a,kind:'prevention',distance:ds});
      }
    }else if(havePosition){
      const recent=navRuntime.lastNotice;
-     if(recent?.id===a.id&&now-recent.at<30000)continue; // sin duplicación visual inmediata
+     if(recent?.id===a.id&&now-recent.at<30000)continue;
      if(a.triggerMode==='pk'){
        const target=navVisualPoint(a.triggerPk,via);
        if(Number.isFinite(target))soon({a,kind:'voice',distance:(target-position.chainage)*sign});
@@ -3383,38 +3391,47 @@ function navSceneSigns(trip,position,now=Date.now()){
  }
  if(active){
    navRuntime.activePreventionId=active.a.id;
-   navRuntime.greenFlash=null;
+   navClearDistance('yellow');
    navUi.signStart.hidden=false;
    navUi.signStart.classList.add('is-active');
    navSetPerspectiveMarker(navUi.signStart,1,'triangle');
    navUi.signSpeed.textContent=String(active.a.speed||'!');
    navUi.signStart.querySelector('.navTriangle')?.classList.remove('is-message');
    navUi.signStartLabel.textContent=`PK ${pkForScreen(active.a.pkStart)} → ${pkForScreen(active.a.pkEnd)}`;
-   navUi.signEnd.hidden=false;
-   const remaining=Number.isFinite(active.remaining)?Math.max(0,active.remaining):1800;
-   const close=Math.max(0,Math.min(1,1-remaining/2500));
-   navSetPerspectiveMarker(navUi.signEnd,close,'square');
-   // El límite verde es un punto que se aproxima; no se coloca ya en primer plano.
-   navUi.signEnd.hidden=remaining>2800;
-   navUi.signEndLabel.textContent=`PK ${pkForScreen(active.a.pkEnd)}${position.mode==='EST.'?' ≈':''}`;
+
+   const totalLen=Math.max(1,Math.abs(active.endChain-active.startChain));
+   const progressRatio=Math.max(0,Math.min(1,(totalLen-Math.max(0,active.remaining))/totalLen));
+   const showGreen=progressRatio>=0.22 && active.remaining>0;
+   if(showGreen){
+     const smoothRemaining=navStableDistance('green',active.a.id,Math.max(0,active.remaining),.16,420);
+     const close=Math.max(0,Math.min(1,(progressRatio-.22)/.78));
+     navUi.signEnd.hidden=false;
+     navSetPerspectiveMarker(navUi.signEnd,close,'square');
+     navUi.signEndLabel.textContent=`PK ${pkForScreen(active.a.pkEnd)}${position.mode==='EST.'?' ≈':''}`;
+   }else{
+     navClearDistance('green');
+   }
+   navRuntime.greenFlash=null;
  }else{
+   navRuntime.activePreventionId=null;
+   navClearDistance('green');
    if(upcoming){
      const {a,kind,distance}=upcoming;
-     const close=Math.max(0,Math.min(1,1-distance/2600));
+     const stableDistance=navStableDistance('yellow',kind==='prevention'?a.id:`VOICE_${navAlertShortText(a)}`,distance,.16,420);
+     const close=Math.max(0,Math.min(1,1-stableDistance/2600));
      navUi.signStart.hidden=false;
      navSetPerspectiveMarker(navUi.signStart,close,'triangle');
      navUi.signSpeed.textContent=kind==='prevention'?String(a.speed||'!'):'!';
      navUi.signStart.querySelector('.navTriangle')?.classList.toggle('is-message',kind!=='prevention');
      navUi.signStartLabel.textContent=kind==='prevention'?`PK ${pkForScreen(a.pkStart)} → ${pkForScreen(a.pkEnd)}`:navAlertShortText(a);
+   }else{
+     navClearDistance('yellow');
    }
-   if(navRuntime.greenFlash&&now<navRuntime.greenFlash.until){
-     navUi.signEnd.hidden=false;
-     navSetPerspectiveMarker(navUi.signEnd,1,'square');
-     navUi.signEndLabel.textContent=`PK ${pkForScreen(navRuntime.greenFlash.a.pkEnd)}`;
-   }else navRuntime.greenFlash=null;
+   navRuntime.greenFlash=null;
  }
  // Los anuncios de estación continúan por voz; visualmente solo permanecen las referencias de vía.
 }
+
 
 // Solo GPS real. El respaldo temporal utilizado para PK/avisos NUNCA genera una velocidad.
 // Preferir la velocidad nativa del receptor; si falta, estimar con dos posiciones
