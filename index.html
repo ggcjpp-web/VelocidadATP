@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.55 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.57 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.56 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.57 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* estaciones solo en el indicador izquierdo */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.56 · Hitos en profundidad: el amarillo activo no tapa al verde. */
+/* Base de navegación anterior (reemplazada por V7.57). */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -423,7 +423,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  .navSignEnd .navSquare{width:28px;height:28px}
 }
 
-/* V7.55 · Profundidad georreferenciada real: rails proyectados y hitos a distancia.
+/* Profundidad georreferenciada: rieles proyectados y referencias a distancia.
    Apariencia solamente; registro, detector IMU y avisos de voz intactos. */
 #navCard{background:linear-gradient(155deg,#0b1b20,#081315 70%)!important;border-color:#275058!important}
 .navDepthScene{
@@ -474,6 +474,16 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  .navSign>span{font-size:10px}
 }
 
+
+/* V7.57: una sola baliza amarilla, espacial y estable. */
+.navSignEnd{display:none!important}
+.navSignStart{z-index:9!important}
+.navSign{transition:top .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s linear,filter .5s linear!important;will-change:top,transform,opacity;backface-visibility:hidden;contain:layout style;transform-origin:right top!important}
+.navSign .navTriangle{filter:none!important;background:#ffcf22!important;box-shadow:0 0 12px rgba(255,207,34,.08)}
+.navSign.is-active .navTriangle{box-shadow:0 0 24px rgba(255,207,34,.23)}
+.navSign.is-estimated .navTriangle{background:#ffcf22!important;box-shadow:0 0 9px rgba(255,207,34,.10)}
+.navSignStart>span{color:#ffe89c!important;text-align:center;max-width:180px;white-space:normal}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -490,7 +500,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.55</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.57</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -3271,51 +3281,50 @@ function navAlertShortText(a){
  return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
 }
 function navSetPerspectiveMarker(el,close,profile='triangle'){
- // The marker is anchored to a physical point along the track and should feel stable.
- // We only move it through the depth axis; no sideways wobble.
+ // Un punto en la vía solo avanza en profundidad: la posición lateral es FIJA.
  close=Math.max(0,Math.min(1,close));
- const h=navUi.track?.clientHeight||400,w=navUi.track?.clientWidth||360;
- const triangle=profile==='triangle',active=triangle&&el.classList.contains('is-active');
- let y,right,scale,opacity;
- if(active){
-   y=h*.225;right=14;scale=1;opacity=1;
- }else if(triangle){
-   y=h*(.47-.24*close);
-   right=18+(1-close)*(w*.07);
-   scale=.28+.72*close;
-   opacity=.22+.78*Math.pow(close,.82);
- }else{
-   y=h*(.78-.34*close);
-   right=20+(1-close)*(w*.07);
-   scale=.18+.82*close;
-   opacity=.18+.82*Math.pow(close,.9);
+ const h=navUi.track?.clientHeight||360;
+ const active=el.classList.contains('is-active');
+ // Horizonte al 34%, marca cercana al 46%. El tamaño da la profundidad.
+ const y=h*(active ? .455 : (.355+.10*close));
+ const scale=active?1:(.29+.71*close);
+ const opacity=active?1:(.25+.75*close);
+ const top=Math.round(y),size=Math.round(scale*100)/100;
+ if(el.dataset.visTop!==String(top)){
+   el.style.setProperty('top',top+'px','important');el.dataset.visTop=String(top);
  }
- el.style.setProperty('top',`${y.toFixed(1)}px`,'important');
- el.style.setProperty('right',`${right.toFixed(1)}px`,'important');
- el.style.opacity=opacity.toFixed(3);
- el.style.transform=`scale(${scale.toFixed(3)})`;
- el.style.filter=active?'drop-shadow(0 0 12px #ffcf255a)':`brightness(${(.62+.38*close).toFixed(2)})`;
+ el.style.setProperty('right','12px','important');
+ if(el.dataset.visScale!==String(size)){
+   el.style.transform=`scale(${size.toFixed(2)})`;el.dataset.visScale=String(size);
+ }
+ const light=el.classList.contains('is-estimated')?.82:1;
+ el.style.opacity=(opacity*light).toFixed(2);
+ el.style.filter=active?'drop-shadow(0 0 10px rgba(255,207,34,.16))':'none';
  const label=el.querySelector(':scope > span');
- if(label)label.style.opacity=active?'1':Math.max(0,Math.min(1,(close-.33)/.42)).toFixed(2);
+ if(label)label.style.opacity=active?'1':Math.max(.15,Math.min(1,(close-.2)/.6)).toFixed(2);
 }
-
 function navHideMarker(el){
- el.hidden=true;
- el.style.opacity='';
- el.style.transform='';
- const label=el.querySelector(':scope > span');if(label)label.style.opacity='';
+ if(!el.hidden){el.hidden=true;el.dataset.visTop='';el.dataset.visScale='';}
 }
-function navStableDistance(slot,id,target,alpha=.2,hardResetGap=650){
- const store=navRuntime.markerMotion[slot]||(navRuntime.markerMotion[slot]={id:null,value:null});
- if(!Number.isFinite(target))return null;
- if(store.id!==id||store.value===null||Math.abs(target-store.value)>hardResetGap){
-   store.id=id;store.value=target;return target;
+function navStableDistance(slot,id,target,stamp=null){
+ // Procesar cada muestra GPS una sola vez; ignorar oscilaciones pequeñas.
+ const s=navRuntime.markerMotion[slot]||(navRuntime.markerMotion[slot]={id:null,value:null,stamp:null});
+ if(!Number.isFinite(target))return NaN;
+ if(s.id!==id||!Number.isFinite(s.value)||Math.abs(target-s.value)>900){
+   s.id=id;s.value=target;s.stamp=stamp;return target;
  }
- store.value += (target-store.value)*alpha;
- return store.value;
+ if(stamp!==null&&s.stamp===stamp)return s.value;
+ s.stamp=stamp;
+ const delta=target-s.value;
+ // Evitar que un GPS ruidoso haga retroceder una señal hacia el horizonte.
+ if(delta>0&&delta<70)return s.value;
+ if(Math.abs(delta)<16)return s.value;
+ const step=Math.sign(delta)*Math.min(Math.abs(delta)*.50,135);
+ s.value=Math.max(0,s.value+step);
+ return s.value;
 }
 function navClearDistance(slot){
- if(navRuntime.markerMotion?.[slot])navRuntime.markerMotion[slot]={id:null,value:null};
+ navRuntime.markerMotion[slot]={id:null,value:null,stamp:null};
 }
 // Puntos visuales unificados: un PK se proyecta en la vía. Si un pequeño
 // tramo carece de anclajes precisos, se usa una interpolación entre estaciones
@@ -3335,103 +3344,84 @@ function navVisualPoint(pk,via){
  return NaN;
 }
 function navSceneSigns(trip,position,now=Date.now()){
- // Visor 3D estable: las marcas aparecen en la profundidad según su PK real.
- navHideMarker(navUi.signStart);
+ // Una única baliza: se aproxima al PK inicial, se fija SOLO dentro del rango,
+ // desaparece en el PK final. No existe el icono verde ni un cierre retardado.
  navHideMarker(navUi.signEnd);
- navUi.signStart.classList.remove('is-active');
- const havePosition=Number.isFinite(position.chainage);
+ navRuntime.greenFlash=null;
  const via=position.via,sign=trip.direction==='puerto'?-1:1;
- const gpsReliable=position.mode==='GPS'&&position.gpsGood;
- const isStation=trip.state==='STATION';
- const stationName=(trip.currentStationLabel||trip.route?.[trip.pos]||'');
- const stationChain=isStation?stationRailChainageM(stationName,via):NaN;
- const savedId=navRuntime.activePreventionId;
+ const positionOk=Number.isFinite(position.chainage);
+ const gpsGood=position.mode==='GPS'&&position.gpsGood&&Number.isFinite(position.gps?.pk);
+ const gpsOrdinal=gpsGood?position.gps.pk:NaN;
  let active=null,upcoming=null;
- const alerts=voiceAlerts();
- const soon=(item)=>{
-   if(!Number.isFinite(item.distance)||item.distance<=0||item.distance>2600)return;
+ const nearLimit=2400;
+ const consider=(item)=>{
+   if(!(item.distance>0&&item.distance<=nearLimit))return;
    if(!upcoming||item.distance<upcoming.distance)upcoming=item;
  };
- for(const a of alerts){
-   if(!voiceEligible(a,trip))continue;
+ for(const a of voiceAlerts()){
+   if(!voiceEligible(a,trip)||!positionOk)continue;
    if(a.bulletin){
-     const start=navVisualPoint(a.pkStart,via);
-     const end=navVisualPoint(a.pkEnd,via);
-     if(!Number.isFinite(start)||!Number.isFinite(end)||(!havePosition&&a.id!==savedId))continue;
-     const ds=havePosition?(start-position.chainage)*sign:NaN;
-     const de=havePosition?(end-position.chainage)*sign:NaN;
-     const insideRange=havePosition && ds<=0 && de>0;
-     const closedByGps=gpsReliable&&de<=0;
-     const closedByStation=isStation&&Number.isFinite(stationChain)&&((stationChain-end)*sign)>=180;
-     const closed=closedByGps||closedByStation;
-     const wasActive=a.id===savedId;
-     if((wasActive||insideRange) && !closed){
-       if(!active||(Number.isFinite(de)&&de<active.remaining))active={a,remaining:de,startDist:ds,startChain:start,endChain:end};
-     }else if(wasActive&&closed){
-       navRuntime.activePreventionId=null;
-     }else if(havePosition&&!closed&&ds>0){
-       soon({a,kind:'prevention',distance:ds});
+     const start=navVisualPoint(a.pkStart,via),end=navVisualPoint(a.pkEnd,via);
+     if(!Number.isFinite(start)||!Number.isFinite(end))continue;
+     // El rango se determina por los PK, sin mantener la señal por estado previo.
+     const startOrd=pkScalar(a.pkStart),endOrd=pkScalar(a.pkEnd);
+     const startPassed=gpsGood&&Number.isFinite(startOrd)
+       ?(gpsOrdinal-startOrd)*sign>=0 : (position.chainage-start)*sign>=0;
+     const endAhead=gpsGood&&Number.isFinite(endOrd)
+       ?(endOrd-gpsOrdinal)*sign>0 : (end-position.chainage)*sign>0;
+     const beginAhead=(start-position.chainage)*sign;
+     if(startPassed&&endAhead){
+       const remain=(end-position.chainage)*sign;
+       if(!active||Number(a.speed||Infinity)<Number(active.a.speed||Infinity))active={a,remain};
+     }else if(!startPassed){
+       consider({a,kind:'prevention',distance:beginAhead});
      }
-   }else if(havePosition){
+   }else{
      const recent=navRuntime.lastNotice;
      if(recent?.id===a.id&&now-recent.at<30000)continue;
-     if(a.triggerMode==='pk'){
-       const target=navVisualPoint(a.triggerPk,via);
-       if(Number.isFinite(target))soon({a,kind:'voice',distance:(target-position.chainage)*sign});
-     }else{
-       const targetStation=a.via==='both'&&a.segmentKey?(via==='via2'?a.locationVia2:a.locationVia1):a.location;
-       const target=stationRailChainageM(targetStation,via);
-       if(Number.isFinite(target))soon({a,kind:'voice',distance:(target-position.chainage)*sign});
+     let point=NaN;
+     if(a.triggerMode==='pk')point=navVisualPoint(a.triggerPk,via);
+     else{
+       const station=a.via==='both'&&a.segmentKey?(via==='via2'?a.locationVia2:a.locationVia1):a.location;
+       point=stationRailChainageM(station,via);
      }
+     if(Number.isFinite(point))consider({a,kind:'voice',distance:(point-position.chainage)*sign});
    }
  }
- if(havePosition&&trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
-   const at=stationRailChainageM('El Sol',via);
-   if(Number.isFinite(at))soon({a:{preset:'CORTE DOBLE · BELLOTO'},kind:'voice',distance:(at-position.chainage)*sign});
+ if(positionOk&&trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
+   const point=stationRailChainageM('El Sol',via);
+   if(Number.isFinite(point))consider({a:{id:'BELLOTO_CORTE',preset:'CORTE DOBLE · BELLOTO'},kind:'voice',distance:(point-position.chainage)*sign});
  }
- if(active){
-   navRuntime.activePreventionId=active.a.id;
-   navClearDistance('yellow');
-   navUi.signStart.hidden=false;
-   navUi.signStart.classList.add('is-active');
-   navSetPerspectiveMarker(navUi.signStart,1,'triangle');
-   navUi.signSpeed.textContent=String(active.a.speed||'!');
-   navUi.signStart.querySelector('.navTriangle')?.classList.remove('is-message');
-   navUi.signStartLabel.textContent=`PK ${pkForScreen(active.a.pkStart)} → ${pkForScreen(active.a.pkEnd)}`;
-
-   const totalLen=Math.max(1,Math.abs(active.endChain-active.startChain));
-   const progressRatio=Math.max(0,Math.min(1,(totalLen-Math.max(0,active.remaining))/totalLen));
-   const showGreen=progressRatio>=0.22 && active.remaining>0;
-   if(showGreen){
-     const smoothRemaining=navStableDistance('green',active.a.id,Math.max(0,active.remaining),.16,420);
-     const close=Math.max(0,Math.min(1,(progressRatio-.22)/.78));
-     navUi.signEnd.hidden=false;
-     navSetPerspectiveMarker(navUi.signEnd,close,'square');
-     navUi.signEndLabel.textContent=`PK ${pkForScreen(active.a.pkEnd)}${position.mode==='EST.'?' ≈':''}`;
-   }else{
-     navClearDistance('green');
-   }
-   navRuntime.greenFlash=null;
- }else{
+ const item=active||upcoming;
+ if(!item){
    navRuntime.activePreventionId=null;
-   navClearDistance('green');
-   if(upcoming){
-     const {a,kind,distance}=upcoming;
-     const stableDistance=navStableDistance('yellow',kind==='prevention'?a.id:`VOICE_${navAlertShortText(a)}`,distance,.16,420);
-     const close=Math.max(0,Math.min(1,1-stableDistance/2600));
-     navUi.signStart.hidden=false;
-     navSetPerspectiveMarker(navUi.signStart,close,'triangle');
-     navUi.signSpeed.textContent=kind==='prevention'?String(a.speed||'!'):'!';
-     navUi.signStart.querySelector('.navTriangle')?.classList.toggle('is-message',kind!=='prevention');
-     navUi.signStartLabel.textContent=kind==='prevention'?`PK ${pkForScreen(a.pkStart)} → ${pkForScreen(a.pkEnd)}`:navAlertShortText(a);
-   }else{
-     navClearDistance('yellow');
-   }
-   navRuntime.greenFlash=null;
+   navUi.signStart.classList.remove('is-active','is-estimated');
+   navHideMarker(navUi.signStart);
+   navClearDistance('yellow');
+   return;
  }
- // Los anuncios de estación continúan por voz; visualmente solo permanecen las referencias de vía.
+ const a=item.a,isActive=!!active,isPrevention=!!a.bulletin;
+ const markerKey=`${isPrevention?'P':'A'}:${a.id||navAlertShortText(a)}`;
+ const state= isActive?'active':'approach';
+ const changed=navUi.signStart.dataset.markerKey!==markerKey;
+ if(changed){
+   navUi.signStart.dataset.markerKey=markerKey;
+   navClearDistance('yellow');
+ }
+ navUi.signStart.hidden=false;
+ navUi.signStart.classList.toggle('is-active',isActive);
+ navUi.signStart.classList.toggle('is-estimated',position.mode!=='GPS');
+ const close=isActive?1:
+    Math.max(0,Math.min(1,1-navStableDistance('yellow',markerKey,item.distance,
+        position.mode==='GPS'?position.gps?.timestamp:null)/nearLimit));
+ navSetPerspectiveMarker(navUi.signStart,close,'triangle');
+ navUi.signSpeed.textContent=isPrevention?String(a.speed||'!'):'!';
+ navUi.signStart.querySelector('.navTriangle')?.classList.toggle('is-message',!isPrevention);
+ navUi.signStartLabel.textContent=isPrevention
+   ?`PK ${pkForScreen(a.pkStart)} → ${pkForScreen(a.pkEnd)}${position.mode==='GPS'?'':' · EST.'}`
+   :navAlertShortText(a);
+ navRuntime.activePreventionId=isActive?a.id:null;
 }
-
 
 // Solo GPS real. El respaldo temporal utilizado para PK/avisos NUNCA genera una velocidad.
 // Preferir la velocidad nativa del receptor; si falta, estimar con dos posiciones
