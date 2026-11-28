@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.54 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.55 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -422,6 +422,58 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  .navSign .navTriangle{width:71px;height:70px}
  .navSignEnd .navSquare{width:28px;height:28px}
 }
+
+/* V7.55 · Profundidad georreferenciada real: rails proyectados y hitos a distancia.
+   Apariencia solamente; registro, detector IMU y avisos de voz intactos. */
+#navCard{background:linear-gradient(155deg,#0b1b20,#081315 70%)!important;border-color:#275058!important}
+.navDepthScene{
+ height:clamp(350px,93vw,430px)!important;
+ background:radial-gradient(ellipse 100% 80% at 50% 95%,#0f3138 0%,#061c24 54%,#071317 100%)!important;
+ box-shadow:inset 0 0 38px #000b,0 12px 30px #0002;
+ isolation:isolate;overflow:hidden;
+}
+#navPerspectiveCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.navDepthScene::before,.navRail,.navSleeperField,.navDepthGlow{display:none!important}
+.navPkChip{z-index:11;top:12px;left:12px;opacity:1;background:#07181bdb;border-color:#3a6a69;padding:8px 10px}
+#navPkValue{font-size:14px}#navPkMode{font-size:9px}
+.navDepthOrigin{z-index:12;bottom:14px;left:12px;padding:9px 11px;border-color:#41696e;background:#07171de9;max-width:49%;transform-origin:left bottom}
+.navDepthOrigin span{font-size:17px}.navDepthOrigin small{font-size:10px}
+.navSpeedChip{z-index:12;left:12px;bottom:103px;max-width:45%;padding:9px 12px;border-color:#387d7f;background:#061d22e9}
+#navSpeedValue{font-size:clamp(32px,9vw,45px)}
+.navSign{position:absolute!important;left:auto!important;right:14px!important;width:max-content!important;max-width:53%!important;
+  transform-origin:right top!important;align-items:flex-end!important;gap:8px;z-index:9!important;
+  transition:top .28s ease-out,right .28s ease-out,transform .28s ease-out,opacity .3s ease-out,filter .3s ease-out!important;
+}
+.navSignStart{top:100px!important}.navSignEnd{top:180px!important}
+.navSign .navTriangle{width:103px;height:101px;padding:0 0 14px;background:#ffce17!important;
+  filter:drop-shadow(0 5px 14px #fcca2133);border:0!important;clip-path:polygon(50% 0%,100% 93%,0 93%)}
+.navSign .navTriangle strong{font-size:32px!important;line-height:.95;color:#0d1818!important}
+.navSign .navTriangle small{font-size:11px!important;color:#0d1818!important}
+.navSign .navTriangle::before,.navSign .navTriangle::after{display:none!important}
+.navSignStart.is-active .navTriangle{filter:drop-shadow(0 0 14px #ffd4497a)}
+.navSign>span{max-width:100%;font-size:11px;letter-spacing:.005em;color:#fff0aa;
+  border:1px solid #d2af3f;background:#17180cdb;border-radius:9px;padding:7px 9px;
+  box-shadow:0 4px 12px #0005;line-height:1.24}
+.navSignEnd .navSquare{width:53px;height:53px;border-radius:7px;background:#22e58d;
+  border:3px solid #b9ffdb;box-shadow:0 0 24px #2be38a6b}
+.navSignEnd>span{border-color:#3d9678;color:#b6f7d9;background:#061d17eb}
+#navNotice{z-index:10!important;top:auto!important;bottom:38px!important;right:12px!important;
+  width:51%!important;max-width:51%!important;max-height:86px;min-height:0;
+  padding:10px!important;border-radius:12px;box-shadow:0 8px 25px #0008;background:#28200fec}
+#navNoticeText{font-size:12px}
+#navNoticeMeta{font-size:10px}
+.navProgressShell{z-index:13;height:6px;bottom:6px;left:12px;right:12px;background:#25404680}
+#navProgressFill{background:linear-gradient(90deg,#199eaa,#8dfff3)}
+@media (max-width:380px){
+ .navDepthScene{height:360px!important}
+ .navSign .navTriangle{width:94px;height:92px;padding-bottom:12px}
+ .navSign .navTriangle strong{font-size:27px!important}
+ .navSignEnd .navSquare{width:45px;height:45px}
+ .navSpeedChip{bottom:92px;left:9px}
+ .navPkChip{left:9px;top:9px}
+ .navSign>span{font-size:10px}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -438,7 +490,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.54</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.55</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -474,6 +526,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
         <section id="navCard" aria-label="Navegación del servicio">
           <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navSource">GPS · ESPERANDO</span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
+            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas>
             <div class="navDepthGlow" aria-hidden="true"></div>
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
@@ -2959,7 +3012,7 @@ let navSegmentHistory=null;
 const navUi={
  card:document.getElementById('navCard'),title:document.getElementById('navTitle'),source:document.getElementById('navSource'),
  from:document.getElementById('navFrom'),stationKind:document.getElementById('navStationKind'),stationBox:document.getElementById('navSingleStation'),to:document.getElementById('navTo'),progress:document.getElementById('navProgressFill'),track:document.getElementById('navTrack'),depthTarget:document.getElementById('navDepthTarget'),
- next:document.getElementById('navNext'),timerLabel:document.getElementById('navTimerTitle'),timer:document.getElementById('navMainTimer'),secondaryLabel:document.getElementById('navSecondaryLabel'),secondary:document.getElementById('navSecondaryTimer'),tertiaryLabel:document.getElementById('navTertiaryLabel'),total:document.getElementById('navTotalTimer'),pk:document.getElementById('navPkValue'),pkMode:document.getElementById('navPkMode'),depthState:document.getElementById('navDepthState'),speedChip:document.getElementById('navSpeedChip'),speed:document.getElementById('navSpeedValue'),signStart:document.getElementById('navSignStart'),signEnd:document.getElementById('navSignEnd'),signSpeed:document.getElementById('navSignSpeed'),signStartLabel:document.getElementById('navSignStartLabel'),signEndLabel:document.getElementById('navSignEndLabel'),
+ next:document.getElementById('navNext'),timerLabel:document.getElementById('navTimerTitle'),timer:document.getElementById('navMainTimer'),secondaryLabel:document.getElementById('navSecondaryLabel'),secondary:document.getElementById('navSecondaryTimer'),tertiaryLabel:document.getElementById('navTertiaryLabel'),total:document.getElementById('navTotalTimer'),pk:document.getElementById('navPkValue'),pkMode:document.getElementById('navPkMode'),depthState:document.getElementById('navDepthState'), canvas:document.getElementById('navPerspectiveCanvas'),speedChip:document.getElementById('navSpeedChip'),speed:document.getElementById('navSpeedValue'),signStart:document.getElementById('navSignStart'),signEnd:document.getElementById('navSignEnd'),signSpeed:document.getElementById('navSignSpeed'),signStartLabel:document.getElementById('navSignStartLabel'),signEndLabel:document.getElementById('navSignEndLabel'),
  estimate:document.getElementById('navEstimate'),notice:document.getElementById('navNotice'),noticeText:document.getElementById('navNoticeText'),
  noticeMeta:document.getElementById('navNoticeMeta'),noticeIcon:document.getElementById('navNoticeIcon'),tableToggle:document.getElementById('navTableToggle')
 };
@@ -3061,7 +3114,7 @@ function navRenderNotice(now=Date.now()){
  navUi.noticeMeta.textContent=item.source==='TIEMPO'?'EST. · SIN GPS':item.source==='GPS'?'GPS':'';
 }
 function navResetTrip(){
- navRuntime.seen.clear();navRuntime.lastNotice=null;navRuntime.noticeAt=0;navRuntime.source='';navRuntime.gpsLostSince=null;navRuntime.activePreventionId=null;navRuntime.greenFlash=null;navRuntime.lastReliableScene=null;
+ navRuntime.seen.clear();navRuntime.lastNotice=null;navRuntime.noticeAt=0;navRuntime.source='';navRuntime.gpsLostSince=null;navRuntime.activePreventionId=null;navRuntime.greenFlash=null;navRuntime.lastReliableScene=null;navRailState.paintedTravel=null;
  navUi.notice.classList.remove('show');
  imuLiveEl.classList.remove('table-open');navUi.tableToggle.textContent='VER ESTACIONES ▾';navUi.tableToggle.setAttribute('aria-expanded','false');
 }
@@ -3139,27 +3192,116 @@ function navScenePosition(trip,now,from,to,moving,stopped,finished){
  }
  return {fraction,chainage,mode,gps,via,ref,elapsed,gpsGood};
 }
+
+// V7.55: escena ferroviaria dibujada en perspectiva, dependiente de PK/posicion.
+// Este lienzo es exclusivamente visual. Ninguno de estos valores llega al detector.
+const navRailState={paintedTravel:null,lastMode:null,lastVia:null};
+function navDrawRails(position,trip){
+ const canvas=navUi.canvas;if(!canvas)return;
+ const rect=canvas.getBoundingClientRect();
+ const w=rect.width,h=rect.height;
+ if(w<10||h<10)return;
+ const ratio=Math.min(2,window.devicePixelRatio||1);
+ const cw=Math.round(w*ratio),ch=Math.round(h*ratio);
+ if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch;}
+ const g=canvas.getContext('2d');if(!g)return;
+ g.setTransform(ratio,0,0,ratio,0,0);
+ g.clearRect(0,0,w,h);
+ const cx=w*.5,horizon=h*.355,floor=h*1.07;
+ // Project a trackside point: as distance falls to zero it nears the bottom edge.
+ const project=(d)=>{
+   const v=Math.pow(205/(205+Math.max(0,d)),.76);
+   return {xLeft:cx-w*.405*v,xRight:cx+w*.405*v,y:horizon+(floor-horizon)*v,v};
+ };
+ // Ground lighting and fog, kept subtle to make the markers dominant.
+ const fog=g.createRadialGradient(cx,h*.67,3,cx,h*.67,w*.65);
+ fog.addColorStop(0,'rgba(28,104,114,.18)');fog.addColorStop(.55,'rgba(10,53,62,.08)');fog.addColorStop(1,'rgba(2,12,17,0)');
+ g.fillStyle=fog;g.fillRect(0,0,w,h);
+ const sign=trip.direction==='puerto'?-1:1;
+ const travel=Number.isFinite(position.chainage)?position.chainage*sign:0;
+ if(navRailState.paintedTravel===null||navRailState.lastVia!==position.via||navRailState.lastMode!==position.mode||
+    Math.abs(travel-navRailState.paintedTravel)>430){
+     navRailState.paintedTravel=travel;
+ }else{
+   // Smooth a *measured* GPS update between browser paints without predicting ahead.
+   navRailState.paintedTravel+=(travel-navRailState.paintedTravel)*.38;
+ }
+ navRailState.lastVia=position.via;navRailState.lastMode=position.mode;
+ const current=navRailState.paintedTravel;
+ const traceRail=(side,width,stroke,glow)=>{
+   g.beginPath();
+   for(let d=3000;d>=0;d-=30){
+     const p=project(d),x=side==='left'?p.xLeft:p.xRight;
+     if(d===3000)g.moveTo(x,p.y);else g.lineTo(x,p.y);
+   }
+   g.lineWidth=width;g.lineCap='round';g.strokeStyle=stroke;
+   g.shadowColor=glow;g.shadowBlur=width===3.2?13:2;g.stroke();g.shadowBlur=0;
+ };
+ // Underlay steel and cyan illuminated railheads.
+ traceRail('left',7,'rgba(23,58,65,.68)','transparent');
+ traceRail('right',7,'rgba(23,58,65,.68)','transparent');
+ traceRail('left',3.2,'rgba(133,238,231,.76)','rgba(92,232,228,.45)');
+ traceRail('right',3.2,'rgba(133,238,231,.76)','rgba(92,232,228,.45)');
+ // Fixed 36m-spaced sleepers: they actually move through the perspective as
+ // GPS chainage updates, not because an animation timer scrolls the track.
+ const period=60,start=Math.ceil(current/period)*period;
+ let priorY=-1e9;
+ for(let i=60;i>=0;i--){
+   const d=start+(i*period)-current;
+   if(d<0||d>3400)continue;
+   const p=project(d);if(p.y-priorY<3.2)continue;priorY=p.y;
+   const half=(p.xRight-p.xLeft)*.62;
+   const alpha=Math.max(.08,Math.min(.56,p.v*.60));
+   g.beginPath();g.moveTo(cx-half,p.y);g.lineTo(cx+half,p.y);
+   g.lineWidth=.6+3.5*p.v;g.lineCap='butt';
+   g.strokeStyle=`rgba(125,219,223,${alpha.toFixed(3)})`;g.stroke();
+ }
+ // Rail heads remain visually continuous above the sleepers.
+ traceRail('left',3.2,'rgba(133,238,231,.82)','rgba(92,232,228,.45)');
+ traceRail('right',3.2,'rgba(133,238,231,.82)','rgba(92,232,228,.45)');
+ // A translucent shadow along the bottom gives the camera a foreground.
+ const shade=g.createLinearGradient(0,h*.75,0,h);
+ shade.addColorStop(0,'rgba(1,11,15,0)');shade.addColorStop(1,'rgba(2,14,18,.28)');
+ g.fillStyle=shade;g.fillRect(0,h*.75,w,h*.25);
+}
+
 function navAlertShortText(a){
  if(a.bulletin)return `PREVENCIÓN ${a.speed||''} km/h`;
  const label=(a.preset==='Personalizado'?a.customText:a.preset)||a.customText||'AVISO';
  return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
 }
 function navSetPerspectiveMarker(el,close,profile='triangle'){
+ // A discrete PK is an object *ahead* of the user, not a fixed widget on the route.
+ // It approaches from the vanishing point and grows until it reaches the foreground.
  close=Math.max(0,Math.min(1,close));
- const pose=profile==='square'
-   ?{topFar:121,topNear:238,rightFar:120,rightNear:13,scaleFar:.24,scaleNear:1,opacityFar:.14,opacityNear:1}
-   :{topFar:66,topNear:97,rightFar:116,rightNear:12,scaleFar:.29,scaleNear:1,opacityFar:.16,opacityNear:1};
- const top=pose.topFar+(pose.topNear-pose.topFar)*close;
- const right=pose.rightFar+(pose.rightNear-pose.rightFar)*close;
- const scale=pose.scaleFar+(pose.scaleNear-pose.scaleFar)*close;
- const opacity=pose.opacityFar+(pose.opacityNear-pose.opacityFar)*close;
- el.style.setProperty('top',`${top.toFixed(1)}px`,'important');
+ const h=navUi.track?.clientHeight||400,w=navUi.track?.clientWidth||360;
+ const triangle=profile==='triangle',active=triangle&&el.classList.contains('is-active');
+ let y,right,scale,opacity;
+ if(active){
+   // Once the first marker is crossed, pin the yellow caution in view until the green limit.
+   y=h*.205;right=12;scale=1;opacity=1;
+ }else if(triangle){
+   // Incoming yellow marker: distant / dim -> larger / solid while advancing.
+   y=h*(.42-.215*close);
+   right=(w*.25)*(1-close)+12;
+   scale=.22+.78*close;
+   opacity=.18+.82*Math.pow(close,.75);
+ }else{
+   // The green boundary travels down toward the camera, never pinned beside yellow.
+   y=h*(.665+.175*Math.pow(close,1.22));
+   right=(w*.245)*(1-close)+12;
+   scale=.18+.94*close;
+   opacity=.12+.88*Math.pow(close,.85);
+ }
+ el.style.setProperty('top',`${y.toFixed(1)}px`,'important');
  el.style.setProperty('right',`${right.toFixed(1)}px`,'important');
- el.style.opacity=String(opacity.toFixed(2));
+ el.style.opacity=opacity.toFixed(3);
  el.style.transform=`scale(${scale.toFixed(3)})`;
+ el.style.filter=active?'drop-shadow(0 0 12px #ffcf255a)':`brightness(${(.56+.44*close).toFixed(2)})`;
  const label=el.querySelector(':scope > span');
- if(label)label.style.opacity=String(Math.max(.05,Math.min(1,(close-.18)/.55)).toFixed(2));
+ if(label)label.style.opacity=active?'1':Math.max(0,Math.min(1,(close-.43)/.39)).toFixed(2);
 }
+
 function navHideMarker(el){
  el.hidden=true;
  el.style.opacity='';
@@ -3188,6 +3330,7 @@ function navSceneSigns(trip,position,now=Date.now()){
  // y desaparece después de ser sobrepasada. La prevención activa se mantiene visible.
  navHideMarker(navUi.signStart);
  navHideMarker(navUi.signEnd);
+ navUi.signStart.classList.remove('is-active');
  const havePosition=Number.isFinite(position.chainage);
  const via=position.via,sign=trip.direction==='puerto'?-1:1;
  const gpsReliable=position.mode==='GPS'&&position.gpsGood;
@@ -3242,6 +3385,7 @@ function navSceneSigns(trip,position,now=Date.now()){
    navRuntime.activePreventionId=active.a.id;
    navRuntime.greenFlash=null;
    navUi.signStart.hidden=false;
+   navUi.signStart.classList.add('is-active');
    navSetPerspectiveMarker(navUi.signStart,1,'triangle');
    navUi.signSpeed.textContent=String(active.a.speed||'!');
    navUi.signStart.querySelector('.navTriangle')?.classList.remove('is-message');
@@ -3297,6 +3441,7 @@ function navRender(now=Date.now()){
  const from=route[at]||t.startStation||'—',to=route[at+1]||t.finalStation||'—';
  const moving=t.state==='MOVING',stopped=t.state==='STATION',waiting=t.state==='WAITING'||t.state==='LOCATING',finished=t.state==='FINISHED';
  const view=navScenePosition(t,now,from,to,moving,stopped,finished);
+ navDrawRails(view,t);
  const speedReading=navGpsSpeedKmh(now);
  navUi.speed.textContent=speedReading?(speedReading.derived?'≈':'')+speedReading.value:'--';
  navUi.speedChip.classList.toggle('unavailable',!speedReading);
