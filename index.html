@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.60 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.61 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.60 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.61 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* sin nombres de estación dentro del visor */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* Base de navegación anterior (reemplazada por V7.60). */
+/* Base de navegación anterior (reemplazada por V7.61). */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -475,7 +475,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.60: una sola baliza amarilla, espacial y estable. */
+/* V7.61: una sola baliza amarilla, espacial y estable. */
 .navSignEnd{display:none!important}
 .navSignStart{z-index:9!important}
 .navSign{transition:top .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s linear,filter .5s linear!important;will-change:top,transform,opacity;backface-visibility:hidden;contain:layout style;transform-origin:right top!important}
@@ -485,7 +485,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 .navSignStart>span{color:#ffe89c!important;text-align:center;max-width:180px;white-space:normal}
 
 
-/* V7.60 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
+/* V7.61 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
 #navSignStart,#navSignEnd{display:none!important}
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;contain:layout style}
 .navWorldMarker{
@@ -532,6 +532,50 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   .navWorldLabel{max-width:116px;font-size:9px}
 }
 
+
+/* V7.61 · Avisos ARRIBA y prevenciones ABAJO. Las balizas nunca comparten la franja de avisos. */
+#navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
+#navWorldAlerts{top:78px;left:47%;right:8px;bottom:57%;z-index:11}
+#navWorldPreventions{top:44%;left:43%;right:8px;bottom:16px;z-index:9}
+#navWorldSignals .navWorldMarker{position:absolute;left:50%;top:50%;opacity:0;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;flex-direction:row;gap:6px;
+  width:164px;height:73px;max-width:none;transform:translate(-50%,-50%) scale(.3);
+  transform-origin:center center;backface-visibility:hidden;will-change:top,left,transform,opacity;
+  transition:top .42s ease-out,left .42s ease-out,transform .42s ease-out,opacity .2s linear;
+}
+#navWorldSignals .navWorldTriangle{position:relative;flex:0 0 67px;width:67px;height:65px;
+  padding-bottom:10px;background:#ffd02b;clip-path:polygon(50% 0%,100% 94%,0 94%)}
+#navWorldSignals .navWorldTriangle::before{content:'';position:absolute;inset:5px 5px 7px;
+  background:#071a20;clip-path:polygon(50% 0%,100% 94%,0 94%);opacity:1;
+  display:block;transition:opacity .2s linear}
+#navWorldSignals .navWorldTriangle strong{font-size:23px}
+#navWorldSignals .navWorldTriangle small{font-size:9px}
+#navWorldSignals .navWorldLabel{flex:0 0 90px;max-width:90px;font-size:10px;line-height:1.12;
+  min-height:25px;max-height:65px;overflow:hidden;padding:4px 5px}
+#navWorldPreventions .navWorldMarker.is-active{filter:drop-shadow(0 0 12px rgba(255,205,39,.48))}
+#navWorldPreventions .navWorldMarker.is-active .navWorldTriangle::before{opacity:0}
+#navWorldPreventions .navWorldMarker.is-active .navWorldTriangle strong,
+#navWorldPreventions .navWorldMarker.is-active .navWorldTriangle small{color:#142024}
+#navWorldAlerts .navWorldMarker{width:160px;height:44px;gap:7px}
+#navWorldAlerts .navVoiceIcon{height:30px;width:31px;flex:0 0 31px;border-radius:9px;
+  display:grid;place-items:center;font-size:19px;font-weight:900;color:#ffe29a;
+  background:rgba(116,75,19,.26);border:1px solid #b88c42}
+#navWorldAlerts .navWorldLabel{color:#ffe2a7;background:rgba(48,34,14,.87);
+  border:1px solid rgba(240,190,93,.48);font-size:10px;max-width:118px;flex:1 1 auto;min-width:0;
+  overflow-wrap:anywhere}
+/* Aviso en curso siempre en la banda SUPERIOR, nunca sobre una baliza. */
+#navCard #navNotice{position:absolute!important;top:9px!important;right:8px!important;left:auto!important;
+  bottom:auto!important;width:51%!important;max-width:51%!important;min-height:0!important;
+  max-height:59px!important;padding:6px 8px!important;margin:0!important;
+  z-index:12!important;overflow:hidden;border-radius:10px;gap:6px}
+#navCard #navNoticeText{font-size:11px;line-height:1.12}
+#navCard #navNoticeMeta{font-size:9px;line-height:1.05}
+@media(max-width:390px){
+  #navWorldAlerts{top:75px;left:47%;right:6px;bottom:59%}
+  #navWorldPreventions{top:43%;left:43%;right:6px;bottom:15px}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -548,7 +592,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.60</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.61</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -591,7 +635,10 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div class="navSleeperField" aria-hidden="true"></div>
             <div class="navPkChip" id="navPkChip"><span id="navPkValue">PK —</span><small id="navPkMode">GPS</small></div>
             <div id="navDepthTarget" class="navDepthTarget"><small>PRÓXIMA ESTACIÓN</small><span id="navTo">—</span></div>
-            <div id="navWorldSignals" aria-label="Balizas y avisos próximos" aria-live="off"></div>
+            <div id="navWorldSignals" aria-live="off">
+              <div id="navWorldAlerts" class="navWorldLane" aria-label="Avisos próximos"></div>
+              <div id="navWorldPreventions" class="navWorldLane" aria-label="Prevenciones de velocidad"></div>
+            </div>
             <div id="navSignStart" class="navSign navSignStart" hidden>
               <div class="navTriangle"><strong id="navSignSpeed">40</strong><small id="navSignUnit">km/h</small></div>
               <span id="navSignStartLabel">INICIO</span>
@@ -3410,31 +3457,37 @@ function navVisualPoint(pk,via){
  return NaN;
 }
 function navResetWorldSignals(){
- const layer=document.getElementById('navWorldSignals');
- if(layer)layer.replaceChildren();
+ const alerts=document.getElementById('navWorldAlerts');
+ const preventions=document.getElementById('navWorldPreventions');
+ alerts?.replaceChildren();preventions?.replaceChildren();
  navRuntime.worldMarkers.clear();
+ navRuntime.worldCounts={voice:0,prevention:0};
 }
 function navWorldNode(entry){
  const key=entry.key;
  let state=navRuntime.worldMarkers.get(key);
  if(state)return state;
- const node=document.createElement('div');
- node.className='navWorldMarker';
+ const node=document.createElement('div');node.className='navWorldMarker';
  node.setAttribute('aria-hidden','true');
- const sign=document.createElement('div');sign.className='navWorldTriangle';
- const speed=document.createElement('strong');
- const unit=document.createElement('small');unit.textContent='km/h';
- sign.append(speed,unit);
+ let sign,speed,unit;
+ if(entry.kind==='voice'){
+   sign=document.createElement('div');sign.className='navVoiceIcon';sign.textContent='🔔';
+   speed=null;unit=null;
+ }else{
+   sign=document.createElement('div');sign.className='navWorldTriangle';
+   speed=document.createElement('strong');unit=document.createElement('small');unit.textContent='km/h';
+   sign.append(speed,unit);
+ }
  const label=document.createElement('span');label.className='navWorldLabel';
  node.append(sign,label);
- const layer=document.getElementById('navWorldSignals');
+ const layer=document.getElementById(entry.kind==='voice'?'navWorldAlerts':'navWorldPreventions');
  layer?.append(node);
- state={node,speed,unit,label,distance:null,stamp:null,mode:null};
+ state={node,speed,unit,label,distance:null,stamp:null,mode:null,kind:entry.kind};
  navRuntime.worldMarkers.set(key,state);
  return state;
 }
 function navWorldDistance(state,distance,stamp,mode){
- // Un valor por nueva posición GPS, sin reinterpolar la misma muestra 10 veces.
+ // Evitar temblores por la misma muestra GPS y por oscilaciones de unos metros.
  if(!Number.isFinite(distance))return distance;
  if(state.mode!==mode||state.distance===null||Math.abs(distance-state.distance)>800){
    state.distance=distance;state.stamp=stamp;state.mode=mode;return distance;
@@ -3442,69 +3495,67 @@ function navWorldDistance(state,distance,stamp,mode){
  if(stamp===state.stamp)return state.distance;
  state.stamp=stamp;
  const delta=distance-state.distance;
- // GPS tiembla algunos metros: una baliza próxima no vuelve hacia el fondo.
  if(delta>0&&delta<35)return state.distance;
  if(Math.abs(delta)<9)return state.distance;
  state.distance=Math.max(0,state.distance+Math.max(-150,Math.min(60,delta*.4)));
  return state.distance;
 }
 function navWorldLayout(entries,position,now){
- const layer=document.getElementById('navWorldSignals');
- if(!layer)return;
- const w=navUi.track?.clientWidth||350,h=navUi.track?.clientHeight||390;
  const seen=new Set();
- const active=entries.filter(e=>e.active).sort((a,b)=>a.endDistance-b.endDistance);
- const future=entries.filter(e=>!e.active).sort((a,b)=>a.distance-b.distance);
  const source=position.mode==='GPS'?'GPS':'EST.';
  const stamp=source==='GPS'?position.gps?.timestamp:Math.floor(now/500);
- // Las activas se mantienen visibles mientras corre SU PROPIO intervalo de PK.
- // Los hitos siguientes se acercan simultáneamente por el costado derecho.
- active.forEach((entry,i)=>{
-   const state=navWorldNode(entry);seen.add(entry.key);
-   const {node,speed,unit,label}=state;
-   node.classList.add('is-active');node.classList.toggle('is-estimated',source!=='GPS');
-   node.classList.toggle('is-message',entry.kind==='voice');
-   speed.textContent=entry.text;unit.textContent=entry.kind==='voice'?'':'km/h';
-   label.textContent=entry.label;
-   label.style.opacity='1';
-   // Apilado de restricciones simultáneas, sin ocupar el carril de los próximos hitos.
-   const scale=i===0?1:Math.max(.74,.95-i*.08);
-   const x=w-(i%2===0?72:78),y=h*(.19+Math.floor(i/1)*.215);
-   node.style.zIndex=String(20-i);
-   node.style.left=`${Math.round(x)}px`;
-   node.style.top=`${Math.round(y)}px`;
-   node.style.transform=`translate(-50%,-50%) scale(${scale.toFixed(3)})`;
-   node.style.opacity='1';
- });
- let previousY=h*.96,previousScale=0;
- future.forEach((entry,index)=>{
-   const state=navWorldNode(entry);seen.add(entry.key);
-   const {node,speed,unit,label}=state;
-   node.classList.remove('is-active');node.classList.toggle('is-estimated',source!=='GPS');
-   node.classList.toggle('is-message',entry.kind==='voice');
-   speed.textContent=entry.text;unit.textContent=entry.kind==='voice'?'':'km/h';
-   label.textContent=entry.label;
-   const d=navWorldDistance(state,entry.distance,stamp,source);
-   const horizon=h*.355, floor=h*1.07;
-   const depth=Math.pow(205/(205+Math.max(0,d)),.76);
-   // Coincide con la perspectiva dibujada para el riel derecho.
-   let y=Math.min(h*.83,horizon+(floor-horizon)*depth);
-   const naturalScale=Math.max(.17,Math.min(.96,.17+.79*Math.pow(1-d/2400,1.07)));
-   const scale=naturalScale*(index===0?1:index===1?.72:Math.max(.38,.61-(index-2)*.07));
-   const half=entry.kind==='voice'?35:44;
-   const x=Math.min(w-half*scale-8,w*.5+w*.405*depth+w*.055+half*scale);
-   // Si hay varias balizas cercanas, ordenar sin sobreponerlas.
-   const gap=index===0?0:(previousScale+scale)*57+9;
-   y=Math.max(h*.36,Math.min(y,previousY-gap));
-   previousY=y;previousScale=scale;
-   node.style.zIndex=String(10-Math.round(d/320));
-   node.style.left=`${Math.round(x)}px`;
-   node.style.top=`${Math.round(y)}px`;
-   node.style.transform=`translate(-50%,-50%) scale(${scale.toFixed(3)})`;
-   node.style.opacity=String(Math.max(.28,Math.min(.88,.27+.61*(1-d/2400))).toFixed(2));
-   label.style.opacity=String(Math.max(0,Math.min(1,(1-d/2400-.25)/.5)).toFixed(2));
- });
- // Solo desaparece la prevención cuyo PK final fue sobrepasado.
+ const preventions=entries.filter(e=>e.kind==='prevention');
+ const notices=entries.filter(e=>e.kind==='voice');
+ // Independientes: una lista no puede desplazar ni ocultar a la otra.
+ function arrange(items,kind){
+   const lane=document.getElementById(kind==='voice'?'navWorldAlerts':'navWorldPreventions');
+   if(!lane)return;
+   const w=lane.clientWidth||174,h=lane.clientHeight||178;
+   // Los futuros en orden de lejanía; los activos al final, en primer plano.
+   const future=items.filter(e=>!e.active).sort((a,b)=>b.distance-a.distance);
+   const active=items.filter(e=>e.active).sort((a,b)=>b.endDistance-a.endDistance);
+   const ordered=[...future,...active];
+   const n=ordered.length;
+   navRuntime.worldCounts ||= {voice:0,prevention:0};
+   const densityChanged=navRuntime.worldCounts[kind]!==n;
+   navRuntime.worldCounts[kind]=n;
+   if(!n)return;
+   const pitch=h/n;
+   const markerW=kind==='voice'?160:164;
+   const markerH=kind==='voice'?44:73;
+   // Reducir por densidad para conservar TODAS las balizas (también las anidadas).
+   const fit=Math.min(1,(pitch-2)/markerH,(w-4)/markerW);
+   ordered.forEach((entry,i)=>{
+     const state=navWorldNode(entry);seen.add(entry.key);
+     const {node,speed,unit,label}=state;
+     // Sin cruces transitorios cuando cambia la cantidad de balizas.
+     node.style.transition=densityChanged?'none':'';
+     const isActive=!!entry.active;
+     node.classList.toggle('is-active',isActive);
+     node.classList.toggle('is-estimated',source!=='GPS');
+     if(speed)speed.textContent=entry.text;
+     if(unit)unit.textContent='km/h';
+     label.textContent=entry.label;
+     const d=isActive?0:navWorldDistance(state,entry.distance,stamp,source);
+     const closeness=Math.max(0,Math.min(1,1-d/2400));
+     // A mayor proximidad crecen desde el punto focal hacia el borde derecho.
+     const depth=isActive?1:Math.pow(closeness,.64);
+     const scale=Math.max(.04,fit*(isActive?1:(.38+.62*depth)));
+     const leftBase=isActive?1:(.30+.70*depth);
+     const margin=markerW*scale/2+2;
+     const x=Math.max(margin,Math.min(w-margin,margin+(w-2*margin)*leftBase));
+     const y=pitch*(i+.5); // Bandas exclusivas: no se superponen por cercanía o GPS.
+     node.style.zIndex=String(isActive?20+i:4+i);
+     node.style.left=Math.round(x)+'px';
+     node.style.top=Math.round(y)+'px';
+     node.style.transform=`translate(-50%,-50%) scale(${scale.toFixed(3)})`;
+     node.style.opacity=String(isActive?1:Math.max(.35,Math.min(.92,.36+.56*depth)));
+     label.style.opacity=isActive?'1':String(Math.max(.45,Math.min(1,.45+.55*depth)));
+   });
+ }
+ arrange(notices,'voice');
+ arrange(preventions,'prevention');
+ // Eliminar solo los hitos que han quedado fuera de su propio rango PK.
  for(const [key,state] of navRuntime.worldMarkers){
    if(!seen.has(key)){state.node.remove();navRuntime.worldMarkers.delete(key);}
  }
