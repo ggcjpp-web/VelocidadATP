@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.61 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.62 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.61 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.62 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* sin nombres de estación dentro del visor */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* Base de navegación anterior (reemplazada por V7.61). */
+/* Base de navegación anterior (reemplazada por V7.62). */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -475,7 +475,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.61: una sola baliza amarilla, espacial y estable. */
+/* V7.62: una sola baliza amarilla, espacial y estable. */
 .navSignEnd{display:none!important}
 .navSignStart{z-index:9!important}
 .navSign{transition:top .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s linear,filter .5s linear!important;will-change:top,transform,opacity;backface-visibility:hidden;contain:layout style;transform-origin:right top!important}
@@ -485,7 +485,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 .navSignStart>span{color:#ffe89c!important;text-align:center;max-width:180px;white-space:normal}
 
 
-/* V7.61 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
+/* V7.62 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
 #navSignStart,#navSignEnd{display:none!important}
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;contain:layout style}
 .navWorldMarker{
@@ -533,7 +533,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.61 · Avisos ARRIBA y prevenciones ABAJO. Las balizas nunca comparten la franja de avisos. */
+/* V7.62 · Avisos ARRIBA y prevenciones ABAJO. Las balizas nunca comparten la franja de avisos. */
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
 #navWorldAlerts{top:78px;left:47%;right:8px;bottom:57%;z-index:11}
@@ -576,6 +576,78 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   #navWorldPreventions{top:43%;left:43%;right:6px;bottom:15px}
 }
 
+
+/* V7.62: ubicación compacta, única referencia PK y velocidad. */
+#navTrack .navSpeedChip{
+  position:absolute!important;left:12px!important;top:12px!important;
+  bottom:auto!important;right:auto!important;z-index:13!important;
+  width:136px;min-width:0!important;max-width:43%!important;
+  background:rgba(5,23,27,.94);border:1px solid #3b7778;
+  border-radius:14px;padding:9px 12px 10px;opacity:1;
+}
+#navTrack .navSpeedChip small{font-size:9px;line-height:1.1}
+#navSpeedValue{font-size:clamp(33px,10vw,47px)!important;line-height:1.05}
+#navTrack .navSpeedReading{justify-content:flex-start;align-items:baseline;gap:4px;margin:2px 0 6px}
+#navTrack .navSpeedReading span{font-size:12px}
+#navTrack .navSpeedChip .navPkChip{
+  position:static!important;inset:auto!important;display:block!important;
+  background:none!important;opacity:1!important;border:0!important;
+  padding:6px 0 0!important;margin:0!important;border-radius:0!important;
+  min-width:0!important;text-align:left!important;
+  border-top:1px solid rgba(125,196,193,.24)!important;
+}
+#navTrack .navPkChip #navPkValue{font-size:13px!important;line-height:1.15;color:#bdeae6}
+#navTrack #navPkMode{display:none!important}
+#navTrack #navSingleStation{display:none!important} /* Estaciones solo por audio y en el registro. */
+/* Arriba únicamente avisos. Abajo únicamente balizas de prevención. */
+#navWorldAlerts{z-index:11}
+#navWorldPreventions{z-index:9}
+#navWorldPreventions .navWorldMarker{
+  width:130px!important;height:110px!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;gap:3px!important;
+}
+#navWorldPreventions .navWorldTriangle{
+  position:relative!important;width:82px!important;height:81px!important;
+  flex:0 0 81px!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-end!important;
+  gap:1px!important;clip-path:none!important;overflow:visible!important;
+  background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+#navWorldPreventions .navWorldTriangle::before,
+#navWorldPreventions .navWorldTriangle::after{display:none!important}
+#navWorldPreventions .navWorldShape{
+  position:absolute;left:0;top:0;width:100%;height:100%;
+  display:block;overflow:visible;pointer-events:none;
+}
+#navWorldPreventions .navWorldRing{fill:#ffd83d}
+#navWorldPreventions .navWorldSolid{fill:#ffd01b;opacity:0;transition:opacity .22s linear}
+#navWorldPreventions .navWorldMarker.is-active .navWorldSolid{opacity:1}
+#navWorldPreventions .navWorldTriangle strong,
+#navWorldPreventions .navWorldTriangle small{
+  position:relative!important;z-index:2;color:#ffd946!important;
+  line-height:1!important;margin:0!important;text-align:center;
+}
+#navWorldPreventions .navWorldTriangle strong{font-size:25px!important}
+#navWorldPreventions .navWorldTriangle small{font-size:10px!important;margin-bottom:11px!important}
+#navWorldPreventions .navWorldMarker.is-active .navWorldTriangle strong,
+#navWorldPreventions .navWorldMarker.is-active .navWorldTriangle small{color:#0b1719!important}
+#navWorldPreventions .navWorldLabel{
+  flex:0 0 auto!important;display:block!important;
+  max-width:130px!important;width:auto!important;
+  min-height:0!important;max-height:29px!important;
+  padding:3px 4px!important;margin:0!important;
+  font-size:10px!important;line-height:1.15!important;
+  text-align:center!important;white-space:normal!important;overflow-wrap:anywhere;
+  border-radius:7px;
+}
+#navWorldPreventions .navWorldMarker.is-active{filter:drop-shadow(0 0 11px rgba(255,212,37,.46))}
+@media(max-width:380px){
+ #navTrack .navSpeedChip{top:9px!important;left:9px!important;width:124px;padding:8px 10px}
+ #navSpeedValue{font-size:37px!important}
+ #navTrack .navPkChip #navPkValue{font-size:12px!important}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -592,7 +664,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.61</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.62</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -633,7 +705,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
             <div class="navSleeperField" aria-hidden="true"></div>
-            <div class="navPkChip" id="navPkChip"><span id="navPkValue">PK —</span><small id="navPkMode">GPS</small></div>
+
             <div id="navDepthTarget" class="navDepthTarget"><small>PRÓXIMA ESTACIÓN</small><span id="navTo">—</span></div>
             <div id="navWorldSignals" aria-live="off">
               <div id="navWorldAlerts" class="navWorldLane" aria-label="Avisos próximos"></div>
@@ -651,6 +723,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div class="navSpeedChip unavailable" id="navSpeedChip" aria-label="Velocidad de desplazamiento por GPS">
               <small>VELOCIDAD</small>
               <div class="navSpeedReading"><strong id="navSpeedValue">--</strong><span>km/h</span></div>
+              <div class="navPkChip" id="navPkChip"><span id="navPkValue">PK —</span><small id="navPkMode" hidden></small></div>
             </div>
             <div id="navSingleStation" class="navDepthOrigin"><small id="navStationKind">ESTACIÓN</small><span id="navFrom">—</span></div>
             <div id="navDepthState" class="navDepthState">EN SERVICIO</div>
@@ -3475,8 +3548,18 @@ function navWorldNode(entry){
    speed=null;unit=null;
  }else{
    sign=document.createElement('div');sign.className='navWorldTriangle';
+   // Borde auténticamente hueco: dos contornos redondeados en SVG.
+   const ns='http://www.w3.org/2000/svg';
+   const outer='M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z';
+   const inner='M46.2 24 Q50 17 53.8 24 L81.8 72 Q86.5 79.7 77 79.7 L23 79.7 Q13.5 79.7 18.2 72 Z';
+   const svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navWorldShape');
+   svg.setAttribute('viewBox','0 0 100 94');svg.setAttribute('aria-hidden','true');
+   const ring=document.createElementNS(ns,'path');ring.setAttribute('class','navWorldRing');
+   ring.setAttribute('d',outer+' '+inner);ring.setAttribute('fill-rule','evenodd');
+   const solid=document.createElementNS(ns,'path');solid.setAttribute('class','navWorldSolid');solid.setAttribute('d',outer);
+   svg.append(ring,solid);
    speed=document.createElement('strong');unit=document.createElement('small');unit.textContent='km/h';
-   sign.append(speed,unit);
+   sign.append(svg,speed,unit);
  }
  const label=document.createElement('span');label.className='navWorldLabel';
  node.append(sign,label);
@@ -3521,8 +3604,8 @@ function navWorldLayout(entries,position,now){
    navRuntime.worldCounts[kind]=n;
    if(!n)return;
    const pitch=h/n;
-   const markerW=kind==='voice'?160:164;
-   const markerH=kind==='voice'?44:73;
+   const markerW=kind==='voice'?160:130;
+   const markerH=kind==='voice'?44:110;
    // Reducir por densidad para conservar TODAS las balizas (también las anidadas).
    const fit=Math.min(1,(pitch-2)/markerH,(w-4)/markerW);
    ordered.forEach((entry,i)=>{
@@ -3537,7 +3620,7 @@ function navWorldLayout(entries,position,now){
      if(unit)unit.textContent='km/h';
      label.textContent=entry.label;
      const d=isActive?0:navWorldDistance(state,entry.distance,stamp,source);
-     const closeness=Math.max(0,Math.min(1,1-d/2400));
+     const closeness=Math.max(0,Math.min(1,1-d/(kind==='prevention'?1000:2400)));
      // A mayor proximidad crecen desde el punto focal hacia el borde derecho.
      const depth=isActive?1:Math.pow(closeness,.64);
      const scale=Math.max(.04,fit*(isActive?1:(.38+.62*depth)));
@@ -3569,7 +3652,7 @@ function navSceneSigns(trip,position,now=Date.now()){
  if(!positionOk){navResetWorldSignals();navRuntime.activePreventionId=null;return;}
  const gpsGood=position.mode==='GPS'&&position.gpsGood&&Number.isFinite(position.gps?.pk);
  const gpsOrdinal=gpsGood?position.gps.pk:NaN;
- const nearLimit=2400,entries=[];
+ const preventionApproachM=1000,voiceApproachM=2400,entries=[];
  for(const a of voiceAlerts()){
    if(!voiceEligible(a,trip))continue;
    const isPrevention=!!a.bulletin || !!(a.useSpeed&&a.usePk&&a.pkStart&&a.pkEnd);
@@ -3587,7 +3670,7 @@ function navSceneSigns(trip,position,now=Date.now()){
      const e={key,kind:'prevention',a,text:String(a.speed||'!'),
        label:`PK ${pkForScreen(a.pkStart)} → ${pkForScreen(a.pkEnd)}`,
        endDistance:(end-position.chainage)*sign,distance,active:passedStart&&beforeEnd};
-     if(e.active||(!passedStart&&distance>0&&distance<=nearLimit))entries.push(e);
+     if(e.active||(!passedStart&&distance>0&&distance<=preventionApproachM))entries.push(e);
      continue;
    }
    const recent=navRuntime.lastNotice;
@@ -3599,13 +3682,13 @@ function navSceneSigns(trip,position,now=Date.now()){
      point=stationRailChainageM(station,via);
    }
    const distance=(point-position.chainage)*sign;
-   if(Number.isFinite(distance)&&distance>0&&distance<=nearLimit)
+   if(Number.isFinite(distance)&&distance>0&&distance<=voiceApproachM)
      entries.push({key:'A:'+String(a.id),kind:'voice',a,active:false,
        distance,text:'!',label:navAlertShortText(a)});
  }
  if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
    const at=stationRailChainageM('El Sol',via),distance=(at-position.chainage)*sign;
-   if(Number.isFinite(distance)&&distance>0&&distance<=nearLimit)
+   if(Number.isFinite(distance)&&distance>0&&distance<=voiceApproachM)
      entries.push({key:'A:BELLOTO_CORTE',kind:'voice',active:false,
        distance,text:'!',label:'CORTE DOBLE · BELLOTO'});
  }
@@ -3641,7 +3724,7 @@ function navRender(now=Date.now()){
  const view=navScenePosition(t,now,from,to,moving,stopped,finished);
  navDrawRails(view,t);
  const speedReading=navGpsSpeedKmh(now);
- navUi.speed.textContent=speedReading?(speedReading.derived?'≈':'')+speedReading.value:'--';
+ navUi.speed.textContent=speedReading?String(speedReading.value):'--';
  navUi.speedChip.classList.toggle('unavailable',!speedReading);
  navUi.speedChip.title=speedReading?(speedReading.derived?'Velocidad calculada entre posiciones GPS':'Velocidad indicada por GPS'):'Sin velocidad GPS fiable';
  updateBellotoCutUi();
@@ -3672,11 +3755,11 @@ function navRender(now=Date.now()){
  navUi.depthTarget.style.transform=`translateX(-50%) scale(${scale.toFixed(3)})`;
  navUi.depthTarget.style.opacity=String(.78+p*.22);
  navUi.depthTarget.style.filter='none';
- navUi.source.textContent=view.mode==='GPS'?'GPS':view.mode==='EST.'?'SIN GPS · EST.':view.gpsGood?'GPS':'SIN GPS';
+ navUi.source.textContent=view.mode==='GPS'?'GPS':'SIN GPS';
  navUi.source.classList.toggle('estimated',view.mode!=='GPS');
  const estimatedPk=view.mode==='EST.'?navEstimatedPk(from,to,view.via,p):'—';
- navUi.pk.textContent=view.mode==='GPS'?`PK ≈${view.gps.label}`:estimatedPk!=='—'?`PK ≈${estimatedPk}`:'PK —';
- navUi.pkMode.textContent=view.mode==='GPS'?'GPS':view.mode==='EST.'?'ESTIMADO':'—';
+ navUi.pk.textContent=view.mode==='GPS'?`PK ${view.gps.label}`:estimatedPk!=='—'?`PK ${estimatedPk}`:'PK —';
+ navUi.pkMode.textContent=''; // La procedencia está en el indicador de señal GPS.
  navUi.timerLabel.textContent='VIAJE';
  navUi.timer.textContent=fmtTenths(totalElapsed);
  navUi.secondaryLabel.textContent=stopped?'DETENCIÓN':moving?'TRAMO':'ESPERA';
