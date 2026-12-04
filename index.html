@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.62 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.63 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -369,7 +369,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){.navSpeedChip{bottom:74px;left:7px;min-width:100px;padding:6px 8px}.navSpeedReading span{font-size:11px}}
 
 
-/* V7.62 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
+/* V7.63 · Visor 3D: las referencias georreferenciadas se aproximan en perspectiva. */
 .navDepthScene{height:320px;isolation:isolate;background:radial-gradient(ellipse at 50% 82%,#153036 0%,#0b1c20 44%,#081215 90%)}
 .navDepthTarget,#navNext{display:none!important} /* sin nombres de estación dentro del visor */
 .navDepthGlow{opacity:.10}
@@ -412,7 +412,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* Base de navegación anterior (reemplazada por V7.62). */
+/* Base de navegación anterior (reemplazada por V7.63). */
 .navDepthOrigin{transform-origin:left bottom;transition:transform .3s,opacity .3s}
 .navSignStart,.navSignEnd{will-change:transform,top,right,opacity}
 .navSignStart{top:97px!important;right:12px!important}
@@ -475,7 +475,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.62: una sola baliza amarilla, espacial y estable. */
+/* V7.63: una sola baliza amarilla, espacial y estable. */
 .navSignEnd{display:none!important}
 .navSignStart{z-index:9!important}
 .navSign{transition:top .65s cubic-bezier(.22,.61,.36,1),transform .65s cubic-bezier(.22,.61,.36,1),opacity .5s linear,filter .5s linear!important;will-change:top,transform,opacity;backface-visibility:hidden;contain:layout style;transform-origin:right top!important}
@@ -485,7 +485,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 .navSignStart>span{color:#ffe89c!important;text-align:center;max-width:180px;white-space:normal}
 
 
-/* V7.62 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
+/* V7.63 · Hitos simultáneos y estables: una baliza por prevención, todas ancladas a su PK. */
 #navSignStart,#navSignEnd{display:none!important}
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden;contain:layout style}
 .navWorldMarker{
@@ -533,7 +533,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.62 · Avisos ARRIBA y prevenciones ABAJO. Las balizas nunca comparten la franja de avisos. */
+/* V7.63 · Avisos ARRIBA y prevenciones ABAJO. Las balizas nunca comparten la franja de avisos. */
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
 #navWorldAlerts{top:78px;left:47%;right:8px;bottom:57%;z-index:11}
@@ -577,7 +577,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.62: ubicación compacta, única referencia PK y velocidad. */
+/* V7.63: ubicación compacta, única referencia PK y velocidad. */
 #navTrack .navSpeedChip{
   position:absolute!important;left:12px!important;top:12px!important;
   bottom:auto!important;right:auto!important;z-index:13!important;
@@ -648,6 +648,36 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navTrack .navPkChip #navPkValue{font-size:12px!important}
 }
 
+
+/* V7.63 · Carga revisada de boletines PDF */
+.bulletinSetupBox{margin-top:12px;border:1px solid #33595a;border-radius:13px;padding:12px;background:#101e20;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bulletinSetupTitle{width:100%;font-size:11px;letter-spacing:.07em;font-weight:950;color:#ccf7ee}
+.bulletinStatus{font-size:11px;line-height:1.35;font-weight:750;color:#aed3d0;flex:1;min-width:150px}
+.bulletinOpenBtn{flex:none;padding:10px 12px;font-size:11px;letter-spacing:.02em;background:#244244;border:1px solid #457c7f;border-radius:10px;color:#d8fff9;font-weight:900}
+.bulletinSetupCompact{padding:9px 11px}
+.bulletinPdfModal[hidden],#bulletinPdfPreview[hidden]{display:none!important}
+.bulletinPdfModal{position:fixed;inset:0;z-index:250;background:#000e;overflow:auto;padding:max(12px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(15px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));display:flex;align-items:flex-start;justify-content:center}
+.bulletinPdfPanel{background:#101a1d;border:1px solid #366166;border-radius:18px;padding:14px;width:min(700px,100%);max-height:95vh;overflow:auto;color:#e7fffc}
+.bulletinPdfHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bulletinPdfHead strong{font-size:16px}
+.bulletinPdfHead button{font-size:11px;padding:9px 11px}
+.bulletinPdfIntro,.bulletinPdfFoot{font-size:11px;line-height:1.48;color:#b6cbcc}
+.bulletinPdfCurrent{font-size:12px;font-weight:900;border:1px solid #2b5155;background:#15282b;border-radius:11px;padding:10px;margin:12px 0}
+#bulletinPdfPick{width:100%;padding:12px;border-radius:10px}
+.bulletinPdfMessage{margin:9px 0;min-height:18px;font-size:12px;line-height:1.42;color:#d0e7e7}
+.bulletinPdfMessage.problem{color:#ffc2a1}
+.bulletinPdfSummary{font-size:12px;line-height:1.46;margin:10px 0;color:#d9fcf2}
+.bulletinPdfTableWrap{max-height:40vh;overflow:auto;border-radius:9px;border:1px solid #35585a;background:#091517}
+.bulletinPdfTable{border-collapse:collapse;width:100%;font-size:10px;white-space:nowrap}
+.bulletinPdfTable th,.bulletinPdfTable td{padding:7px 5px;border-bottom:1px solid #244347;text-align:left}
+.bulletinPdfTable th{position:sticky;top:0;background:#1d3538;color:#a6e8dd;z-index:1}
+.bulletinPdfTable td:nth-child(3){min-width:120px;white-space:normal}
+.bulletinPdfTable tr.cargo{opacity:.5}
+.bulletinPdfConfirm{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.45;margin:14px 0;color:#eafff6}
+.bulletinPdfConfirm input{margin-top:3px;width:18px;height:18px;accent-color:#6ce8d3;flex:none}
+#bulletinPdfApply{padding:12px;width:100%;font-size:11px;border-radius:10px}
+#bulletinPdfApply:disabled{opacity:.35}
+@media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 </style>
 </head>
 <body class="mode-imu">
@@ -664,7 +694,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.62</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.63</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -672,6 +702,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
           <div class="imuField"><label>N.º DE SERVICIOS</label><input id="imuServiceCount" type="number" inputmode="numeric" min="1" max="20" value="1"></div>
           <div class="imuField"><label>ENVÍO</label><div style="padding:13px 2px;font-size:12px;font-weight:850;opacity:.65">Todos juntos al final</div></div>
         </div>
+        <div class="bulletinSetupBox"><div class="bulletinSetupTitle">BOLETÍN DE VÍA</div><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026 01:29</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>CARGAR BOLETÍN PDF</button></div>
         <button id="imuSessionStartBtn" class="primary" style="width:100%;margin-top:11px;padding:15px">INICIAR SESIÓN</button>
         <div id="imuSessionMsg" class="imuCal"></div>
       </div>
@@ -694,6 +725,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
           <div id="imuCustomRouteFields" style="display:none"><select id="imuStart"></select><select id="imuEnd"></select></div>
         </div>
         <div id="imuCalText" class="imuCal"></div>
+        <div class="bulletinSetupBox bulletinSetupCompact"><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>ACTUALIZAR PDF</button></div>
         <button id="imuArmBtn" class="primary">ARMAR SERVICIO</button>
       </div>
       <div id="imuLive" class="imuLive">
@@ -798,7 +830,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
                 </div>
               </details>
             </div>
-            <div class="voiceListHeader"><strong id="voiceListCount">MENSAJES</strong><button id="voiceNewBtn" class="primary">＋ NUEVO</button></div>
+            <div class="voiceListHeader"><strong id="voiceListCount">MENSAJES</strong><button type="button" data-bulletin-open>BOLETÍN PDF</button><button id="voiceNewBtn" class="primary">＋ NUEVO</button></div>
             <select id="voiceFilter" aria-label="Filtrar avisos"><option value="all">Todas las vías</option><option value="via1">Vía 1</option><option value="via2">Vía 2</option></select>
             <div id="voiceList" class="voiceList"></div>
             <div class="voiceNote">Recordatorios complementarios. GPS y PK aproximados; confirmar las restricciones en las fuentes oficiales.</div>
@@ -882,6 +914,23 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   <div id="rotate">Gira el celular a posición horizontal.</div>
   <canvas id="scan"></canvas>
   <canvas id="read"></canvas>
+</div>
+<div id="bulletinPdfModal" class="bulletinPdfModal" role="dialog" aria-modal="true" aria-labelledby="bulletinPdfTitle" hidden>
+  <div class="bulletinPdfPanel">
+    <div class="bulletinPdfHead"><strong id="bulletinPdfTitle">BOLETÍN DE VÍA · PDF</strong><button type="button" id="bulletinPdfClose">CERRAR</button></div>
+    <p class="bulletinPdfIntro">Carga el PDF del boletín antes del turno. Se extraen vía, velocidad y PK de inicio y fin. Comprueba la tabla antes de actualizar.</p>
+    <div id="bulletinPdfCurrent" class="bulletinPdfCurrent"></div>
+    <input type="file" id="bulletinPdfFile" accept="application/pdf,.pdf" hidden>
+    <button type="button" id="bulletinPdfPick" class="primary">SELECCIONAR PDF</button>
+    <div id="bulletinPdfMessage" class="bulletinPdfMessage" role="status"></div>
+    <div id="bulletinPdfPreview" hidden>
+      <div id="bulletinPdfSummary" class="bulletinPdfSummary"></div>
+      <div class="bulletinPdfTableWrap"><table class="bulletinPdfTable"><thead><tr><th>N°</th><th>VÍA</th><th>LUGAR</th><th>INICIO</th><th>FIN</th><th>KM/H</th><th>TIPO</th></tr></thead><tbody id="bulletinPdfRows"></tbody></table></div>
+      <label class="bulletinPdfConfirm"><input id="bulletinPdfVerify" type="checkbox"> Verifiqué las vías, velocidades y PK con el boletín original.</label>
+      <button type="button" id="bulletinPdfApply" class="primary" disabled>GUARDAR BOLETÍN Y ACTIVAR PREVENCIONES</button>
+    </div>
+    <p class="bulletinPdfFoot">Si no cargas otro PDF, se conserva el último boletín aprobado en este dispositivo. No modifica los avisos personales. Los PDF escaneados sin texto no se leen automáticamente. La señalización y el boletín oficial prevalecen sobre esta guía.</p>
+  </div>
 </div>
 <script>
 'use strict';
@@ -1289,11 +1338,11 @@ const STATION_GPS_KEY='velocidadATP.stationGpsObservations.v2';
 const IMU_SESSION_KEY='velocidadATP.imuServiceSession.v1';
 
 
-// V7.30 · Prevenciones transcritas de la captura proporcionada por el usuario,
-// fechada 26/10/2026 16:31. No hay conexión a la publicación oficial para
-// actualizar vigencia automáticamente. La tabla se conserva separada del motor IMU.
-const PREVENTIONS_SOURCE='Efe / Prevenciones en vía · captura 26/10/2026 16:31';
-const PREVENTIONS_VERSION='2026-10-26.1';
+// Respaldo incluido: boletín PDF 04/12/2026 01:29, 16 prevenciones.
+// No se actualiza automáticamente desde EFE: requiere importar PDF y aprobar vista previa.
+// Tabla complementaria al ATP y boletín oficial; no modifica el motor IMU.
+const PREVENTIONS_SOURCE='Boletín de Vía · Datos CTC: 04/12/2026 01:29';
+const PREVENTIONS_VERSION='2026-12-04.0129';
 const PREVENTION_STATION_LEAD_M=1250; // Solo geometría aproximada, nunca distancias de postes topografiadas.
 const PREVENTION_GPS_LEAD_M=1000;
 const PREVENTIONS_PRESET=[
@@ -1303,7 +1352,7 @@ const PREVENTIONS_PRESET=[
   ['via1','06+11','06+16',40,'Prevención por geometría',false],
   ['via1','14+15','15+04',30,'Alabeo pronunciado a la entrada de Puente Las Cucharas, vigente desde el 24/5/11',false],
   ['via1','16+01','17+02',40,'Prevención por geometría',false],
-  ['via1','18+12','19+17',40,'Prevención por obras sector Valencia',false],
+  ['via1','18+12','19+16',40,'Prevención por obras sector Valencia',false],
   ['via1','19+17','20+05',50,'Prevención por geometría',false],
   ['via1','25+14','25+15',40,'Solo para trenes de carga',true],
   ['via1','38+05','38+08',40,'Alabeo por tiradura en puente',false],
@@ -1317,7 +1366,7 @@ const PREVENTIONS_PRESET=[
 ];
 function createPreventionAlert(row,i){
   const [via,start,end,speed,description,cargoOnly]=row;
-  return {id:`PREV20261026_${String(i+1).padStart(2,'0')}`,bulletin:true,bulletinSource:PREVENTIONS_SOURCE,
+  return {id:`PREV20261204_${String(i+1).padStart(2,'0')}`,bulletin:true,bulletinSource:PREVENTIONS_SOURCE,
     cargoOnly,preset:'Personalizado',customText:description,via,triggerMode:'pk',triggerPk:normalizePk(start),
     leadMode:'hybrid',leadValue:PREVENTION_GPS_LEAD_M,
     location:'',segmentKey:'',locationVia1:'',locationVia2:'',
@@ -1326,6 +1375,7 @@ function createPreventionAlert(row,i){
 }
 
 
+const PDF_BULLETIN_META_KEY='registro.ferroviario.boletinPDF.v1';
 const VOICE_GLOBAL_KEY='velocidadATP.voiceGlobal.v2';
 const VOICE_PRESETS=['Prevención','Nueva prevención','Personas en la vía','Hombres trabajando','Cruce desprotegido','Barreras en falla','Barrera peatonal en falla','Marcha restringida','Marcha de emergencia','Personalizado'];
 const COMMON_IMU_DESTINATIONS=['Puerto','El Belloto','Sargento Aldea','Limache'];
@@ -2664,12 +2714,17 @@ function defaultVoiceSettings(){return {alerts:[],enabled:true,speechStyle:'shor
 function loadVoiceSettings(){
   try{const x=JSON.parse(localStorage.getItem(VOICE_GLOBAL_KEY)||'null');voiceSettings=x&&Array.isArray(x.alerts)?{...defaultVoiceSettings(),...x}:defaultVoiceSettings();}
   catch(e){voiceSettings=defaultVoiceSettings();}
-  // Migración de una sola vez: NO sustituye, duplica ni borra los mensajes personales.
-  if(voiceSettings.bulletinVersion!==PREVENTIONS_VERSION){
-    const known=new Set(voiceSettings.alerts.map(a=>a.id));
-    PREVENTIONS_PRESET.forEach((row,i)=>{const a=createPreventionAlert(row,i);if(!known.has(a.id))voiceSettings.alerts.push(a);});
+  // No volver a insertar boletines de fábrica sobre uno importado desde PDF.
+  let imported=null;
+  try{imported=JSON.parse(localStorage.getItem(PDF_BULLETIN_META_KEY)||'null');}catch(e){}
+  if(imported?.confirmed&&Array.isArray(voiceSettings.alerts)&&voiceSettings.alerts.some(a=>a.bulletin&&a.pdfImport)){
+    voiceSettings.bulletinVersion=String(imported.version||'PDF');
+  }else if(voiceSettings.bulletinVersion!==PREVENTIONS_VERSION){
+    // Reemplazar SOLO las restricciones de boletines anteriores; preservar los avisos personales.
+    voiceSettings.alerts=voiceSettings.alerts.filter(a=>!a.bulletin);
+    PREVENTIONS_PRESET.forEach((row,i)=>voiceSettings.alerts.push(createPreventionAlert(row,i)));
     voiceSettings.bulletinVersion=PREVENTIONS_VERSION;
-    voiceSettings.pkAlertsEnabled=true; // El usuario pidió prevenciones activadas desde la instalación.
+    voiceSettings.pkAlertsEnabled=true;
     saveVoiceSettings();
   }
   return voiceSettings;
@@ -6160,6 +6215,223 @@ document.addEventListener('visibilitychange',()=>{
   }
   screenHiddenAt=null;
 });
+
+// V7.63: lector local de boletines PDF con confirmación explícita.
+const bulletinPdfModal=document.getElementById('bulletinPdfModal');
+const bulletinPdfFile=document.getElementById('bulletinPdfFile');
+const bulletinPdfPreview=document.getElementById('bulletinPdfPreview');
+const bulletinPdfApply=document.getElementById('bulletinPdfApply');
+const bulletinPdfVerify=document.getElementById('bulletinPdfVerify');
+const bulletinPdfMessage=document.getElementById('bulletinPdfMessage');
+let bulletinPdfCandidate=null;
+let bulletinPdfBusy=false;
+function pdfBulletinMeta(){
+  try{return JSON.parse(localStorage.getItem(PDF_BULLETIN_META_KEY)||'null');}catch(e){return null;}
+}
+function pdfBulletinStatus(){
+  const meta=pdfBulletinMeta();
+  return meta?.confirmed?`PDF vigente · ${meta.ctcDate||meta.filename||'fecha no indicada'} · ${meta.rows} prevenciones`:
+    `Boletín incluido · 04/12/2026 01:29 · ${PREVENTIONS_PRESET.length} prevenciones`;
+}
+function pdfBulletinRefreshStatus(){
+  document.querySelectorAll('[data-bulletin-status]').forEach(el=>el.textContent=pdfBulletinStatus());
+  document.getElementById('bulletinPdfCurrent').textContent=pdfBulletinStatus();
+}
+function pdfBulletinFeedback(message,isError=false){
+  bulletinPdfMessage.textContent=message;
+  bulletinPdfMessage.classList.toggle('problem',!!isError);
+}
+function pdfBulletinOpen(){
+  pdfBulletinRefreshStatus();
+  bulletinPdfModal.hidden=false;
+  bulletinPdfCandidate=null;
+  bulletinPdfPreview.hidden=true;
+  bulletinPdfVerify.checked=false;
+  bulletinPdfApply.disabled=true;
+  bulletinPdfFile.value='';
+  pdfBulletinFeedback('Selecciona un PDF con tabla de texto para analizarlo. El boletín vigente permanece intacto hasta confirmar.');
+}
+function pdfBulletinClose(){if(!bulletinPdfBusy)bulletinPdfModal.hidden=true;}
+function pdfBulletinXColumn(x,width){
+  // Proporciones de la tabla: N°, fecha, lugar, inicio PK/PST, fin PK/PST, vía, velocidad, descripción.
+  const f=x/width,limits=[.095,.170,.378,.416,.458,.498,.541,.579,.637];
+  for(let c=0;c<limits.length;c++)if(f<limits[c])return c;
+  return 9;
+}
+function pdfBulletinReadItems(items,width){
+  const ordered=items.filter(a=>typeof a.str==='string'&&a.str.trim()&&Array.isArray(a.transform)&&Number.isFinite(a.transform[4])&&Number.isFinite(a.transform[5]))
+    .map(a=>({s:a.str.trim(),x:a.transform[4],y:a.transform[5]}))
+    .sort((a,b)=>b.y-a.y||a.x-b.x);
+  const lines=[];
+  for(const a of ordered){
+    let row=lines[lines.length-1];
+    if(!row||Math.abs(row.y-a.y)>2.8){row={y:a.y,items:[]};lines.push(row);}
+    row.items.push(a);
+  }
+  return lines.map(line=>{
+    const c=Array.from({length:10},()=>[]);
+    for(const item of line.items.sort((a,b)=>a.x-b.x))c[pdfBulletinXColumn(item.x,width)].push(item.s);
+    return {y:line.y,cols:c.map(xs=>xs.join(' ').trim())};
+  });
+}
+function pdfBulletinParsePages(pages,filename='boletin.pdf'){
+  const results=[],errors=[];
+  let extractedText='',previous=null,previousY=0;
+  let sectionFound=false;
+  for(const page of pages){
+    const lines=pdfBulletinReadItems(page.items,page.width);
+    extractedText+='\n'+lines.map(x=>x.cols.join(' ')).join('\n');
+    for(const l of lines){
+      const c=l.cols;
+      if(/V[IÍ]A\s*[12]/i.test(c[0]||''))sectionFound=true;
+      // Respaldo si el generador PDF agrupa toda una fila en una sola pieza de texto.
+      if(!/^\d{2,5}$/.test(c[0])&&/^\d{2,5}\s+\d{4}[-/]\d{2}[-/]\d{2}\b/.test(c.join(' '))){
+        const m=c.join(' ').match(/^(\d{2,5})\s+(\d{4}[-/]\d{2}[-/]\d{2})\s+(.+?)\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+([12])\s+(\d{1,3})\s*Km\/h\s+(.+)$/i);
+        if(m){[c[0],c[1],c[2],c[3],c[4],c[5],c[6],c[7],c[8],c[9]]=[m[1],m[2],m[3],m[4],m[5],m[6],m[7],m[8],m[9]+' Km/h',m[10]];}
+      }
+      if(/^\d{2,5}$/.test(c[0])&&/^\d{4}[-/]\d{2}[-/]\d{2}$/.test(c[1])){
+        const id=Number(c[0]),startKm=Number(c[3]),startPst=Number(c[4]),endKm=Number(c[5]),endPst=Number(c[6]);
+        const via=Number(c[7]),speed=Number((c[8].match(/\b\d{1,3}\b/)||[])[0]);
+        const valid=[startKm,startPst,endKm,endPst,via,speed].every(Number.isInteger)&&
+          startKm>=0&&startKm<=42&&endKm>=0&&endKm<=42&&
+          startPst>=0&&startPst<=99&&endPst>=0&&endPst<=99&&[1,2].includes(via)&&speed>=5&&speed<=160&&
+          (via===1?(startKm*100+startPst)<(endKm*100+endPst):(startKm*100+startPst)>(endKm*100+endPst));
+        if(!valid){errors.push(`Fila N° ${id}: PK, vía o velocidad no reconocidos.`);previous=null;continue;}
+        const row={number:id,date:c[1],place:c[2],start:`${String(startKm).padStart(2,'0')}-${String(startPst).padStart(2,'0')}`,
+          end:`${String(endKm).padStart(2,'0')}-${String(endPst).padStart(2,'0')}`,via:`via${via}`,speed,
+          description:c[9],cargoOnly:false};
+        results.push(row);previous=row;previousY=l.y;
+      }else if(previous&&c.slice(0,9).every(x=>!x)&&c[9]&&Math.abs(l.y-previousY)<16){
+        previous.description+=' '+c[9];previousY=l.y;
+      }else if(l.cols.some(x=>x)&&c.slice(0,9).some(x=>x)){
+        previous=null;
+      }
+    }
+    previous=null;
+  }
+  const hdr=extractedText.replace(/\s+/g,' ');
+  const headerOk=/Bolet[ií]n\s+de\s+V[ií]a|PREVENCIONES\s+EN\s+V[IÍ]A/i.test(hdr);
+  const ctc=(hdr.match(/Datos\s*CTC\s*:\s*(\d{1,2}\/\d{1,2}\/\d{4})\s*(\d{1,2}:\d{2})/i)||[]);
+  const ctcDate=ctc[1]?`${ctc[1]} ${ctc[2]}`:'';
+  if(!headerOk)errors.push('No se identificó la cabecera «Boletín de Vía / Prevenciones en Vía».');
+  if(!sectionFound)errors.push('No se identificaron las secciones «VÍA 1 / VÍA 2».');
+  if(results.length<2)errors.push('Se reconocieron menos de dos filas de prevenciones. Puede ser un PDF escaneado o un formato distinto.');
+  const seen=new Set();
+  for(const row of results){
+    row.description=row.description.replace(/\s+/g,' ').trim();
+    row.cargoOnly=/\bSOLO\s+PARA\s+TRENES\s+DE\s+CARGA\b/i.test(row.description);
+    if(!row.place||!row.description)errors.push(`Fila N° ${row.number}: faltan lugar o descripción.`);
+    const key=`${row.via}:${row.number}`;
+    if(seen.has(key))errors.push(`Fila N° ${row.number} de ${row.via}: repetida.`);
+    seen.add(key);
+  }
+  return {rows:results,errors,filename,ctcDate,headerOk};
+}
+async function pdfBulletinLoadLibrary(){
+  if(window.pdfjsLib?.getDocument)return window.pdfjsLib;
+  const urls=[
+    ['https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs','https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs'],
+    ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs']
+  ];
+  let error=null;
+  for(const [moduleUrl,workerUrl] of urls){
+    try{
+      const lib=await import(moduleUrl);
+      lib.GlobalWorkerOptions.workerSrc=workerUrl;
+      return lib;
+    }catch(e){error=e;}
+  }
+  throw new Error('No se pudo cargar el lector PDF. Conecta el teléfono a internet al importar el boletín. El boletín anterior sigue guardado. '+String(error?.message||''));
+}
+async function pdfBulletinReadFile(file){
+  if(!file)return;
+  if(bulletinPdfBusy)return;
+  bulletinPdfBusy=true;bulletinPdfCandidate=null;bulletinPdfPreview.hidden=true;bulletinPdfApply.disabled=true;
+  try{
+    if(!/\.pdf$/i.test(file.name)&&file.type!=='application/pdf')throw new Error('Selecciona un archivo PDF.');
+    if(file.size>12*1024*1024)throw new Error('PDF demasiado grande (máximo 12 MB).');
+    pdfBulletinFeedback('Leyendo texto y columnas del PDF…');
+    const pdfjs=await pdfBulletinLoadLibrary();
+    const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false});
+    const doc=await task.promise;
+    try{
+      if(doc.numPages>12)throw new Error('El PDF supera el límite de 12 páginas.');
+      const pages=[];
+      for(let n=1;n<=doc.numPages;n++){
+        const pg=await doc.getPage(n),content=await pg.getTextContent();
+        const width=pg.view?.[2]-pg.view?.[0]||pg.getViewport({scale:1}).width;
+        pages.push({width,items:content.items});
+      }
+      const candidate=pdfBulletinParsePages(pages,file.name);
+      candidate.pageCount=doc.numPages;
+      if(candidate.errors.length){
+        pdfBulletinFeedback(`No se puede reemplazar el boletín: ${candidate.errors.join(' ')} El último boletín se mantiene.`,true);
+        return;
+      }
+      bulletinPdfCandidate=candidate;
+      const cargo=candidate.rows.filter(r=>r.cargoOnly).length;
+      const v1=candidate.rows.filter(r=>r.via==='via1').length,v2=candidate.rows.length-v1;
+      document.getElementById('bulletinPdfSummary').textContent=`${candidate.filename} · Datos CTC: ${candidate.ctcDate||'fecha no reconocida'} · ${candidate.rows.length} prevenciones (${v1} vía 1, ${v2} vía 2). ${cargo} solo carga (excluida del servicio de pasajeros).`;
+      document.getElementById('bulletinPdfRows').innerHTML=candidate.rows.map(r=>
+        `<tr class="${r.cargoOnly?'cargo':''}"><td>${r.number}</td><td>${r.via==='via1'?'1':'2'}</td><td>${escHtml(r.place)}</td><td>${pkForScreen(r.start)}</td><td>${pkForScreen(r.end)}</td><td>${r.speed}</td><td>${r.cargoOnly?'SOLO CARGA':'PASAJEROS'}</td></tr>`
+      ).join('');
+      bulletinPdfVerify.checked=false;
+      bulletinPdfPreview.hidden=false;
+      pdfBulletinFeedback('Extracción terminada. Revisa cuidadosamente los PK y la velocidad de todas las filas antes de aceptar.');
+    }finally{try{await doc.destroy();}catch(e){}}
+  }catch(e){pdfBulletinFeedback(`No fue posible leer este PDF: ${e.message||e}. Sigue vigente el último boletín.`,true);}
+  finally{bulletinPdfBusy=false;}
+}
+function pdfBulletinApply(){
+  if(!bulletinPdfCandidate||!bulletinPdfVerify.checked||bulletinPdfBusy)return;
+  if(imuOnlyTrip&&['MOVING','STATION'].includes(imuOnlyTrip.state)){
+    pdfBulletinFeedback('El boletín se debe actualizar antes de comenzar el servicio, no durante un viaje.',true);return;
+  }
+  if(!voiceSettings)loadVoiceSettings();
+  const parsed=bulletinPdfCandidate;
+  const oldAlerts=voiceSettings.alerts.filter(a=>!a.bulletin);
+  const newAlerts=parsed.rows.map((r,i)=>({
+    id:`PDFCTC_${r.via}_${r.number}`,bulletin:true,pdfImport:true,
+    bulletinNumber:r.number,bulletinSource:`Boletín PDF · ${parsed.ctcDate||parsed.filename}`,
+    cargoOnly:r.cargoOnly,preset:'Personalizado',customText:r.description,via:r.via,
+    triggerMode:'pk',triggerPk:r.start,leadMode:'hybrid',leadValue:PREVENTION_GPS_LEAD_M,
+    location:'',segmentKey:'',locationVia1:'',locationVia2:'',useSpeed:true,speed:String(r.speed),
+    usePk:true,pkStart:r.start,pkEnd:r.end,delayMs:0,repeatCount:2,enabled:true
+  }));
+  const version=`pdf:${parsed.ctcDate||parsed.filename}`;
+  const updated={...voiceSettings,alerts:[...oldAlerts,...newAlerts],bulletinVersion:version,pkAlertsEnabled:true};
+  const metadata={confirmed:true,filename:parsed.filename,ctcDate:parsed.ctcDate,rows:parsed.rows.length,
+    vias:{via1:parsed.rows.filter(r=>r.via==='via1').length,via2:parsed.rows.filter(r=>r.via==='via2').length},
+    loadedAt:new Date().toISOString(),version};
+  let previousVoice=null,previousMeta=null;
+  try{
+    previousVoice=localStorage.getItem(VOICE_GLOBAL_KEY);
+    previousMeta=localStorage.getItem(PDF_BULLETIN_META_KEY);
+    localStorage.setItem(VOICE_GLOBAL_KEY,JSON.stringify(updated));
+    localStorage.setItem(PDF_BULLETIN_META_KEY,JSON.stringify(metadata));
+  }catch(e){
+    // Si no se completó el guardado, recuperar el estado anterior.
+    try{
+      if(previousVoice===null)localStorage.removeItem(VOICE_GLOBAL_KEY);else localStorage.setItem(VOICE_GLOBAL_KEY,previousVoice);
+      if(previousMeta===null)localStorage.removeItem(PDF_BULLETIN_META_KEY);else localStorage.setItem(PDF_BULLETIN_META_KEY,previousMeta);
+    }catch(ignore){}
+    pdfBulletinFeedback('No fue posible guardar el boletín en este dispositivo. Revisa el espacio o permisos de almacenamiento.',true);
+    return;
+  }
+  voiceSettings=updated;
+  pkVoiceRuntime.clear();pkLastGPSProcessed=null;
+  pdfBulletinRefreshStatus();renderVoiceBar();renderVoiceList();
+  bulletinPdfCandidate=null;bulletinPdfPreview.hidden=true;
+  pdfBulletinFeedback(`Boletín actualizado y guardado: ${metadata.rows} prevenciones. La versión anterior fue reemplazada; tus avisos personales siguen intactos.`);
+}
+document.querySelectorAll('[data-bulletin-open]').forEach(b=>b.addEventListener('click',pdfBulletinOpen));
+document.getElementById('bulletinPdfClose').addEventListener('click',pdfBulletinClose);
+document.getElementById('bulletinPdfPick').addEventListener('click',()=>bulletinPdfFile.click());
+bulletinPdfFile.addEventListener('change',()=>pdfBulletinReadFile(bulletinPdfFile.files?.[0]));
+bulletinPdfVerify.addEventListener('change',()=>bulletinPdfApply.disabled=!bulletinPdfVerify.checked||!bulletinPdfCandidate);
+bulletinPdfApply.addEventListener('click',pdfBulletinApply);
+pdfBulletinRefreshStatus();
+
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 </script>
 </body>
