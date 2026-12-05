@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.64 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.65 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -679,17 +679,13 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.64 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.65 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
- position:absolute;left:10px;top:148px;bottom:21px;width:min(135px,39%);
+ position:absolute;left:10px;top:148px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
  color:#d7eeec;font-variant-numeric:tabular-nums;
 }
 #navSegmentStrip[hidden]{display:none!important}
-#navSegmentStrip .navStripTitle{
- color:#87b6b4;letter-spacing:.12em;font-size:9px;font-weight:900;
- padding:0 0 5px 4px;flex:0 0 auto;
-}
 #navSegmentStrip .navStripRoute{position:relative;flex:1;min-height:48px}
 #navSegmentStrip .navStripStation{
  position:absolute;left:0;right:0;font-size:10px;line-height:1.12;
@@ -700,23 +696,42 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSegmentStrip .navStripStationEnd{top:0}
 #navSegmentStrip .navStripStationStart{bottom:0}
 #navSegmentStrip .navStripLine{
- position:absolute;left:10px;top:23px;bottom:23px;width:2px;
+ position:absolute;left:11px;top:13px;bottom:13px;width:2px;
  border-radius:999px;background:#50898b;box-shadow:0 0 5px #3d85874d;
 }
 #navSegmentStrip .navStripStop{
- position:absolute;left:6px;width:10px;height:10px;box-sizing:border-box;
+ position:absolute;left:7px;width:10px;height:10px;box-sizing:border-box;
  border:2px solid #91cfce;border-radius:50%;background:#082328;
 }
 #navSegmentStrip .navStripStop.end{top:-4px}
 #navSegmentStrip .navStripStop.start{bottom:-4px}
 #navSegmentStrip .navStripDots{position:absolute;inset:0;overflow:visible}
-#navSegmentStrip .navStripDot{
- position:absolute;left:1px;width:8px;height:8px;
- border-radius:50%;border:1.5px solid #ffe185;background:#0e2021;
- transform:translate(-50%,-50%);box-shadow:0 0 0 2px #071719;
- transition:top .34s linear,background .2s linear;
+#navSegmentStrip .navStripMarker{
+ position:absolute;left:1px;transform:translate(-50%,-50%);
+ display:flex;flex-direction:column;align-items:center;gap:2px;
+ transform-origin:center center;z-index:1;
 }
-#navSegmentStrip .navStripDot.is-active{background:#ffce31;border-color:#ffea91;box-shadow:0 0 0 2px #071719,0 0 7px #ffc73688}
+#navSegmentStrip .navStripShape{
+ display:flex;align-items:center;justify-content:center;
+ box-sizing:border-box;text-align:center;font-weight:1000;
+ letter-spacing:-.03em;line-height:1;color:#0e1a1a;
+}
+#navSegmentStrip .navStripMarker.prevention .navStripShape{
+ width:18px;height:16px;clip-path:polygon(50% 0%,100% 100%,0 100%);
+ background:#ffd83d;border:1.5px solid #fff0a2;color:#171d1d;
+ font-size:8px;padding-top:4px;box-shadow:0 0 0 2px #071719;
+}
+#navSegmentStrip .navStripMarker.prevention.is-active .navStripShape{box-shadow:0 0 0 2px #071719,0 0 7px rgba(255,206,49,.52)}
+#navSegmentStrip .navStripMarker.notice .navStripShape{
+ width:11px;height:11px;border-radius:999px;background:#ffd27b;
+ border:1.5px solid #fff0bf;color:#412700;font-size:8px;
+ box-shadow:0 0 0 2px #071719;
+}
+#navSegmentStrip .navStripMarker.notice.is-active .navStripShape{box-shadow:0 0 0 2px #071719,0 0 6px rgba(255,215,145,.46)}
+#navSegmentStrip .navStripMarker .navStripMeta{
+ font-size:7px;line-height:1;min-height:7px;font-weight:950;
+ color:#ffe396;text-shadow:0 1px 2px #041314;white-space:nowrap;
+}
 #navSegmentStrip .navStripYou{
  position:absolute;left:1px;width:12px;height:12px;
  background:#c9fff6;border:2px solid #166a6e;border-radius:50%;
@@ -727,6 +742,8 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 @media(max-width:380px){
  #navSegmentStrip{left:8px;top:139px;bottom:20px;width:min(118px,38%)}
  #navSegmentStrip .navStripStation{font-size:9px}
+ #navSegmentStrip .navStripMarker.prevention .navStripShape{width:16px;height:15px;font-size:7px;padding-top:4px}
+ #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 </style>
 </head>
@@ -744,7 +761,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.64</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.65</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -807,8 +824,8 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <div class="navSpeedReading"><strong id="navSpeedValue">--</strong><span>km/h</span></div>
               <div class="navPkChip" id="navPkChip"><span id="navPkValue">PK —</span><small id="navPkMode" hidden></small></div>
             </div>
-            <div id="navSegmentStrip" aria-label="Resumen de las prevenciones del tramo actual" hidden>
-              <div class="navStripTitle">TRAMO</div>
+            <div id="navSegmentStrip" aria-label="Resumen de avisos y prevenciones del tramo actual" hidden>
+              
               <div class="navStripRoute">
                 <span id="navStripTo" class="navStripStation navStripStationEnd">—</span>
                 <div class="navStripLine">
@@ -3834,7 +3851,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.64: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.65: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -3856,9 +3873,9 @@ function navMiniRouteRender(trip,position,from,to){
  }
  ui.root.hidden=false;
  const key=via+'|'+from+'|'+to;
- const alerts=voiceAlerts().filter(a=>voiceEligible(a,trip)&&
-    (a.bulletin||a.useSpeed&&a.usePk&&a.pkStart&&a.pkEnd));
- const signature=key+'|'+alerts.map(a=>[a.id,a.pkStart,a.pkEnd,a.speed,a.enabled].join(':')).join(';');
+ const currentSegmentKey=canonicalVoiceSegmentKey(from,to);
+ const alerts=voiceAlerts().filter(a=>voiceEligible(a,trip));
+ const signature=key+'|'+alerts.map(a=>[a.id,a.pkStart,a.pkEnd,a.triggerPk,a.segmentKey,a.speed,a.enabled].join(':')).join(';')+'|'+(trip.doubleCutBellotoArmed?'belloto1':'belloto0');
  if(ui.segmentKey!==key||ui.signature!==signature){
    const segmentChanged=ui.segmentKey!==key;
    ui.segmentKey=key;ui.signature=signature;ui.markers=[];
@@ -3868,37 +3885,60 @@ function navMiniRouteRender(trip,position,from,to){
    const length=end-start;
    const entries=[];
    for(const alert of alerts){
-     const p0=navVisualPoint(alert.pkStart,via),p1=navVisualPoint(alert.pkEnd,via);
-     if(!Number.isFinite(p0)||!Number.isFinite(p1))continue;
-     const a=(p0-start)/length,b=(p1-start)/length;
-     // Un intervalo puede cruzar una estación: mostrarlo también en ese tramo.
-     if(Math.max(a,b)<0||Math.min(a,b)>1)continue;
-     const entry=Math.max(0,Math.min(1,Math.min(a,b)));
-     const exit=Math.max(0,Math.min(1,Math.max(a,b)));
-     entries.push({alert,entry,exit});
+     const isPrevention=!!alert.bulletin || !!(alert.useSpeed&&alert.usePk&&alert.pkStart&&alert.pkEnd);
+     if(isPrevention){
+       const p0=navVisualPoint(alert.pkStart,via),p1=navVisualPoint(alert.pkEnd,via);
+       if(!Number.isFinite(p0)||!Number.isFinite(p1))continue;
+       const a=(p0-start)/length,b=(p1-start)/length;
+       if(Math.max(a,b)<0||Math.min(a,b)>1)continue;
+       const entry=Math.max(0,Math.min(1,Math.min(a,b)));
+       const exit=Math.max(0,Math.min(1,Math.max(a,b)));
+       entries.push({kind:'prevention',alert,entry,exit,text:String(alert.speed||'!').slice(0,2),title:`Prevención ${alert.speed||'—'} km/h · PK ${pkForScreen(alert.pkStart)} → ${pkForScreen(alert.pkEnd)}`});
+       continue;
+     }
+     let entry=NaN;
+     if(alert.triggerMode==='pk'&&alert.triggerPk){
+       const point=navVisualPoint(alert.triggerPk,via);
+       if(!Number.isFinite(point))continue;
+       const frac=(point-start)/length;
+       if(frac<0||frac>1)continue;
+       entry=Math.max(0,Math.min(1,frac));
+     }else{
+       if(currentSegmentKey!==String(alert.segmentKey||''))continue;
+       entry=.06;
+     }
+     const label=navAlertShortText(alert)||'Aviso';
+     entries.push({kind:'notice',alert,entry,exit:entry,text:'!',title:label});
    }
-   // Si varias prevenciones coinciden, conservar todos sus círculos.
-   entries.sort((a,b)=>a.entry-b.entry||String(a.alert.id).localeCompare(String(b.alert.id)));
+   if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)&&currentSegmentKey===canonicalVoiceSegmentKey('El Sol','El Belloto')){
+     entries.push({kind:'notice',alert:{id:'BELLOTO_CUT'},entry:.88,exit:.88,text:'!',title:'Corte doble · Belloto'});
+   }
+   entries.sort((a,b)=>a.entry-b.entry||String(a.alert?.id||'').localeCompare(String(b.alert?.id||'')));
    const placed=[];
    for(const e of entries){
-     const dot=document.createElement('span');dot.className='navStripDot';
-     const trueP=1-e.entry; // destino arriba, origen abajo
-     const neighbors=placed.filter(p=>Math.abs(p-trueP)<.045).length;
-     const xOffset=(neighbors%4)*9;
-     dot.style.left=(1+xOffset)+'px';
-     dot.style.top=(trueP*100).toFixed(2)+'%';
-     dot.title=`${e.alert.speed||'—'} km/h · PK ${pkForScreen(e.alert.pkStart)} a ${pkForScreen(e.alert.pkEnd)}`;
-     dot.setAttribute('aria-label',dot.title);
-     ui.dots.append(dot);
-     ui.markers.push({dot,entry:e.entry,exit:e.exit});
+     const marker=document.createElement('span');
+     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':'notice');
+     const trueP=1-e.entry;
+     const neighbors=placed.filter(p=>Math.abs(p-trueP)<.055).length;
+     const xOffset=(neighbors%5)*12;
+     marker.style.left=(1+xOffset)+'px';
+     marker.style.top=(trueP*100).toFixed(2)+'%';
+     marker.title=e.title;
+     marker.setAttribute('aria-label',e.title);
+     const shape=document.createElement('span');shape.className='navStripShape';shape.textContent=e.text;
+     marker.append(shape);
+     if(e.kind==='prevention'){
+       const meta=document.createElement('span');meta.className='navStripMeta';meta.textContent=String(e.text||'').padStart(2,'0');
+       marker.append(meta);
+     }
+     ui.dots.append(marker);
+     ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind});
      placed.push(trueP);
    }
  }
- // El indicador de nuestra posición avanza hacia la estación de destino.
  const raw=Number.isFinite(position.chainage)?Math.max(0,Math.min(1,(position.chainage-start)/(end-start))):
    Number.isFinite(position.fraction)?Math.max(0,Math.min(1,position.fraction)):null;
  if(raw===null){ui.you.hidden=true;}else{
-   // Evitar que un pequeño retroceso de GPS haga vibrar el punto visual.
    const p=ui.progress===null?raw:Math.max(ui.progress,raw);
    ui.progress=p;
    ui.you.hidden=false;
@@ -3906,9 +3946,13 @@ function navMiniRouteRender(trip,position,from,to){
  }
  const current=Number.isFinite(position.chainage)?(position.chainage-start)/(end-start):raw;
  for(const m of ui.markers){
-   m.dot.classList.toggle('is-active',Number.isFinite(current)&&current>=m.entry&&current<m.exit);
+   const active=m.kind==='prevention'
+     ?(Number.isFinite(current)&&current>=m.entry&&current<m.exit)
+     :(Number.isFinite(current)&&Math.abs(current-m.entry)<=0.045);
+   m.el.classList.toggle('is-active',active);
  }
 }
+
 
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
