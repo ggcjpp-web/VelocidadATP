@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.70 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.71 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,7 +401,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
-/* V7.70: un solo reloj pequeño durante la espera inicial y cada detención. */
+/* V7.71: un solo reloj pequeño durante la espera inicial y cada detención. */
 #navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
 
 #navTotalTimer{font-size:19px}
@@ -682,7 +682,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.70 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.71 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:148px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -749,7 +749,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 
-/* V7.70 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+/* V7.71 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
 #navSegmentStrip .navStripStop{display:none!important}
 #navTrack .navProgressShell{display:none!important}
 #navSegmentStrip .navStripMarker{gap:0!important}
@@ -790,7 +790,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
 
 
-/* V7.70 — Dictado con confirmación exclusivamente visual y minimalista. */
+/* V7.71 — Dictado con confirmación exclusivamente visual y minimalista. */
 #imuDictationBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-weight:950;letter-spacing:.015em}
 #voiceDictationListBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-size:11px;border-radius:10px;padding:9px 11px;font-weight:900}
 #voiceDictationModal[hidden],#voiceDictationModal [hidden]{display:none!important}
@@ -817,6 +817,9 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal.listening #voiceDictationStatus::before{content:'●';color:#ff7166;display:inline-block;margin-right:6px}
 @media(max-width:360px){.voiceDictationCard{padding:12px}.voiceDictationField input,.voiceDictationField select{font-size:12px;padding:9px 7px}.voiceDictationActions button{font-size:11px}}
 
+/* V7.71: datos reconocidos por voz, visibles directamente en el formulario. */
+#voiceDictationModal .voiceDictationField input.dictation-filled,
+#voiceDictationModal .voiceDictationField select.dictation-filled{border-color:#65cdbc;background:#143032}
 </style>
 </head>
 <body class="mode-imu">
@@ -840,7 +843,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.70</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.71</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -3946,7 +3949,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.70: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.71: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -4063,7 +4066,7 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
-/* V7.70: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+/* V7.71: los relojes auxiliares son representaciones de eventos IMU ya registrados.
    No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
 function navSmallTimers(trip,now){
  const state=trip?.state||'';
@@ -6570,7 +6573,7 @@ document.addEventListener('visibilitychange',()=>{
   screenHiddenAt=null;
 });
 
-// V7.70: Protección contra el cierre accidental mientras se utiliza el registro.
+// V7.71: Protección contra el cierre accidental mientras se utiliza el registro.
 // Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
 // de beforeunload cuando el navegador permite mostrarlo.
 let navExitAllowed=false;
@@ -6824,7 +6827,7 @@ pdfBulletinRefreshStatus();
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 
 
-// V7.70 — Reconocimiento de voz opcional, sin confirmación por audio.
+// V7.71 — Reconocimiento de voz opcional, sin confirmación por audio.
 // Se reutiliza voiceSettings.alerts: boletines, avisos manuales y dictados
 // comparten renderización, línea vertical y anuncios sonoros durante el trayecto.
 const dictationUi={
@@ -6843,7 +6846,7 @@ const dictationUi={
  save:document.getElementById('voiceDictationSave')
 };
 const dictationSession={recognizer:null,listening:false,recognized:false,error:false};
-// V7.70 — Interpretación flexible de dictados ferroviarios.
+// V7.71 — Interpretación flexible de dictados ferroviarios.
 // El reconocimiento de voz depende de Chrome; esta capa no necesita APIs externas.
 // No se inventan postes, velocidades ni límites de una prevención incompleta.
 const dictationUnits={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
@@ -6852,41 +6855,63 @@ function dictationFold(text){
  return String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 }
 function dictationNormalize(text){
- let s=dictationFold(text).replace(/[¿?¡!;,]/g,' ').replace(/\s+/g,' ').trim();
- // Números pronunciados: «veintiséis», «treinta y cinco», «ciento veinte».
+ let s=dictationFold(text).replace(/[¿?¡!;,:]/g,' ').replace(/\s+/g,' ').trim();
+ // Chrome puede transcribir números en palabras, con separadores o sin ellos.
  s=s.replace(/\bveinti\s+(un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g,(_,u)=>String(20+dictationUnits[u]));
  s=s.replace(/\b(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)\s+(?:y\s+)?(un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)\b/g,(_,t,u)=>String(dictationTens[t]+dictationUnits[u]));
  s=s.replace(/\b(ciento)\s+(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|veinte|diez)\b/g,(_,a,t)=>String(100+(dictationTens[t]??dictationUnits[t]??0)));
  s=s.replace(/\b(ciento)\s+(\d{1,2})\b/g,(_,a,n)=>String(100+Number(n)));
  s=s.replace(/\b(cero|un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieciseis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidos|veintitres|veinticuatro|veinticinco|veintiseis|veintisiete|veintiocho|veintinueve|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento)\b/g,w=>String(dictationUnits[w]??dictationTens[w]??100));
- s=s.replace(/\b(\d{1,2})\s+(?:guion|raya|menos)\s+(\d{1,2})\b/g,'$1-$2');
- s=s.replace(/\bposte\s+(?:numero|nro|n)\s*/g,'poste ');
+ s=s.replace(/\b(\d{1,2})\s+(?:guion|raya|menos|barra)\s+(\d{1,2})\b/g,'$1-$2');
+ s=s.replace(/\b(?:poste|postes|post|pst)\s+(?:numero|nro|n)\s*/g,'poste ');
+ // No borrar los delimitadores «al», «desde» o «hasta» entre PK.
  return s.replace(/\s+/g,' ').trim();
 }
 function dictationFindPks(s){
  const results=[],used=[];
  function add(km,post,at,end){
    const k=Number(km),p=Number(post);
-   if(!Number.isInteger(k)||!Number.isInteger(p)||k>43||p>70)return;
+   if(!Number.isInteger(k)||!Number.isInteger(p)||k<0||k>43||p<0||p>70)return;
    if(used.some(r=>at<r.end&&end>r.at))return;
-   results.push({km:k,post:p,at,end,pk:`${String(k).padStart(2,'0')}/${String(p).padStart(2,'0')}`});used.push({at,end});
+   results.push({km:k,post:p,at,end,pk:`${String(k).padStart(2,'0')}/${String(p).padStart(2,'0')}`});
+   used.push({at,end});
  }
- // PK 26/20, 26-20, 26+20, 26 poste 20, kilómetro 26 punto 20.
- const paired=/\b(?:p\s*\.?\s*k\s*\.?\s*|kilometro\s*|km\s*)?(\d{1,2})\s*(?:\/|\+|\-|poste(?:s)?\s*|punto\s*|pst\s*)(\d{1,2})\b/g;
  let m;
+ // PK 35 poste 24; 35/24; 35-24; km 35.24; PK 35 puesto 24.
+ const paired=/\b(?:(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?)?(\d{1,2})\s*(?:\/|\+|\-|\.|\b(?:poste|postes|post|pst|punto|puesto)\s*)(\d{1,2})\b/g;
  while((m=paired.exec(s))!==null)add(m[1],m[2],m.index,paired.lastIndex);
- // Chrome a veces elimina «poste»: «PK 26 20».
- const bare=/\b(?:pk|p\s*k|kilometro)\s*(\d{1,2})\s+(\d{1,2})\b/g;
+ // Algunas transcripciones omiten «poste»: «PK 35 24».
+ const bare=/\b(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?(\d{1,2})\s+(\d{1,2})\b/g;
  while((m=bare.exec(s))!==null)add(m[1],m[2],m.index,bare.lastIndex);
  return results.sort((a,b)=>a.at-b.at);
 }
+function dictationPkRoles(s,pks){
+ // Se reconoce «inicio/fin» aunque se dicten en el orden contrario.
+ if(pks.length<2)return {start:pks[0]||null,end:null};
+ const role=pk=>{
+   const left=s.slice(Math.max(0,pk.at-42),pk.at);
+   const right=s.slice(pk.end,Math.min(s.length,pk.end+18));
+   const matched=[...left.matchAll(/\b(inicio|inicia|comienzo|comienza|desde|partida|fin|final|termino|termina|hasta|al)\b/g)];
+   const last=matched.at(-1);
+   if(last && left.length-(last.index+last[0].length)<=16){
+     return /^(fin|final|termino|termina|hasta|al)$/.test(last[1])?'end':'start';
+   }
+   if(/^\s*(?:de\s+)?(?:inicio|partida)\b/.test(right))return 'start';
+   if(/^\s*(?:de\s+)?(?:fin|termino|final)\b/.test(right))return 'end';
+   return '';
+ };
+ const first=role(pks[0]),second=role(pks[1]);
+ if(first==='end'&&second!=='end')return {start:pks[1],end:pks[0]};
+ if(second==='start'&&first!=='start')return {start:pks[1],end:pks[0]};
+ return {start:pks[0],end:pks[1]};
+}
 function dictationReadSpeed(s,lastPkEnd=0){
  const explicit=[
-   /\b(\d{1,3})\s*(?:km\s*\/?\s*h|kmh|kph|kilometros?(?:\s+(?:por|a\s+la)\s+hora)?|por\s+hora)\b/,
+   /\b(\d{1,3})\s*(?:km\s*\/?\s*h|kmh|kph|kilometros?(?:\s+(?:por|a\s+la)\s+hora)?|km\s+por\s+hora|por\s+hora)\b/,
    /\b(?:velocidad(?:\s+maxima)?|limite(?:\s+de\s+velocidad)?|reduccion(?:\s+de\s+velocidad)?)\s*(?:de|a|en|es|igual\s+a)?\s*(\d{1,3})\b/
  ];
  for(const r of explicit){const m=s.match(r);if(m&&Number(m[1])>=1&&Number(m[1])<=160)return Number(m[1]);}
- // «... desde PK 26-20 al 27-05 a 30» (sin decir kilómetros por hora).
+ // Ej.: «... desde PK 35/24 al PK 35/16 a 30».
  const tail=s.slice(Math.max(0,lastPkEnd));
  const m=tail.match(/\b(?:a|en|de)\s+(\d{1,3})(?:\s*(?:de\s+velocidad|por\s+hora))?\s*$/);
  if(m&&Number(m[1])>0&&Number(m[1])<=160)return Number(m[1]);
@@ -6931,15 +6956,24 @@ function dictationPhase(s,firstStation){
 function dictationParse(text,implicitVia=''){
  const s=dictationNormalize(text);
  const pks=dictationFindPks(s),stations=dictationFindStations(s);
+ const chosen=dictationPkRoles(s,pks);
  const lastPkEnd=pks.length?pks[pks.length-1].end:0;
  const speed=dictationReadSpeed(s,lastPkEnd);
  const viaMatch=s.match(/\b(?:via|v)\s*(?:numero|n\s*)?(1|2)\b/);
- const via=/\b(?:ambas\s+vias|dos\s+vias|las\s+dos\s+vias)\b/.test(s)?'both':viaMatch?'via'+viaMatch[1]:implicitVia;
+ const explicitVia=/\b(?:ambas\s+vias|dos\s+vias|las\s+dos\s+vias)\b/.test(s)?'both':viaMatch?'via'+viaMatch[1]:'';
+ // Sin vía explícita, el sentido creciente/decreciente de dos PK permite
+ // deducir V1 o V2. La vía reconocida se muestra para confirmación.
+ let inferredVia='';
+ if(pks.length>=2){
+   const a=chosen.start.km*1000+chosen.start.post,b=chosen.end.km*1000+chosen.end.post;
+   inferredVia=b>a?'via1':b<a?'via2':'';
+ }
+ const via=explicitVia || inferredVia || implicitVia || 'both';
  const explicitPrevention=/\b(?:prevencion|restriccion|limitacion|velocidad\s+reducida|reducir\s+velocidad)\b/.test(s);
- const explicitNotice=/\b(?:aviso|advertencia|atencion|personal\s+en\s+via|obstaculo|precaucion)\b/.test(s);
+ const explicitNotice=/\b(?:aviso|advertencia|atencion|animales?|ganado|personas?|personal\s+en\s+via|obstaculo|piedras?|arbol|trabajos?|faena|objetos?|precaucion)\b/.test(s);
  const prevention=explicitPrevention||(!explicitNotice&&speed!==null&&pks.length>=2);
  const kind=prevention?'prevention':'notice';
- let start=pks[0]?.pk||'',end=pks[1]?.pk||'';
+ let start=chosen.start?.pk||'',end=chosen.end?.pk||'';
  const hints=[];
  let stationContext='';
  if(stations.length){
@@ -6950,7 +6984,7 @@ function dictationParse(text,implicitVia=''){
      if(!start&&firstPk)start=firstPk;
      if(prevention&&!end&&secondPk)end=secondPk;
      stationContext=`${first.name} → ${second.name}`;
-     if((!pks.length)&&firstPk&&secondPk)hints.push('PK referenciales de estaciones. Revisa.');
+     if(!pks.length&&firstPk&&secondPk)hints.push('PK referenciales de estaciones. Verifica.');
    }else{
      const st=stations[0],phase=dictationPhase(s,st);
      stationContext=st.name;
@@ -6961,28 +6995,41 @@ function dictationParse(text,implicitVia=''){
      if(!start&&!phase)hints.push(`Indica entrada/salida de ${st.name} o un PK.`);
    }
  }
- if(stations.length&&!start&&via==='both')hints.push('Selecciona Vía 1 o Vía 2.');
- // No rellenar el PK final de una prevención con la longitud de una estación.
- if(start&&!Number.isFinite(pkScalar(start)))hints.push(`PK ${start} fuera de referencias registradas.`);
- if(end&&!Number.isFinite(pkScalar(end)))hints.push(`PK ${end} fuera de referencias registradas.`);
+ if(stations.length&&!start&&via==='both')hints.push('Selecciona la vía para ubicar la estación.');
+ if(!explicitVia&&inferredVia&&implicitVia!==inferredVia&&implicitVia!=='both')hints.push(`Sentido de los PK: ${inferredVia==='via2'?'vía 2':'vía 1'}. Revisa.`);
+ if(explicitVia&&inferredVia&&explicitVia!==inferredVia)hints.push('La vía mencionada contradice el orden de los PK.');
+ // Los máximos observados son una referencia, no prueba de que el dictado sea incorrecto.
+ if(start&&!Number.isFinite(pkScalar(start)))hints.push(`PK ${start} reconocido, sin referencia geográfica disponible.`);
+ if(end&&!Number.isFinite(pkScalar(end)))hints.push(`PK ${end} reconocido, sin referencia geográfica disponible.`);
  if(prevention&&start&&!end)hints.push('Falta PK final.');
  if(prevention&&speed===null)hints.push('Falta velocidad.');
- if(prevention&&!via)hints.push('Selecciona la vía.');
- let title=s.replace(/\b(?:nuevo|nueva|agregar|agrega|ingresar|ingresa|registrar|registra|atencion|hay|quiero|poner|crea|crear|anota)\b/g,' ')
+ if(prevention&&via==='both')hints.push('Falta confirmar vía.');
+ // Quitar exclusivamente la ubicación y los datos numéricos del texto del aviso.
+ // «animales en la vía en el PK 15 poste 19» -> «Animales en la vía».
+ let title=s;
+ const matches=[...pks].sort((a,b)=>b.at-a.at);
+ for(const pk of matches)title=title.slice(0,pk.at)+title.slice(pk.end);
+ title=title.replace(/\b(?:nuevo|nueva|agregar|agrega|ingresar|ingresa|registrar|registra|atencion|hay|quiero|poner|crea|crear|anota)\b/g,' ')
    .replace(/\b(?:un|una|1)?\s*(?:aviso|prevencion|advertencia|restriccion)\b/g,' ')
-   .replace(/\b(?:\d{1,2})\s*(?:\/|\+|\-|poste\s*|punto\s*|pst\s*)(\d{1,2})\b/g,' ')
-   .replace(/\b(?:pk|p\s*k|kilometro)\s*\d{1,2}\s+\d{1,2}\b/g,' ')
    .replace(/\b\d{1,3}\s*(?:km\s*\/?\s*h|kmh|kilometros?(?:\s+(?:por|a\s+la)\s+hora)?|por\s+hora)\b/g,' ')
    .replace(/\b(?:velocidad(?:\s+maxima)?|limite\s+de\s+velocidad)\s*(?:de|a|en)?\s*\d{1,3}\b/g,' ')
    .replace(/\b(?:via|v)\s*(?:numero\s*)?[12]\b/g,' ')
    .replace(/[.:,;]+/g,' ').replace(/\s+/g,' ').trim();
  if(speed!==null)title=title.replace(new RegExp(`\\b(?:a|de|en)\\s+${speed}\\s*$`),'').trim();
- title=title.replace(/\bpk\b/g,' ').replace(/\s+/g,' ').trim();
+ title=title.replace(/\b(?:pk|p\s*k|kilometro)\b/g,' ').replace(/\s+/g,' ').trim();
  title=title.replace(/^(?:(?:en|desde|por|al|la|el|de|del|a|hasta|entre)\s+)+/,'').trim();
- title=title.replace(/(?:\s+|^)(?:en|desde|por|al|el|de|del|a|hasta)\s*$/,'').trim();
- if(!title||/^\d+$/.test(title))title=stationContext?`Aviso ${stationContext}`:'Aviso';
+ let oldTitle;
+ do{
+   oldTitle=title;
+   title=title.replace(/\s+(?:en|desde|hasta|al|entre|de|del|por)(?:\s+(?:el|la))?\s*$/,'').trim();
+ }while(title!==oldTitle);
+ if(prevention)title='Prevención';
+ else if(!title||/^\d+$/.test(title))title=stationContext?`Aviso ${stationContext}`:'Aviso';
+ title=title.replace(/\bvia\b/g,'vía').replace(/\bkilometros\b/g,'kilómetros');
+ title=title.charAt(0).toLocaleUpperCase('es-CL')+title.slice(1);
+ const score=(start?3:0)+(end?2:0)+(speed!==null?2:0)+(via!=='both'?1:0)+(stations.length?1:0);
  return {kind,start,end,speed:speed!==null?String(speed):'',via,title:title.slice(0,140),heard:s,stations,hints,stationContext,
-   score:(start?3:0)+(end?2:0)+(speed!==null?2:0)+(via?1:0)+(stations.length?1:0)};
+   score,detected:{start:!!start,end:!!end,speed:speed!==null,via:!!explicitVia||!!inferredVia}};
 }
 
 function dictationStatus(message,problem=false){
@@ -7002,6 +7049,7 @@ function dictationOpen(){
  dictationUi.modal.hidden=false;
  dictationUi.transcript.textContent='…';
  dictationUi.start.value='';dictationUi.end.value='';dictationUi.speed.value='';dictationUi.message.value='';
+ [dictationUi.start,dictationUi.end,dictationUi.speed,dictationUi.message,dictationUi.via].forEach(el=>el.classList.remove('dictation-filled'));
  dictationUi.type.value='prevention';
  dictationUi.via.value=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both';
  dictationUpdateType();dictationStatus('Preparando micrófono…');
@@ -7020,26 +7068,41 @@ function dictationValidate(){
  const p1=normalizePk(dictationUi.start.value),p2=normalizePk(dictationUi.end.value);
  const prevention=dictationUi.type.value==='prevention';
  const v=Number(dictationUi.speed.value);
- const good=validPk(p1)&&Number.isFinite(pkScalar(p1))&&
-   (!prevention||(validPk(p2)&&Number.isFinite(pkScalar(p2))&&Number.isInteger(v)&&v>0&&v<=160&&
-       ((pkScalar(p2)-pkScalar(p1))*(dictationUi.via.value==='via2'?-1:1)>0)))&&
-   (!prevention||dictationUi.via.value!=='both')&&
+ const scalar1=pkScalar(p1),scalar2=pkScalar(p2);
+ const correctDirection=prevention && Number.isFinite(scalar1)&&Number.isFinite(scalar2)&&
+   (scalar2-scalar1)*(dictationUi.via.value==='via2'?-1:1)>0;
+ // Un PK dictado se conserva en el campo incluso si no aparece en las
+ // referencias del corredor. Sin referencia, no se guarda como aviso activo:
+ // no se pueden emitir indicaciones ferroviarias en un punto inventado.
+ const good=validPk(p1)&&Number.isFinite(scalar1)&&
+   (!prevention||(validPk(p2)&&Number.isFinite(scalar2)&&Number.isInteger(v)&&v>0&&v<=160&&
+       correctDirection&&dictationUi.via.value!=='both'))&&
    (prevention||!!dictationUi.message.value.trim());
  dictationUi.save.disabled=!good;
  return good;
 }
 function dictationApplyTranscript(text){
- const p=dictationParse(text,imuOnlyTrip?directionToVia(imuOnlyTrip.direction):dictationUi.via.value);
+ const p=dictationParse(text,imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both');
  dictationSession.recognized=true;
  dictationUi.transcript.textContent=text;
+ // TODOS los valores se escriben directamente a partir de las palabras.
+ // No usar placeholders ni esperar a que el usuario toque cada campo.
  dictationUi.type.value=p.kind;
- dictationUi.start.value=p.start;
- dictationUi.end.value=p.end;
- dictationUi.speed.value=p.speed;
- dictationUi.message.value=p.title;
- if(p.via)dictationUi.via.value=p.via;
+ dictationUi.start.value=p.start||'';
+ dictationUi.end.value=p.end||'';
+ dictationUi.speed.value=p.speed||'';
+ dictationUi.message.value=p.title||'';
+ dictationUi.via.value=p.via||'both';
  dictationUpdateType();
- dictationStatus(p.hints.length?p.hints.join(' ').slice(0,170):(dictationValidate()?'Revisa y guarda.':'Revisa PK, vía y velocidad.'),!dictationValidate());
+ for(const [el,val] of [[dictationUi.start,p.start],[dictationUi.end,p.end],
+       [dictationUi.speed,p.speed],[dictationUi.message,p.kind==='notice'?p.title:''],
+       [dictationUi.via,p.detected?.via?p.via:'']]){
+   el.classList.toggle('dictation-filled',!!val);
+ }
+ const valid=dictationValidate();
+ if(p.hints.length){dictationStatus(p.hints.join(' ').slice(0,190),!valid);}
+ else if(valid){dictationStatus('Datos rellenados automáticamente. Revisa y guarda.');}
+ else{dictationStatus('Datos reconocidos. Falta una referencia PK válida o un dato obligatorio.',true);}
 }
 function dictationStart(){
  dictationStop();
@@ -7054,15 +7117,20 @@ function dictationStart(){
  r.onstart=()=>{if(dictationSession.recognizer===r){dictationUi.modal.classList.add('listening');dictationStatus('Escuchando…');}};
  r.onresult=ev=>{
    if(dictationSession.recognizer!==r)return;
-   const options=[];
-   for(let i=ev.resultIndex;i<ev.results.length;i++){
-     const result=ev.results[i];if(!result.isFinal)continue;
-     for(let j=0;j<result.length;j++)options.push(result[j].transcript);
+   // Chrome puede separar una oración larga en fragmentos finales.
+   // Unirlos antes de identificar inicio, fin y velocidad evita perder campos.
+   const primary=[],secondary=[];
+   for(let i=0;i<ev.results.length;i++){
+     const result=ev.results[i];if(!result.isFinal||!result.length)continue;
+     primary.push(result[0].transcript||'');
+     secondary.push((result[1]?.transcript||result[0].transcript||''));
    }
-   if(!options.length)return;
+   if(!primary.length)return;
+   const options=[primary.join(' '),secondary.join(' ')].filter(Boolean);
    options.sort((a,b)=>{
-     const via=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):dictationUi.via.value;
+     const via=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both';
      const pa=dictationParse(a,via),pb=dictationParse(b,via);
+     // No reemplazar un PK reconocido por otro solo porque figure en el catálogo.
      return pb.score-pa.score;
    });
    dictationApplyTranscript(options[0]);
