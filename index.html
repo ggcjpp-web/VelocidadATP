@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.65 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.67 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,6 +401,9 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
+/* V7.67: un solo reloj pequeño durante la espera inicial y cada detención. */
+#navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
+
 #navTotalTimer{font-size:19px}
 @media(max-width:380px){
  .navDepthScene{height:300px}
@@ -679,7 +682,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.65 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.67 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:148px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -745,9 +748,57 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker.prevention .navStripShape{width:16px;height:15px;font-size:7px;padding-top:4px}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
+
+/* V7.67 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+#navSegmentStrip .navStripStop{display:none!important}
+#navTrack .navProgressShell{display:none!important}
+#navSegmentStrip .navStripMarker{gap:0!important}
+#navSegmentStrip .navStripMarker.prevention .navStripShape{
+  width:32px!important;height:31px!important;padding:0!important;
+  border:0!important;background:none!important;clip-path:none!important;box-shadow:none!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+#navSegmentStrip .navStripMiniTri{display:block;width:32px;height:30px;overflow:visible;filter:drop-shadow(0 1px 2px #041415)}
+#navSegmentStrip .navStripMiniTri path{fill:#ffcf25;stroke:#ffe397;stroke-width:2}
+#navSegmentStrip .navStripMiniTri text{font-weight:1000;fill:#0b181a;letter-spacing:-1px}
+#navSegmentStrip .navStripMarker.prevention.is-active .navStripMiniTri{filter:drop-shadow(0 0 6px #ffc62a90)}
+#navSegmentStrip .navStripMarker.notice .navStripShape{
+  width:23px!important;height:23px!important;padding:0!important;
+  border-radius:50%!important;clip-path:none!important;
+  border:2px solid #a9ffff!important;background:#47c5cc!important;
+  font-size:15px!important;line-height:1!important;font-weight:1000!important;
+  color:#06272b!important;box-shadow:0 0 0 2px #071719!important;
+}
+#navSegmentStrip .navStripMarker.notice.is-active .navStripShape{box-shadow:0 0 0 2px #071719,0 0 8px #74e7ecbb!important}
+#navSegmentStrip .navStripMeta{display:none!important}
+@media(max-width:380px){
+ #navSegmentStrip .navStripMarker.prevention .navStripShape{width:28px!important;height:28px!important}
+ #navSegmentStrip .navStripMiniTri{width:28px;height:27px}
+ #navSegmentStrip .navStripMarker.notice .navStripShape{width:21px!important;height:21px!important}
+}
+/* La confirmación de salida cubre Atrás del teléfono y navegación del navegador. */
+#navExitConfirm[hidden]{display:none!important}
+#navExitConfirm{position:fixed;inset:0;z-index:950;display:grid;place-items:center;
+ background:rgba(0,0,0,.82);padding:20px;color:#e9fffa}
+#navExitConfirm .navExitPanel{width:min(365px,100%);padding:22px 19px;
+ border:1px solid #3b6b6b;border-radius:18px;background:#102124;box-shadow:0 16px 65px #000a}
+#navExitConfirm .navExitTitle{font-size:20px;font-weight:950;letter-spacing:.015em}
+#navExitConfirm .navExitNote{font-size:13px;line-height:1.5;color:#b7d5d2;margin:11px 0 20px}
+#navExitConfirm .navExitBtns{display:flex;gap:9px}
+#navExitConfirm button{flex:1;padding:13px 8px;border-radius:11px;font-size:12px;font-weight:900;
+ border:1px solid #3b696a;color:#e4fffa;background:#1d393a}
+#navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
+
 </style>
 </head>
 <body class="mode-imu">
+<div id="navExitConfirm" role="dialog" aria-modal="true" aria-labelledby="navExitTitle" hidden>
+ <div class="navExitPanel">
+  <div class="navExitTitle" id="navExitTitle">¿Salir del registro?</div>
+  <p class="navExitNote">Si abandonas la página durante el servicio, se interrumpirá el seguimiento en este teléfono.</p>
+  <div class="navExitBtns"><button type="button" id="navExitStay">CONTINUAR</button><button type="button" id="navExitAccept">SALIR</button></div>
+ </div>
+</div>
 <div id="app">
   <div id="modePicker">
     <div class="modeCard">
@@ -761,7 +812,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.65</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.67</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -829,8 +880,6 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <div class="navStripRoute">
                 <span id="navStripTo" class="navStripStation navStripStationEnd">—</span>
                 <div class="navStripLine">
-                  <div class="navStripStop end"></div>
-                  <div class="navStripStop start"></div>
                   <div id="navStripDots" class="navStripDots"></div>
                   <div id="navStripYou" class="navStripYou" hidden></div>
                 </div>
@@ -3851,7 +3900,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.65: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.67: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -3919,18 +3968,32 @@ function navMiniRouteRender(trip,position,from,to){
      const marker=document.createElement('span');
      marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':'notice');
      const trueP=1-e.entry;
-     const neighbors=placed.filter(p=>Math.abs(p-trueP)<.055).length;
-     const xOffset=(neighbors%5)*12;
+     const neighbors=placed.filter(p=>Math.abs(p-trueP)<.07).length;
+     const xOffset=(neighbors%4)*25;
      marker.style.left=(1+xOffset)+'px';
      marker.style.top=(trueP*100).toFixed(2)+'%';
      marker.title=e.title;
      marker.setAttribute('aria-label',e.title);
-     const shape=document.createElement('span');shape.className='navStripShape';shape.textContent=e.text;
-     marker.append(shape);
+     const shape=document.createElement('span');shape.className='navStripShape';
      if(e.kind==='prevention'){
-       const meta=document.createElement('span');meta.className='navStripMeta';meta.textContent=String(e.text||'').padStart(2,'0');
-       marker.append(meta);
+       // Triángulo redondeado, solo la velocidad en el interior, sin cifra repetida debajo.
+       const ns='http://www.w3.org/2000/svg';
+       const svg=document.createElementNS(ns,'svg');
+       svg.setAttribute('class','navStripMiniTri');svg.setAttribute('viewBox','0 0 100 94');
+       svg.setAttribute('aria-hidden','true');
+       const path=document.createElementNS(ns,'path');
+       path.setAttribute('d','M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z');
+       const digits=document.createElementNS(ns,'text');
+       digits.setAttribute('x','50');digits.setAttribute('y','73');
+       digits.setAttribute('text-anchor','middle');
+       const value=String(e.text||'!');
+       digits.setAttribute('font-size',value.length>2?'27':'37');
+       digits.textContent=value;
+       svg.append(path,digits);shape.append(svg);
+     }else{
+       shape.textContent='!'; // Aviso: círculo turquesa, distinto de la prevención amarilla.
      }
+     marker.append(shape);
      ui.dots.append(marker);
      ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind});
      placed.push(trueP);
@@ -3954,6 +4017,75 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
+/* V7.67: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+   No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
+function navSmallTimers(trip,now){
+ const state=trip?.state||'';
+ const events=Array.isArray(trip?.events)?trip.events:[];
+ const lastStop=events.filter(e=>e.type==='ESTACION').at(-1);
+ const lastSegment=events.filter(e=>e.type==='TRAMO'&&!e.partial).at(-1);
+ const scheduled=Number.isFinite(trip?.scheduledAt)?trip.scheduledAt:null;
+ const firstMove=Number.isFinite(trip?.actualStartAt)?trip.actualStartAt:null;
+ const empty={secondaryVisible:false,secondaryLabel:'',secondaryTime:'',tertiaryVisible:false,tertiaryLabel:'',tertiaryTime:''};
+ // Primero, la cuenta regresiva desde la hora programada; después de las 00:00,
+ // el contador pasa a +00:00 y continúa hasta el primer avance detectado.
+ if(state==='WAITING'||state==='LOCATING'){
+   return {...empty,tertiaryVisible:scheduled!==null,tertiaryLabel:'SALIDA INICIAL',
+     tertiaryTime:scheduled!==null?fmtSignedTenths(now-scheduled):'—'};
+ }
+ // Durante la detención solo hay UN cronómetro pequeño, en la posición habitual
+ // del tiempo de detención. El reloj grande del viaje sigue avanzando arriba.
+ if(state==='STATION'){
+   const name=String(trip.currentStationLabel||trip.route?.[trip.pos]||'ESTACIÓN').toLocaleUpperCase('es-CL');
+   return {...empty,tertiaryVisible:true,tertiaryLabel:`DETENCIÓN EN ${name}`,
+     tertiaryTime:fmtTenths(Math.max(0,now-(trip.eventStartAt||now)))};
+ }
+ if(state==='MOVING'){
+   const elapsed=Math.max(0,now-(trip.segmentStartAt||now));
+   const info={...empty,secondaryVisible:true,secondaryLabel:'TRAMO',secondaryTime:fmtTenths(elapsed)};
+   if(lastStop){
+     const name=String(lastStop.label||'ESTACIÓN').toLocaleUpperCase('es-CL');
+     return {...info,tertiaryVisible:true,tertiaryLabel:`DETENCIÓN EN ${name}`,
+       tertiaryTime:Number.isFinite(lastStop.durationMs)?fmtTenths(lastStop.durationMs):'—'};
+   }
+   // Primer tramo: aún no existe una detención previa. Conservar la diferencia
+   // horaria desde la salida programada hasta el primer movimiento efectivo.
+   if(scheduled!==null&&firstMove!==null){
+     return {...info,tertiaryVisible:true,tertiaryLabel:'SALIDA INICIAL',
+       tertiaryTime:fmtSignedTenths(firstMove-scheduled)};
+   }
+   return info;
+ }
+ if(state==='FINISHED'){
+   const info={...empty};
+   if(lastSegment&&Number.isFinite(lastSegment.durationMs)){
+     info.secondaryVisible=true;info.secondaryLabel='ÚLTIMO TRAMO';info.secondaryTime=fmtTenths(lastSegment.durationMs);
+   }
+   if(lastStop&&Number.isFinite(lastStop.durationMs)){
+     info.tertiaryVisible=true;
+     info.tertiaryLabel=`DETENCIÓN EN ${String(lastStop.label||'ESTACIÓN').toLocaleUpperCase('es-CL')}`;
+     info.tertiaryTime=fmtTenths(lastStop.durationMs);
+   }
+   return info;
+ }
+ return empty;
+}
+function navApplySmallTimers(view){
+ navUi.secondaryLabel.hidden=!view.secondaryVisible;
+ navUi.secondary.hidden=!view.secondaryVisible;
+ navUi.tertiaryLabel.hidden=!view.tertiaryVisible;
+ navUi.total.hidden=!view.tertiaryVisible;
+ if(view.secondaryVisible){
+   navUi.secondaryLabel.textContent=view.secondaryLabel;
+   navUi.secondary.textContent=view.secondaryTime;
+ }
+ if(view.tertiaryVisible){
+   navUi.tertiaryLabel.textContent=view.tertiaryLabel;
+   navUi.total.textContent=view.tertiaryTime;
+ }
+ navUi.tertiaryLabel.style.marginTop=view.secondaryVisible?'9px':'0';
+}
+
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
@@ -3968,10 +4100,6 @@ function navRender(now=Date.now()){
  updateBellotoCutUi();
  const p=view.fraction;
  const totalElapsed=t.actualStartAt?Math.max(0,(finished?t.endAt||now:now)-t.actualStartAt):0;
- const elapsed=Math.max(0,now-(moving?(t.segmentStartAt||now):t.eventStartAt||now));
- const lastSegment=(t.events||[]).filter(e=>e.type==='TRAMO'&&!e.partial).at(-1);
- const lastStop=(t.events||[]).filter(e=>e.type==='ESTACION').at(-1);
- const lastDuration=lastStop?.durationMs;
  navUi.title.textContent=`${t.serviceNumber?'SERVICIO '+t.serviceNumber+' · ':''}${finished?'FINALIZADO':stopped?'DETENIDO':moving?'EN TRÁNSITO':waiting?'ESPERANDO SALIDA':'SERVICIO'}`;
  // Una SOLA estación por la izquierda: el hito que se aproxima reemplaza
  // al rótulo anterior; no se crea una segunda tarjeta encima de la vía.
@@ -4000,11 +4128,7 @@ function navRender(now=Date.now()){
  navUi.pkMode.textContent=''; // La procedencia está en el indicador de señal GPS.
  navUi.timerLabel.textContent='VIAJE';
  navUi.timer.textContent=fmtTenths(totalElapsed);
- navUi.secondaryLabel.textContent=stopped?'DETENCIÓN':moving?'TRAMO':'ESPERA';
- navUi.secondary.textContent=fmtTenths(finished?0:elapsed);
- const stopName=stopped?(t.currentStationLabel||from):lastStop?.label;
- navUi.tertiaryLabel.textContent=stopName?`DETENCIÓN EN ${String(stopName).toLocaleUpperCase('es-CL')}`:'DETENCIÓN EN ESTACIÓN';
- navUi.total.textContent=stopped?fmtTenths(elapsed):(Number.isFinite(lastDuration)?fmtTenths(lastDuration):'—');
+ navApplySmallTimers(navSmallTimers(t,now));
  navRenderNotice(now);
  navSceneSigns(t,view,now);
  navMiniRouteRender(t,view,from,to);
@@ -6398,6 +6522,41 @@ document.addEventListener('visibilitychange',()=>{
     restoreScreenWakeLock();
   }
   screenHiddenAt=null;
+});
+
+// V7.67: Protección contra el cierre accidental mientras se utiliza el registro.
+// Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
+// de beforeunload cuando el navegador permite mostrarlo.
+let navExitAllowed=false;
+const navExitModal=document.getElementById('navExitConfirm');
+const navExitGuardTag='registroFerroviarioBackGuard';
+function navExitGuardPush(){
+ try{history.pushState({[navExitGuardTag]:true},'',location.href);}catch(e){}
+}
+function navExitShow(){navExitModal.hidden=false;}
+function navExitHide(){navExitModal.hidden=true;}
+function navExitBeforeUnload(ev){
+ if(navExitAllowed)return;
+ ev.preventDefault();
+ ev.returnValue=''; // Chrome decide el texto del aviso de salida.
+}
+window.addEventListener('beforeunload',navExitBeforeUnload);
+navExitGuardPush();
+window.addEventListener('popstate',()=>{
+ if(navExitAllowed)return;
+ // Restablecer la entrada de protección ANTES de mostrar el diálogo.
+ // Así, pulsar Atrás otra vez no abandona el servicio sin autorización.
+ navExitGuardPush();
+ navExitShow();
+});
+document.getElementById('navExitStay').addEventListener('click',navExitHide);
+document.getElementById('navExitAccept').addEventListener('click',()=>{
+ navExitAllowed=true;
+ navExitHide();
+ window.removeEventListener('beforeunload',navExitBeforeUnload);
+ // Atravesar la entrada de protección y la entrada original solo si hay página previa.
+ if(history.length>2){history.go(-2);}
+ else{location.replace('about:blank');} // Una pestaña abierta directamente no puede cerrarse por script.
 });
 
 // V7.63: lector local de boletines PDF con confirmación explícita.
