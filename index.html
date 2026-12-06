@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.71 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.73 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,7 +401,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
-/* V7.71: un solo reloj pequeño durante la espera inicial y cada detención. */
+/* V7.73: un solo reloj pequeño durante la espera inicial y cada detención. */
 #navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
 
 #navTotalTimer{font-size:19px}
@@ -682,7 +682,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.71 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.73 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:148px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -749,7 +749,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 
-/* V7.71 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+/* V7.73 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
 #navSegmentStrip .navStripStop{display:none!important}
 #navTrack .navProgressShell{display:none!important}
 #navSegmentStrip .navStripMarker{gap:0!important}
@@ -770,6 +770,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   color:#06272b!important;box-shadow:0 0 0 2px #071719!important;
 }
 #navSegmentStrip .navStripMarker.notice.is-active .navStripShape{box-shadow:0 0 0 2px #071719,0 0 8px #74e7ecbb!important}
+#navSegmentStrip .navStripMarker.dictated-notice .navStripShape{border-color:#cdf5ff!important;background:#286f87!important;color:#f1ffff!important;font-size:13px!important}
 #navSegmentStrip .navStripMeta{display:none!important}
 @media(max-width:380px){
  #navSegmentStrip .navStripMarker.prevention .navStripShape{width:28px!important;height:28px!important}
@@ -790,7 +791,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
 
 
-/* V7.71 — Dictado con confirmación exclusivamente visual y minimalista. */
+/* V7.73 — Dictado con confirmación exclusivamente visual y minimalista. */
 #imuDictationBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-weight:950;letter-spacing:.015em}
 #voiceDictationListBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-size:11px;border-radius:10px;padding:9px 11px;font-weight:900}
 #voiceDictationModal[hidden],#voiceDictationModal [hidden]{display:none!important}
@@ -817,9 +818,24 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal.listening #voiceDictationStatus::before{content:'●';color:#ff7166;display:inline-block;margin-right:6px}
 @media(max-width:360px){.voiceDictationCard{padding:12px}.voiceDictationField input,.voiceDictationField select{font-size:12px;padding:9px 7px}.voiceDictationActions button{font-size:11px}}
 
-/* V7.71: datos reconocidos por voz, visibles directamente en el formulario. */
+/* V7.73: datos reconocidos por voz, visibles directamente en el formulario. */
 #voiceDictationModal .voiceDictationField input.dictation-filled,
 #voiceDictationModal .voiceDictationField select.dictation-filled{border-color:#65cdbc;background:#143032}
+
+/* V7.73 — Un toque: escucha, interpretación y guardado automáticos.
+   Los campos se mantienen en DOM para interoperabilidad, no se exigen toques. */
+#voiceDictationModal .voiceDictationGrid,#voiceDictationSave{display:none!important}
+#voiceDictationModal .voiceDictationActions{justify-content:flex-end}
+#voiceDictationModal .voiceDictationActions button{flex:0 0 auto;min-width:94px}
+#voiceDictationTranscript{font-size:13px;line-height:1.5;max-height:110px;min-height:46px}
+#dictationSavedToast[hidden]{display:none!important}
+#dictationSavedToast{position:fixed;bottom:max(19px,env(safe-area-inset-bottom));left:12px;right:12px;
+ z-index:350;display:flex;align-items:center;gap:12px;justify-content:space-between;
+ max-width:450px;margin:0 auto;padding:12px 14px;border:1px solid #5b9a8d;
+ border-radius:13px;background:#102c2b;color:#d9fff6;font-size:12px;line-height:1.35;
+ box-shadow:0 8px 30px #000b;font-weight:800}
+#dictationSavedToast button{flex:none;background:#275a55;color:#eafffa;border:1px solid #6cb5a7;
+ border-radius:9px;padding:10px;font-size:11px;font-weight:950}
 </style>
 </head>
 <body class="mode-imu">
@@ -843,7 +859,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.71</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.73</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -1078,7 +1094,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 
 <div id="voiceDictationModal" role="dialog" aria-modal="true" aria-labelledby="voiceDictationTitle" hidden>
  <div class="voiceDictationCard">
-  <div class="voiceDictationHead"><strong id="voiceDictationTitle">🎙 Nuevo aviso</strong><button id="voiceDictationX" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="voiceDictationHead"><strong id="voiceDictationTitle">🎙 Aviso por dictado</strong><button id="voiceDictationX" type="button" aria-label="Cerrar">✕</button></div>
   <div id="voiceDictationStatus" role="status">Presiona Dictar para comenzar.</div>
   <div id="voiceDictationTranscript" aria-label="Texto reconocido">PK 25 poste 3 al 25 poste 10, 30 km/h</div>
   <div class="voiceDictationGrid">
@@ -1093,6 +1109,9 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  </div>
 </div>
 
+<div id="dictationSavedToast" role="status" aria-live="polite" hidden>
+  <span id="dictationSavedText"></span><button type="button" id="dictationUndoBtn">DESHACER</button>
+</div>
 <div id="bulletinPdfModal" class="bulletinPdfModal" role="dialog" aria-modal="true" aria-labelledby="bulletinPdfTitle" hidden>
   <div class="bulletinPdfPanel">
     <div class="bulletinPdfHead"><strong id="bulletinPdfTitle">BOLETÍN DE VÍA · PDF</strong><button type="button" id="bulletinPdfClose">CERRAR</button></div>
@@ -3205,6 +3224,9 @@ function pkSpeechShort(v){
 function voicePreventionText(a){
   const speed=String(a.speed||'').trim(),p1=normalizePk(a.pkStart),p2=normalizePk(a.pkEnd);
   const speedWords=spanishNumber(speed);
+  if(a?.dictated && speed && p1 && p2){
+    return `Prevención a ${speedWords} kilómetros por hora, desde el ${pkSpeech(p1)} hasta el ${pkSpeech(p2)}.`;
+  }
   if((voiceSettings?.speechStyle||'short')==='short'){
     return `Prevención${speed?' a '+speedWords:''}${p1?', del '+pkSpeechShort(p1)+(p2?' al '+pkSpeechShort(p2):''):''}.`;
   }
@@ -3212,8 +3234,19 @@ function voicePreventionText(a){
   const intro=/^prevenci[oó]n|^precauci[oó]n/i.test(reason)?reason:`Prevención: ${reason}`;
   return `${intro}${speed?', circular a '+speedWords+' kilómetros por hora':''}${p1?', desde el '+pkSpeech(p1)+(p2?', al '+pkSpeech(p2):''):''}.`;
 }
+function voiceDictatedNoticeText(a){
+ const description=String(a.customText||'Aviso').trim();
+ const p1=normalizePk(a.pkStart||a.triggerPk),p2=normalizePk(a.pkEnd);
+ const speed=String(a.speed||'').trim();
+ let message=`Aviso por dictado. ${description}`;
+ message += p1?(p2?`, desde el ${pkSpeech(p1)} hasta el ${pkSpeech(p2)}`:
+   `, en el ${pkSpeech(p1)}`):'';
+ if(speed)message+=`. Velocidad indicada: ${spanishNumber(speed)} kilómetros por hora`;
+ return message.replace(/\s+/g,' ').trim()+'.';
+}
 function composeVoiceText(a=null){
-  if(a?.bulletin)return voicePreventionText(a);
+ if(a?.dictatedNotice)return voiceDictatedNoticeText(a);
+  if(a?.bulletin || (a?.useSpeed&&a?.usePk&&a?.pkStart&&a?.pkEnd))return voicePreventionText(a);
   const preset=a?.preset??voiceSelectedPreset;
   const custom=(a?.customText??voiceText.value??'').trim();
   let text=preset==='Personalizado'?custom:preset;
@@ -3678,6 +3711,11 @@ function navDrawRails(position,trip){
 }
 
 function navAlertShortText(a){
+ if(a?.dictatedNotice){
+   const motive=String(a.customText||'Aviso').trim();
+   const speed=a.speed?` · ${a.speed} km/h`:'';
+   return (`DICTADO · ${motive}${speed}`).toUpperCase().slice(0,66);
+ }
  if(a.bulletin)return `PREVENCIÓN ${a.speed||''} km/h`;
  const label=(a.preset==='Personalizado'?a.customText:a.preset)||a.customText||'AVISO';
  return String(label).replace(/\s+/g,' ').trim().slice(0,58).toUpperCase();
@@ -3777,7 +3815,7 @@ function navWorldNode(entry){
  node.setAttribute('aria-hidden','true');
  let sign,speed,unit;
  if(entry.kind==='voice'){
-   sign=document.createElement('div');sign.className='navVoiceIcon';sign.textContent='🔔';
+   sign=document.createElement('div');sign.className='navVoiceIcon';sign.textContent=entry.a?.dictatedNotice?'🎙':'🔔';
    speed=null;unit=null;
  }else{
    sign=document.createElement('div');sign.className='navWorldTriangle';
@@ -3888,7 +3926,7 @@ function navSceneSigns(trip,position,now=Date.now()){
  const preventionApproachM=1000,voiceApproachM=2400,entries=[];
  for(const a of voiceAlerts()){
    if(!voiceEligible(a,trip))continue;
-   const isPrevention=!!a.bulletin || !!(a.useSpeed&&a.usePk&&a.pkStart&&a.pkEnd);
+   const isPrevention=!a.dictatedNotice&&(!!a.bulletin || !!(a.useSpeed&&a.usePk&&a.pkStart&&a.pkEnd));
    if(isPrevention){
      const start=navVisualPoint(a.pkStart,via),end=navVisualPoint(a.pkEnd,via);
      if(!Number.isFinite(start)||!Number.isFinite(end))continue;
@@ -3907,7 +3945,7 @@ function navSceneSigns(trip,position,now=Date.now()){
      continue;
    }
    const recent=navRuntime.lastNotice;
-   if(recent?.id===a.id&&now-recent.at<30000)continue;
+   if(!a.dictatedNotice&&recent?.id===a.id&&now-recent.at<30000)continue;
    let point=NaN;
    if(a.triggerMode==='pk')point=navVisualPoint(a.triggerPk,via);
    else{
@@ -3915,9 +3953,13 @@ function navSceneSigns(trip,position,now=Date.now()){
      point=stationRailChainageM(station,via);
    }
    const distance=(point-position.chainage)*sign;
-   if(Number.isFinite(distance)&&distance>0&&distance<=voiceApproachM)
-     entries.push({key:'A:'+String(a.id),kind:'voice',a,active:false,
-       distance,text:'!',label:navAlertShortText(a)});
+   const end=a.dictatedNotice&&a.pkEnd?navVisualPoint(a.pkEnd,via):NaN;
+   const endDistance=Number.isFinite(end)?(end-position.chainage)*sign:NaN;
+   const withinDictatedRange=!!a.dictatedNotice&&Number.isFinite(distance)&&distance<=0&&
+     (Number.isFinite(endDistance)?endDistance>0:distance>=-110);
+   if((Number.isFinite(distance)&&distance>0&&distance<=voiceApproachM)||withinDictatedRange)
+     entries.push({key:'A:'+String(a.id),kind:'voice',a,active:withinDictatedRange,
+       distance:Math.max(0,distance),endDistance,text:'!',label:navAlertShortText(a)});
  }
  if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)){
    const at=stationRailChainageM('El Sol',via),distance=(at-position.chainage)*sign;
@@ -3949,7 +3991,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.71: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.73: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -3983,7 +4025,7 @@ function navMiniRouteRender(trip,position,from,to){
    const length=end-start;
    const entries=[];
    for(const alert of alerts){
-     const isPrevention=!!alert.bulletin || !!(alert.useSpeed&&alert.usePk&&alert.pkStart&&alert.pkEnd);
+     const isPrevention=!alert.dictatedNotice&&(!!alert.bulletin || !!(alert.useSpeed&&alert.usePk&&alert.pkStart&&alert.pkEnd));
      if(isPrevention){
        const p0=navVisualPoint(alert.pkStart,via),p1=navVisualPoint(alert.pkEnd,via);
        if(!Number.isFinite(p0)||!Number.isFinite(p1))continue;
@@ -3999,7 +4041,10 @@ function navMiniRouteRender(trip,position,from,to){
        const point=navVisualPoint(alert.triggerPk,via);
        if(!Number.isFinite(point))continue;
        const frac=(point-start)/length;
-       if(frac<0||frac>1)continue;
+       // Los PK cercanos a la estación pueden diferir ligeramente de su anclaje geométrico.
+       // Conceder una tolerancia de borde solo para situarlos en el resumen visual.
+       const borderTolerance=Math.min(.12,120/Math.abs(length));
+       if(frac<-borderTolerance||frac>1+borderTolerance)continue;
        entry=Math.max(0,Math.min(1,frac));
      }else{
        if(currentSegmentKey!==String(alert.segmentKey||''))continue;
@@ -4015,7 +4060,7 @@ function navMiniRouteRender(trip,position,from,to){
    const placed=[];
    for(const e of entries){
      const marker=document.createElement('span');
-     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':'notice');
+     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
      const trueP=1-e.entry;
      const neighbors=placed.filter(p=>Math.abs(p-trueP)<.07).length;
      const xOffset=(neighbors%4)*25;
@@ -4040,7 +4085,7 @@ function navMiniRouteRender(trip,position,from,to){
        digits.textContent=value;
        svg.append(path,digits);shape.append(svg);
      }else{
-       shape.textContent='!'; // Aviso: círculo turquesa, distinto de la prevención amarilla.
+       shape.textContent=e.alert?.dictatedNotice?'D':'!'; // D = aviso por dictado, círculo turquesa.
      }
      marker.append(shape);
      ui.dots.append(marker);
@@ -4066,7 +4111,7 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
-/* V7.71: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+/* V7.73: los relojes auxiliares son representaciones de eventos IMU ya registrados.
    No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
 function navSmallTimers(trip,now){
  const state=trip?.state||'';
@@ -6573,7 +6618,7 @@ document.addEventListener('visibilitychange',()=>{
   screenHiddenAt=null;
 });
 
-// V7.71: Protección contra el cierre accidental mientras se utiliza el registro.
+// V7.73: Protección contra el cierre accidental mientras se utiliza el registro.
 // Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
 // de beforeunload cuando el navegador permite mostrarlo.
 let navExitAllowed=false;
@@ -6827,7 +6872,7 @@ pdfBulletinRefreshStatus();
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 
 
-// V7.71 — Reconocimiento de voz opcional, sin confirmación por audio.
+// V7.73 — Dictado de un toque; crea y programa avisos sin tocar el formulario.
 // Se reutiliza voiceSettings.alerts: boletines, avisos manuales y dictados
 // comparten renderización, línea vertical y anuncios sonoros durante el trayecto.
 const dictationUi={
@@ -6843,10 +6888,12 @@ const dictationUi={
  endBox:document.getElementById('voiceDictationEndBox'),
  speedBox:document.getElementById('voiceDictationSpeedBox'),
  messageBox:document.getElementById('voiceDictationMessageBox'),
- save:document.getElementById('voiceDictationSave')
+ save:document.getElementById('voiceDictationSave'),
+ toast:document.getElementById('dictationSavedToast'),
+ toastText:document.getElementById('dictationSavedText')
 };
-const dictationSession={recognizer:null,listening:false,recognized:false,error:false};
-// V7.71 — Interpretación flexible de dictados ferroviarios.
+const dictationSession={recognizer:null,listening:false,recognized:false,error:false,committed:false,ending:false,finalText:'',finalAlternatives:[],interimText:'',endTimer:null,hardTimer:null,toastTimer:null,lastSavedId:null};
+// V7.73 — Interpretación flexible de dictados ferroviarios.
 // El reconocimiento de voz depende de Chrome; esta capa no necesita APIs externas.
 // No se inventan postes, velocidades ni límites de una prevención incompleta.
 const dictationUnits={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
@@ -6878,10 +6925,10 @@ function dictationFindPks(s){
  }
  let m;
  // PK 35 poste 24; 35/24; 35-24; km 35.24; PK 35 puesto 24.
- const paired=/\b(?:(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?)?(\d{1,2})\s*(?:\/|\+|\-|\.|\b(?:poste|postes|post|pst|punto|puesto)\s*)(\d{1,2})\b/g;
+ const paired=/\b(?:(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?)?(\d{1,2})\s*(?:\/|\+|\-|\.|\b(?:poste|postes|postre|post|pst|punto|puesto|con)\s*)(\d{1,2})\b/g;
  while((m=paired.exec(s))!==null)add(m[1],m[2],m.index,paired.lastIndex);
- // Algunas transcripciones omiten «poste»: «PK 35 24».
- const bare=/\b(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?(\d{1,2})\s+(\d{1,2})\b/g;
+ // Algunas transcripciones omiten «poste»: «PK 25 10» o «PK 25 y 10».
+ const bare=/\b(?:p\s*\.?\s*k\s*\.?|kilometro|km)\s*(?:numero\s*)?(\d{1,2})\s+(?:(?:y|con)\s+)?(\d{1,2})\b/g;
  while((m=bare.exec(s))!==null)add(m[1],m[2],m.index,bare.lastIndex);
  return results.sort((a,b)=>a.at-b.at);
 }
@@ -6972,7 +7019,8 @@ function dictationParse(text,implicitVia=''){
  const explicitPrevention=/\b(?:prevencion|restriccion|limitacion|velocidad\s+reducida|reducir\s+velocidad)\b/.test(s);
  const explicitNotice=/\b(?:aviso|advertencia|atencion|animales?|ganado|personas?|personal\s+en\s+via|obstaculo|piedras?|arbol|trabajos?|faena|objetos?|precaucion)\b/.test(s);
  const prevention=explicitPrevention||(!explicitNotice&&speed!==null&&pks.length>=2);
- const kind=prevention?'prevention':'notice';
+ const kind='notice'; // Todos los dictados pertenecen a la categoría «Aviso por dictado».
+ const spokenStart=!!chosen.start; // Exigir kilómetro Y poste realmente dictados.
  let start=chosen.start?.pk||'',end=chosen.end?.pk||'';
  const hints=[];
  let stationContext='';
@@ -7023,12 +7071,13 @@ function dictationParse(text,implicitVia=''){
    oldTitle=title;
    title=title.replace(/\s+(?:en|desde|hasta|al|entre|de|del|por)(?:\s+(?:el|la))?\s*$/,'').trim();
  }while(title!==oldTitle);
- if(prevention)title='Prevención';
- else if(!title||/^\d+$/.test(title))title=stationContext?`Aviso ${stationContext}`:'Aviso';
+ title=title.replace(/\b(?:circular|circulando|circular\s+a|velocidad\s+de)\b/g,' ').replace(/\s+/g,' ').trim();
+ if(!title||/^(?:via(?:\s+a)?|en la via(?:\s+a)?|a la via|a|el|la|para|de|en)$/i.test(title))
+   title=prevention?'Prevención en la vía':stationContext?`Aviso ${stationContext}`:'Aviso';
  title=title.replace(/\bvia\b/g,'vía').replace(/\bkilometros\b/g,'kilómetros');
  title=title.charAt(0).toLocaleUpperCase('es-CL')+title.slice(1);
  const score=(start?3:0)+(end?2:0)+(speed!==null?2:0)+(via!=='both'?1:0)+(stations.length?1:0);
- return {kind,start,end,speed:speed!==null?String(speed):'',via,title:title.slice(0,140),heard:s,stations,hints,stationContext,
+ return {kind,start,end,speed:speed!==null?String(speed):'',via,title:title.slice(0,140),heard:s,stations,hints,stationContext,spokenStart,
    score,detected:{start:!!start,end:!!end,speed:speed!==null,via:!!explicitVia||!!inferredVia}};
 }
 
@@ -7036,141 +7085,229 @@ function dictationStatus(message,problem=false){
  dictationUi.status.textContent=message;
  dictationUi.status.classList.toggle('problem',problem);
 }
+function dictationClearCaptureTimers(){
+ if(dictationSession.endTimer!==null){clearTimeout(dictationSession.endTimer);dictationSession.endTimer=null;}
+ if(dictationSession.hardTimer!==null){clearTimeout(dictationSession.hardTimer);dictationSession.hardTimer=null;}
+}
 function dictationStop(){
  const r=dictationSession.recognizer;
  dictationSession.recognizer=null;
  dictationSession.listening=false;
+ dictationClearCaptureTimers();
  dictationUi.modal.classList.remove('listening');
  if(r){try{r.abort();}catch(e){}}
 }
 function dictationOpen(){
  dictationStop();
  dictationSession.recognized=false;
+ dictationSession.spokenPk=false;
+ dictationSession.committed=false;
  dictationUi.modal.hidden=false;
  dictationUi.transcript.textContent='…';
  dictationUi.start.value='';dictationUi.end.value='';dictationUi.speed.value='';dictationUi.message.value='';
  [dictationUi.start,dictationUi.end,dictationUi.speed,dictationUi.message,dictationUi.via].forEach(el=>el.classList.remove('dictation-filled'));
- dictationUi.type.value='prevention';
+ dictationUi.type.value='notice';
  dictationUi.via.value=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both';
- dictationUpdateType();dictationStatus('Preparando micrófono…');
+ dictationUpdateType();dictationStatus('Escuchando tu aviso…');
  dictationStart();
 }
 function dictationClose(){dictationStop();dictationUi.modal.hidden=true;}
 function dictationUpdateType(){
- const notice=dictationUi.type.value==='notice';
- document.getElementById('voiceDictationTitle').textContent=notice?'🎙 Nuevo aviso':'🎙 Nueva prevención';
- dictationUi.endBox.hidden=notice;
- dictationUi.speedBox.hidden=notice;
- dictationUi.messageBox.hidden=!notice;
+ // No hay categorías por seleccionar ni campos obligatorios distintos del PK inicial.
+ dictationUi.type.value='notice';
+ document.getElementById('voiceDictationTitle').textContent='🎙 Aviso por dictado';
+ dictationUi.endBox.hidden=true;
+ dictationUi.speedBox.hidden=true;
+ dictationUi.messageBox.hidden=false;
  dictationValidate();
 }
 function dictationValidate(){
- const p1=normalizePk(dictationUi.start.value),p2=normalizePk(dictationUi.end.value);
- const prevention=dictationUi.type.value==='prevention';
- const v=Number(dictationUi.speed.value);
- const scalar1=pkScalar(p1),scalar2=pkScalar(p2);
- const correctDirection=prevention && Number.isFinite(scalar1)&&Number.isFinite(scalar2)&&
-   (scalar2-scalar1)*(dictationUi.via.value==='via2'?-1:1)>0;
- // Un PK dictado se conserva en el campo incluso si no aparece en las
- // referencias del corredor. Sin referencia, no se guarda como aviso activo:
- // no se pueden emitir indicaciones ferroviarias en un punto inventado.
- const good=validPk(p1)&&Number.isFinite(scalar1)&&
-   (!prevention||(validPk(p2)&&Number.isFinite(scalar2)&&Number.isInteger(v)&&v>0&&v<=160&&
-       correctDirection&&dictationUi.via.value!=='both'))&&
-   (prevention||!!dictationUi.message.value.trim());
- dictationUi.save.disabled=!good;
- return good;
+ const p1=normalizePk(dictationUi.start.value);
+ const scalar=pkScalar(p1);
+ const via=dictationUi.via.value;
+ const spoken=!!dictationSession.spokenPk;
+ // Conservar valores opcionales, pero NO exigir un PK final, una velocidad ni una frase predefinida.
+ const description=!!String(dictationUi.message.value||'').trim();
+ const locatable=via==='both'
+   ?['via1','via2'].some(v=>Number.isFinite(navVisualPoint(p1,v)))
+   :Number.isFinite(navVisualPoint(p1,via));
+ const valid=spoken&&validPk(p1)&&Number.isFinite(scalar)&&description&&locatable;
+ dictationUi.save.disabled=!valid;
+ return valid;
 }
 function dictationApplyTranscript(text){
  const p=dictationParse(text,imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both');
+ dictationSession.spokenPk=!!p.spokenStart;
  dictationSession.recognized=true;
  dictationUi.transcript.textContent=text;
- // TODOS los valores se escriben directamente a partir de las palabras.
- // No usar placeholders ni esperar a que el usuario toque cada campo.
- dictationUi.type.value=p.kind;
+ dictationUi.type.value='notice';
  dictationUi.start.value=p.start||'';
  dictationUi.end.value=p.end||'';
  dictationUi.speed.value=p.speed||'';
  dictationUi.message.value=p.title||'';
  dictationUi.via.value=p.via||'both';
  dictationUpdateType();
- for(const [el,val] of [[dictationUi.start,p.start],[dictationUi.end,p.end],
-       [dictationUi.speed,p.speed],[dictationUi.message,p.kind==='notice'?p.title:''],
-       [dictationUi.via,p.detected?.via?p.via:'']]){
-   el.classList.toggle('dictation-filled',!!val);
- }
  const valid=dictationValidate();
- if(p.hints.length){dictationStatus(p.hints.join(' ').slice(0,190),!valid);}
- else if(valid){dictationStatus('Datos rellenados automáticamente. Revisa y guarda.');}
- else{dictationStatus('Datos reconocidos. Falta una referencia PK válida o un dato obligatorio.',true);}
+ if(valid){
+   dictationStatus(`${p.title} · PK ${p.start}${p.end?' → '+p.end:''}${p.speed?' · '+p.speed+' km/h':''}`);
+ }else if(!p.spokenStart){
+   dictationStatus('No escuché kilómetro y poste completos. Repite.',true);
+ }else{
+   dictationStatus('Ese PK no tiene una ubicación disponible en el mapa. Repite o verifica el punto.',true);
+ }
+ return {p,valid};
+}
+// Selecciona entre hipótesis COMPLETAS, sin inventar postes ausentes.
+function dictationBestSpeechCandidate(options){
+ const implicit=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both';
+ const ranked=options.filter(Boolean).map((raw,i)=>{
+   const parsed=dictationParse(raw,implicit);
+   const start=pkScalar(parsed.start),end=pkScalar(parsed.end);
+   const dir=Number.isFinite(start)&&Number.isFinite(end)&&(end-start)*(parsed.via==='via2'?-1:1)>0;
+   const complete=!!parsed.spokenStart&&!!parsed.start;
+   return {raw,parsed,complete,rank:(complete?100:0)+(parsed.start?15:0)+
+     (parsed.end?12:0)+(parsed.speed?8:0)+(parsed.title&&parsed.kind==='notice'?6:0)+
+     Math.min(8,String(raw).length/24)-i*.2};
+ }).sort((a,b)=>b.rank-a.rank);
+ return ranked[0]||null;
+}
+function dictationFinalizeCapture(){
+ if(dictationSession.committed)return;
+ dictationClearCaptureTimers();
+ const alternatives=[...(dictationSession.finalAlternatives||[])];
+ if(dictationSession.finalText&&!alternatives.includes(dictationSession.finalText))alternatives.unshift(dictationSession.finalText);
+ const best=dictationBestSpeechCandidate(alternatives);
+ if(!best){dictationStatus('No se reconoció la frase. Repite el dictado.',true);return;}
+ const {valid}=dictationApplyTranscript(best.raw);
+ if(!valid)return;
+ // Una frase completa se guarda sola: no hay paso de edición ni segundo botón.
+ dictationSession.committed=true;
+ dictationSave(true);
+}
+function dictationRequestEnd(r){
+ if(dictationSession.recognizer!==r||dictationSession.ending)return;
+ dictationSession.ending=true;
+ try{r.stop();}catch(e){dictationFinalizeCapture();return;}
+ // Algunos motores de reconocimiento no notifican onend tras stop().
+ setTimeout(()=>{
+   if(dictationSession.recognizer===r){
+     dictationSession.recognizer=null;
+     dictationSession.listening=false;
+     dictationUi.modal.classList.remove('listening');
+     dictationFinalizeCapture();
+   }
+ },950);
 }
 function dictationStart(){
  dictationStop();
  dictationSession.recognized=false;
+ dictationSession.spokenPk=false;
+ dictationSession.committed=false;
+ dictationSession.finalText='';dictationSession.finalAlternatives=[];dictationSession.interimText='';
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){dictationStatus('Reconocimiento no disponible en este navegador.',true);return;}
- if(!window.isSecureContext){dictationStatus('Abre la aplicación con HTTPS.',true);return;}
+ if(!SR){dictationStatus('Chrome no ofrece reconocimiento de voz aquí.',true);return;}
+ if(!window.isSecureContext){dictationStatus('Abre la página con HTTPS.',true);return;}
  let r;
- try{r=new SR();}catch(e){dictationStatus('No se pudo iniciar el micrófono.',true);return;}
+ try{r=new SR();}catch(e){dictationStatus('No se pudo activar el micrófono.',true);return;}
  dictationSession.recognizer=r;dictationSession.listening=true;dictationSession.error=false;
- r.lang='es-CL';r.continuous=false;r.interimResults=false;r.maxAlternatives=3;
- r.onstart=()=>{if(dictationSession.recognizer===r){dictationUi.modal.classList.add('listening');dictationStatus('Escuchando…');}};
+ r.lang='es-CL';r.continuous=true;r.interimResults=true;r.maxAlternatives=5;
+ r.onstart=()=>{
+   if(dictationSession.recognizer===r){dictationUi.modal.classList.add('listening');dictationStatus('Escuchando…');}
+ };
  r.onresult=ev=>{
    if(dictationSession.recognizer!==r)return;
-   // Chrome puede separar una oración larga en fragmentos finales.
-   // Unirlos antes de identificar inicio, fin y velocidad evita perder campos.
-   const primary=[],secondary=[];
+   const finals=[],seconds=[],thirds=[],partial=[];
+   // Chrome puede generar segmentos separados: «PK 25» + «poste 10».
    for(let i=0;i<ev.results.length;i++){
-     const result=ev.results[i];if(!result.isFinal||!result.length)continue;
-     primary.push(result[0].transcript||'');
-     secondary.push((result[1]?.transcript||result[0].transcript||''));
+     const result=ev.results[i];if(!result?.length)continue;
+     if(result.isFinal){
+       finals.push(result[0].transcript||'');
+       seconds.push(result[1]?.transcript||result[0].transcript||'');
+       thirds.push(result[2]?.transcript||result[0].transcript||'');
+     }else partial.push(result[0].transcript||'');
    }
-   if(!primary.length)return;
-   const options=[primary.join(' '),secondary.join(' ')].filter(Boolean);
-   options.sort((a,b)=>{
-     const via=imuOnlyTrip?directionToVia(imuOnlyTrip.direction):'both';
-     const pa=dictationParse(a,via),pb=dictationParse(b,via);
-     // No reemplazar un PK reconocido por otro solo porque figure en el catálogo.
-     return pb.score-pa.score;
-   });
-   dictationApplyTranscript(options[0]);
+   dictationSession.finalText=finals.join(' ').trim();
+   dictationSession.finalAlternatives=[dictationSession.finalText,seconds.join(' '),thirds.join(' ')].filter(Boolean);
+   dictationSession.interimText=partial.join(' ').trim();
+   const visible=[dictationSession.finalText,dictationSession.interimText].filter(Boolean).join(' ').trim();
+   if(visible)dictationUi.transcript.textContent=visible;
+   if(dictationSession.endTimer!==null){clearTimeout(dictationSession.endTimer);dictationSession.endTimer=null;}
+   // Si falta una parte de la frase, dejar algo más de tiempo para continuar dictando.
+   const candidate=dictationBestSpeechCandidate(dictationSession.finalAlternatives);
+   const ms=candidate?.complete?2100:3400;
+   if(dictationSession.finalText){
+     dictationSession.endTimer=setTimeout(()=>{
+       dictationRequestEnd(r);
+     },ms);
+   }
  };
  r.onerror=ev=>{
    if(dictationSession.recognizer!==r)return;
    dictationSession.error=true;
-   const messages={'not-allowed':'Permite el micrófono en Chrome.','service-not-allowed':'Reconocimiento bloqueado.','no-speech':'No se detectó voz.','network':'Sin conexión al reconocimiento.','audio-capture':'Micrófono no disponible.','language-not-supported':'Español no disponible.'};
-   dictationStatus(messages[ev.error]||'No fue posible reconocer la voz.',true);
+   const messages={'not-allowed':'Permite el micrófono en Chrome.','service-not-allowed':'Servicio de voz bloqueado.','no-speech':'No se detectó voz.','network':'Sin conexión al reconocimiento.','audio-capture':'Micrófono no disponible.','language-not-supported':'Español no disponible.'};
+   dictationStatus(messages[ev.error]||'No se pudo reconocer la voz.',true);
  };
  r.onend=()=>{
    if(dictationSession.recognizer!==r)return;
-   dictationSession.recognizer=null;dictationSession.listening=false;dictationUi.modal.classList.remove('listening');
-   if(!dictationSession.recognized&&!dictationSession.error)dictationStatus('No se detectó voz. Pulsa Repetir.',true);
+   dictationSession.recognizer=null;dictationSession.listening=false;
+   dictationSession.ending=false;
+   dictationUi.modal.classList.remove('listening');
+   if(!dictationSession.error)dictationFinalizeCapture();
  };
- try{r.start();}catch(e){dictationSession.recognizer=null;dictationSession.listening=false;dictationStatus('No se pudo abrir el micrófono.',true);}
+ dictationSession.ending=false;
+ dictationStatus('Escuchando…');
+ try{r.start();}catch(e){dictationSession.recognizer=null;dictationSession.listening=false;dictationStatus('No se pudo abrir el micrófono.',true);return;}
+ dictationSession.hardTimer=setTimeout(()=>{
+   if(dictationSession.recognizer===r){
+     dictationRequestEnd(r);
+   }
+ },16000);
 }
-function dictationSave(){
- if(!dictationValidate()){dictationStatus('Comprueba los datos.',true);return;}
+function dictationToastShow(message,id){
+ if(dictationSession.toastTimer!==null)clearTimeout(dictationSession.toastTimer);
+ dictationSession.lastSavedId=id;
+ dictationUi.toastText.textContent=message;
+ dictationUi.toast.hidden=false;
+ dictationSession.toastTimer=setTimeout(()=>{dictationUi.toast.hidden=true;dictationSession.lastSavedId=null;},10000);
+}
+function dictationSave(auto=false){
+ if(!dictationValidate()){
+   dictationSession.committed=false;dictationStatus('No se reconoció un PK inicial válido. Repite.',true);return;
+ }
  if(!voiceSettings)loadVoiceSettings();
- const prevention=dictationUi.type.value==='prevention';
- const p1=normalizePk(dictationUi.start.value),p2=prevention?normalizePk(dictationUi.end.value):'';
+ const p1=normalizePk(dictationUi.start.value),p2=normalizePk(dictationUi.end.value);
  const via=dictationUi.via.value;
+ const speedRaw=String(dictationUi.speed.value||'').trim();
+ const speed=/^\d{1,3}$/.test(speedRaw)&&Number(speedRaw)>=1&&Number(speedRaw)<=160?speedRaw:'';
  const id='DICT_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6);
- const a={id,bulletin:false,dictated:true,preset:prevention?'Prevención':'Personalizado',
-   customText:prevention?'':dictationUi.message.value.trim().slice(0,140),via,
-   triggerMode:'pk',triggerPk:p1,leadMode:prevention?'hybrid':'meters',leadValue:prevention?1000:200,
+ const a={id,bulletin:false,dictated:true,dictatedNotice:true,preset:'Personalizado',
+   customText:dictationUi.message.value.trim().slice(0,140),via,
+   triggerMode:'pk',triggerPk:p1,
+   // Igual que los avisos manuales de PK: sin adelanto obligatorio de 1 km.
+   leadMode:'meters',leadValue:200,
    location:'',segmentKey:'',locationVia1:'',locationVia2:'',
-   useSpeed:prevention,speed:prevention?String(parseInt(dictationUi.speed.value,10)):'',
+   useSpeed:!!speed,speed,
    usePk:true,pkStart:p1,pkEnd:p2,delayMs:0,repeatCount:1,enabled:true};
  voiceAlerts().push(a);
- // Si el usuario dicta un aviso por PK, habilitar ese canal de notificación.
  voiceSettings.pkAlertsEnabled=true;
+ voiceSettings.enabled=true;
  if(voicePkEnabled)voicePkEnabled.checked=true;
- saveVoiceSettings();renderVoiceBar();renderVoiceList();
- // Registrar nueva entrada en el visualizador sin reiniciar un servicio.
+ if(voiceMasterEnabled)voiceMasterEnabled.checked=true;
+ try{localStorage.setItem(VOICE_GLOBAL_KEY,JSON.stringify(voiceSettings));}
+ catch(err){
+   voiceSettings.alerts=voiceSettings.alerts.filter(item=>item.id!==id);
+   dictationSession.committed=false;
+   dictationStatus('No se pudo guardar en este teléfono.',true);
+   return;
+ }
+ renderVoiceBar();renderVoiceList();
  if(typeof navMiniRoute!=='undefined')navMiniRoute.signature=null;
  pkLastGPSProcessed=null;
  dictationClose();
- // Guardar siempre en silencio: la voz solo anunciará el hito durante el recorrido.
+ if(imuOnlyTrip)try{navRender(Date.now());}catch(e){}
+ const short=`Aviso dictado · ${a.customText} · PK ${pkForScreen(p1)}${p2?' → '+pkForScreen(p2):''}${speed?' · '+speed+' km/h':''}`;
+ dictationToastShow(short,id);
+ // Confirmación exclusivamente visual; voz únicamente cuando toca el aviso de recorrido.
 }
 document.getElementById('imuDictationBtn').addEventListener('click',dictationOpen);
 document.getElementById('voiceDictationListBtn').addEventListener('click',()=>{closeVoiceModal();dictationOpen();});
@@ -7184,7 +7321,16 @@ function dictationFieldChange(){
 }
 [dictationUi.via,dictationUi.start,dictationUi.end,dictationUi.speed,dictationUi.message].forEach(el=>el.addEventListener('input',dictationFieldChange));
 dictationUi.via.addEventListener('change',dictationFieldChange);
-dictationUi.save.addEventListener('click',dictationSave);
+dictationUi.save.addEventListener('click',()=>dictationSave(false));
+document.getElementById('dictationUndoBtn').addEventListener('click',()=>{
+ const id=dictationSession.lastSavedId;if(!id)return;
+ voiceSettings.alerts=voiceAlerts().filter(a=>a.id!==id);saveVoiceSettings();
+ pkVoiceRuntime.delete(id);navRuntime.seen.delete(id);
+ if(typeof navMiniRoute!=='undefined')navMiniRoute.signature=null;
+ renderVoiceBar();renderVoiceList();
+ dictationSession.lastSavedId=null;dictationUi.toast.hidden=true;
+ if(imuOnlyTrip)try{navRender(Date.now());}catch(e){}
+});
 
 </script>
 </body>
