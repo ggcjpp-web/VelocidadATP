@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.95 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.96 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1156,7 +1156,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.95</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.96</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
@@ -1669,17 +1669,17 @@ function estimatedConsentMs(dwellMs){return Math.max(0,(Number(dwellMs)||0)-CONS
 const STATION_DEPARTURE_GPS_HOLD_MS=650;
 const STATION_DEPARTURE_IMU_WITH_GPS_MS=850;
 const STATION_DEPARTURE_IMU_ONLY_MS=1700;
-// V7.40: coherencia temporal. Un viaje de menos de un minuto no se puede
+// V7.40: coherencia temporal. Un recorrido de menos de 80 s no se puede
 // adjudicar a la siguiente estación, aunque el GPS desaparezca en el túnel.
 // Se valida contra la HORA FÍSICA RETROSPECTIVA de llegada, no la confirmación
 // 8 s posterior, para evitar que el retardo del detector falsifique el tiempo.
-const IMU_MIN_SEGMENT_MS=60000;
+const IMU_MIN_SEGMENT_MS=80000;
 function imuTravelTimeGuard(segmentDepartureAt,proposedStationArrivalAt){
   if(!Number.isFinite(segmentDepartureAt)||!Number.isFinite(proposedStationArrivalAt))
     return {ok:false,elapsedMs:null,minimumMs:IMU_MIN_SEGMENT_MS,reason:'tramo_sin_tiempos_validos'};
   const elapsedMs=proposedStationArrivalAt-segmentDepartureAt;
   return {ok:elapsedMs>=IMU_MIN_SEGMENT_MS,elapsedMs,minimumMs:IMU_MIN_SEGMENT_MS,
-    reason:elapsedMs<0?'llegada_antes_de_salida':elapsedMs<IMU_MIN_SEGMENT_MS?'tramo_menor_a_60s':'tramo_valido'};
+    reason:elapsedMs<0?'llegada_antes_de_salida':elapsedMs<IMU_MIN_SEGMENT_MS?'tramo_menor_a_80s':'tramo_valido'};
 }
 const IMU_EARLY_STOP_MS=40000;
 const IMU_VECTOR_WINDOW_MS=620;
@@ -1704,8 +1704,8 @@ const GPS_STATION_CONTEXT_MIN_M=220;
 const GPS_STATION_CONTEXT_MAX_M=360;
 const GPS_EXPECTED_APPROACH_MIN_M=650;
 const GPS_EXPECTED_APPROACH_MAX_M=900;
-const GPS_EXPECTED_CONFIRM_MIN_M=220;
-const GPS_EXPECTED_CONFIRM_MAX_M=420;
+const GPS_EXPECTED_CONFIRM_MIN_M=150;
+const GPS_EXPECTED_CONFIRM_MAX_M=220;
 const GPS_EXPECTED_RECENT_MS=45000;
 // V7.29: el GPS no es obligatorio en estaciones interiores del túnel.
 // Fuera de estas estaciones se conserva íntegra la verificación contextual V7.28.
@@ -5246,7 +5246,7 @@ function exportValidationRun(){
       durationMs:v.endedAt?Math.max(0,v.endedAt-v.startedAt):Date.now()-v.startedAt,
       note:'Las marcas MANUAL representan la realidad indicada por el usuario. Las transiciones AUTOMATICAS son lo que decidió la app. GPS es contexto espacial, no una marca manual.',
       accelerationInfo:{units:'m/s2',gravityFilter:'pasa-altos independiente: accelerationIncludingGravity menos media exponencial (tau=2 segundos)',
-        note:'V7.44: umbrales físicos IMU y mínimo de 60 s intactos. El GPS fiable descarta falsa detención y rearma después del rechazo; al superar una estación perdida, resincroniza de forma estable con marca SIN DATOS y sin tiempos inventados. Referencias de PK y avisos sin cambios.', 
+        note:'V7.44: umbrales físicos IMU y mínimo de 80 s. El GPS fiable descarta falsa detención y rearma después del rechazo; al superar una estación perdida, resincroniza de forma estable con marca SIN DATOS y sin tiempos inventados. Referencias de PK y avisos sin cambios.', 
         nativeRawRows:v.nativeSamples,gravityAvailableRows:v.gravitySamples,rawSamplingMinIntervalMs:VALIDATION_RAW_MIN_INTERVAL_MS},
       sensorProfile:{...nativeDeviceProfileNow()}
     },
@@ -5770,7 +5770,7 @@ function gravityExpectedStationContext(gps,now=Date.now()){
   const valid=!!gps?.valid&&!!gpsLast;
   const acc=valid&&Number.isFinite(gps.accuracy)?gps.accuracy:45;
   const approachRadius=clamp(620+acc*1.35,GPS_EXPECTED_APPROACH_MIN_M,GPS_EXPECTED_APPROACH_MAX_M);
-  const confirmRadius=clamp(170+acc*1.50,GPS_EXPECTED_CONFIRM_MIN_M,GPS_EXPECTED_CONFIRM_MAX_M);
+  const confirmRadius=clamp(120+acc*1.50,GPS_EXPECTED_CONFIRM_MIN_M,GPS_EXPECTED_CONFIRM_MAX_M);
   const point=gpsStationPoint(expected);
   const distance=(valid&&point)?gpsHaversineMeters({lat:gpsLast.lat,lon:gpsLast.lon},point):null;
   const seg=valid&&Number.isInteger(gps.segmentIndex)?gps.segmentIndex:null;
@@ -6564,7 +6564,7 @@ function imuOnlyTick(){
     // Una detención física ya confirmada pero fuera del contexto de la estación esperada
     // no puede volver a generar otra estación sobre la misma meseta.
     // Protección independiente de GPS: si se detectó reposo incompatible con el
-    // tiempo de recorrido, no renombrar esa MISMA meseta cuando pasen 60 s.
+    // tiempo de recorrido, no renombrar esa MISMA meseta cuando pasen 80 s.
     // Debe reaparecer movimiento físico sostenido antes de buscar otra llegada.
     if((imuOnlyTrip.earlyTravelStopBlocked||imuOnlyTrip.contextStopBlocked)&&
        physStopSince===null&&gpsClearlyStillMoving(now)){
@@ -6719,18 +6719,18 @@ function imuOnlyTick(){
             const routeCtx=gravityExpectedStationContext(gps,now);
             // V7.40: el tiempo mínimo se aplica ANTES de permitir fallback
             // sin GPS. El IMU ha encontrado reposo, pero no puede etiquetarlo
-            // como la siguiente estación si el recorrido duró menos de 60 s.
+            // como la siguiente estación si el recorrido duró menos de 80 s.
             // Rechazar y congelar esta candidata: no aceptarla luego solo
-            // porque transcurrió el minuto mientras el tren siguió quieto.
+            // porque transcurrieron los 80 s mientras el tren siguió quieto.
             // Red de seguridad previa al bloqueo temporal: el GPS fiable aún
             // demuestra circulación, por lo que esta candidata no es una parada.
             if(gpsClearlyStillMoving(now)){
-              validationGpsFalseStop('GPS_RECHAZA_REPOSO_ANTES_DE_60S',now);
+              validationGpsFalseStop('GPS_RECHAZA_REPOSO_ANTES_DE_80S',now);
               gravityClearStopCandidate(true,now);
               return;
             }
             // Tras SYNC solo conocemos el inicio del tramo parcial; no exigir
-            // 60 s desde esa resincronización para una llegada REAL confirmada.
+            // 80 s desde esa resincronización para una llegada REAL confirmada.
             const recoveredPartial=imuOnlyTrip.partialFirstSegment&&
               Number.isFinite(imuOnlyTrip.syncedAt)&&imuOnlyTrip.syncedIndex===imuOnlyTrip.pos&&
               routeCtx.gpsValid&&routeCtx.canConfirm&&routeCtx.gpsAgrees;
