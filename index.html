@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.89 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.90 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1058,6 +1058,56 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMiniTri{width:14px!important;height:13px!important}
 }
 
+
+/* V7.90 — visor de referencia, horarios fijos de 63 min, registro individual.
+   Horario de llegada: suma de intervalos de referencia (sin sumar detenciones otra vez).
+   TDA: última llegada confirmada frente a su horario; en origen, desfase de salida.
+   No es un instrumento de señalización ni modifica el motor GPS/IMU.
+   Validación: sintaxis JS y prueba de navegador con datos simulados (63 min, medianoche, TDA 2:56).
+   Pendiente prueba de GPS/IMU en campo y del servicio externo de correo. */
+#navCard{padding:10px;border-radius:20px}
+#navCard .navHeadline{min-height:35px;padding:2px 3px 6px;gap:5px;flex-wrap:wrap}
+#navCard .navTitle{font-size:clamp(10px,3vw,13px);letter-spacing:.045em;flex:1;min-width:0}
+#navSource{display:none!important}
+#navArrival{font-size:clamp(11px,3.3vw,15px);font-weight:950;color:#d8f7f4;white-space:nowrap;font-variant-numeric:tabular-nums}
+#navTrack{height:clamp(350px,102vw,570px)!important;position:relative;container-type:inline-size}
+#navTrack .navSpeedChip{left:auto!important;right:8px!important;top:8px!important;bottom:auto!important;width:56%!important;max-width:56%!important;min-width:0!important;height:39%;padding:8px 11px!important;border-radius:18px;display:flex;flex-direction:column;justify-content:center;background:#091a1eee!important;border-color:#41666b;opacity:1!important}
+#navTrack .navSpeedChip>small{display:none!important}
+#navTrack .navSpeedReading{justify-content:center!important;gap:6px;margin:0 0 5px!important;align-items:baseline}
+#navSpeedValue{font-size:clamp(48px,17cqw,106px)!important;line-height:.93!important;letter-spacing:-.055em}
+#navTrack .navSpeedReading span{font-size:clamp(12px,5cqw,27px)!important;letter-spacing:-.04em}
+#navTrack .navSpeedChip .navPkChip{text-align:center!important;padding:6px 0 0!important}
+#navTrack .navPkChip #navPkValue{font-size:clamp(21px,8cqw,44px)!important;line-height:1.08;color:#dcf8f7!important}
+#navTrack .navSpeedChip.unavailable #navSpeedValue{color:#8ca5a7}
+#navTrack .navPkChip #navPkValue.estimated{color:#91aeb0!important;text-decoration:underline dotted;text-underline-offset:4px}
+#navSegmentStrip{left:10px!important;top:8px!important;bottom:12px!important;width:40%!important;max-width:205px;z-index:10}
+#navSegmentStrip .navStripStation{font-size:clamp(11px,3.6cqw,17px)!important;max-height:24px;line-height:1.15;font-weight:900;overflow:visible;text-overflow:clip}
+#navSegmentStrip .navStripLine{left:16px;top:23px;bottom:24px;width:4px;background:#5c9698;box-shadow:0 0 5px #6cbfc466}
+#navSegmentStrip .navStripMarker.prevention .navStripShape,#navSegmentStrip .navStripMiniTri{width:23px!important;height:22px!important}
+#navSegmentStrip .navStripMarker.rail-signal,#navSegmentStrip .navStripMarker.rail-signal .navStripShape,#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:13px!important;height:29px!important}
+#navSegmentStrip .navStripMarker.rail-signal .navRailBulb{width:4px!important;height:4px!important}
+#navSegmentStrip .navStripMiniLabel{left:34px!important;font-size:clamp(10px,3.2cqw,15px)!important}
+#navSegmentStrip .navStripLeaders{width:110px!important}
+#navSegmentStrip .navStripYou{width:15px;height:15px;z-index:6}
+#navWorldPreventions{left:42%!important;right:7px!important;top:42%!important;bottom:16%!important}
+#navWorldAlerts{left:42%!important;right:7px!important;top:84%!important;bottom:3%!important}
+#navWorldPreventions .navWorldMarker{width:180px!important;height:150px!important;gap:3px!important}
+#navWorldPreventions .navWorldTriangle{width:144px!important;height:133px!important;flex:0 0 133px!important;justify-content:center!important;padding:25px 0 0!important}
+#navWorldPreventions .navWorldTriangle strong{font-size:43px!important}
+#navWorldPreventions .navWorldTriangle small,.navSign .navTriangle small{display:none!important}
+#navWorldPreventions .navWorldLabel{font-size:15px!important;max-width:180px!important;padding:4px 6px!important;white-space:nowrap!important}
+#navCard #navNotice{bottom:4px!important;max-height:48px!important;width:56%!important;max-width:56%!important}
+#navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:none!important}
+.navTimerHeading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#navTda{font-size:10px;font-weight:850;letter-spacing:0;font-variant-numeric:tabular-nums;color:#a9c6c8;white-space:nowrap}
+#navTda.late{color:#ffcf75}#navTda.early{color:#7be6af}
+#imuNextServiceBtn{display:none!important}
+#imuSessionStatus{display:none!important}
+.imuSessionGrid{grid-template-columns:1fr!important}
+#imuReportContent{overflow-x:auto} #imuReportContent .reportTable{font-variant-numeric:tabular-nums;font-size:11px}
+#imuReportContent .reportTable td{vertical-align:top}
+@media(max-width:350px){#navTrack .navSpeedReading{gap:3px}#navCard .navTitle{font-size:10px}#navArrival{font-size:11px}#navTda{font-size:9px} .navTimerHeading{gap:4px}}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1081,16 +1131,15 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.89</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.90</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
-        <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
+        <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
           <div class="imuField wide"><label>MAIL PARA EL INFORME</label><input id="imuEmail" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.cl"></div>
-          <div class="imuField"><label>N.º DE SERVICIOS</label><input id="imuServiceCount" type="number" inputmode="numeric" min="1" max="20" value="1"></div>
-          <div class="imuField"><label>ENVÍO</label><div style="padding:13px 2px;font-size:12px;font-weight:850;opacity:.65">Todos juntos al final</div></div>
+          <input id="imuServiceCount" type="hidden" value="1">
         </div>
         <div class="bulletinSetupBox"><div class="bulletinSetupTitle">BOLETÍN DE VÍA</div><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026 01:29</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>CARGAR BOLETÍN PDF</button></div>
-        <button id="imuSessionStartBtn" class="primary" style="width:100%;margin-top:11px;padding:15px">INICIAR SESIÓN</button>
+        <button id="imuSessionStartBtn" class="primary" style="width:100%;margin-top:11px;padding:15px">CONTINUAR</button>
         <div id="imuSessionMsg" class="imuCal"></div>
       </div>
       <div id="imuSessionStatus" class="imuSessionStatus"><span id="imuSessionProgress">SERVICIO 1 DE 1</span><span id="imuSessionEmailLabel"></span></div>
@@ -1117,7 +1166,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
       </div>
       <div id="imuLive" class="imuLive">
         <section id="navCard" aria-label="Navegación del servicio">
-          <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navSource">GPS · ESPERANDO</span></div>
+          <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
             <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas>
             <div class="navDepthGlow" aria-hidden="true"></div>
@@ -1160,7 +1209,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div class="navProgressShell" aria-hidden="true"><div id="navProgressFill"></div></div>
           </div>
           <div id="navNext" class="navNext">Recorrido pendiente</div>
-          <div class="navTimerBox"><div><div id="navTimerTitle" class="navTimerTitle">TIEMPO DE VIAJE</div><div id="navMainTimer">00:00.0</div></div><div class="navTimersRight"><span id="navSecondaryLabel">TRAMO ACTUAL</span><strong id="navSecondaryTimer">00:00.0</strong><span id="navTertiaryLabel" style="margin-top:9px">DETENCIÓN EN ESTACIÓN</span><strong id="navTotalTimer">--:--</strong></div></div>
+          <div class="navTimerBox"><div><div class="navTimerHeading"><div id="navTimerTitle" class="navTimerTitle">VIAJE</div><span id="navTda">TDA: —</span></div><div id="navMainTimer">00:00.0</div></div><div class="navTimersRight"><span id="navSecondaryLabel">TRAMO ACTUAL</span><strong id="navSecondaryTimer">00:00.0</strong><span id="navTertiaryLabel" style="margin-top:9px">DETENCIÓN EN ESTACIÓN</span><strong id="navTotalTimer">--:--</strong></div></div>
           <div id="navEstimate" aria-hidden="true"></div>
           <div class="navControls"><button id="navTableToggle" type="button" aria-expanded="false">VER ESTACIONES ▾</button></div>
         </section>
@@ -1202,7 +1251,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
         </details>
       </div>
       <div id="imuSessionReport" class="imuSessionReport">
-        <div class="reportTitle">INFORME DE SESIÓN</div><div id="imuReportSub" class="reportSub"></div>
+        <div class="reportTitle">INFORME DE SERVICIO</div><div id="imuReportSub" class="reportSub"></div>
         <div id="imuReportContent"></div>
         <div id="imuSendState" class="sendState"></div>
         <div id="validationReportCard" class="validationReportCard">
@@ -1210,7 +1259,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
           <div id="validationReportText" class="validationReportText">Las marcas manuales y la señal IMU quedaron guardadas temporalmente en esta sesión.</div>
           <button id="validationReportExportBtn">DESCARGAR REGISTRO MANUAL / IMU</button>
         </div>
-        <div class="imuActions"><button id="imuNewSessionBtn" class="primary">NUEVA SESIÓN</button></div>
+        <div class="imuActions"><button id="imuNewSessionBtn" class="primary">NUEVO REGISTRO</button></div>
       </div>
       <div id="voiceModal">
         <div class="voiceCard">
@@ -1754,7 +1803,7 @@ const PK_VOICE_POSITION_JUMP_M=340;
 
 
 const STATION_GPS_KEY='velocidadATP.stationGpsObservations.v2';
-const IMU_SESSION_KEY='velocidadATP.imuServiceSession.v1';
+const IMU_SESSION_KEY='velocidadATP.imuIndividualService.v1'; // Conserva intacto el almacenamiento de sesiones antiguas.
 
 
 // Respaldo incluido: boletín PDF 04/12/2026 01:29, 16 prevenciones.
@@ -4021,11 +4070,11 @@ function navDrawRails(position,trip){
  const g=canvas.getContext('2d');if(!g)return;
  g.setTransform(ratio,0,0,ratio,0,0);
  g.clearRect(0,0,w,h);
- const cx=w*.5,horizon=h*.355,floor=h*1.07;
+ const cx=w*.54,horizon=h*.355,floor=h*1.07;
  // Project a trackside point: as distance falls to zero it nears the bottom edge.
  const project=(d)=>{
    const v=Math.pow(205/(205+Math.max(0,d)),.76);
-   return {xLeft:cx-w*.405*v,xRight:cx+w*.405*v,y:horizon+(floor-horizon)*v,v};
+   return {xLeft:cx-w*.315*v,xRight:cx+w*.315*v,y:horizon+(floor-horizon)*v,v};
  };
  // Ground lighting and fog, kept subtle to make the markers dominant.
  const fog=g.createRadialGradient(cx,h*.67,3,cx,h*.67,w*.65);
@@ -4220,7 +4269,7 @@ function navWorldNode(entry){
    ring.setAttribute('d',outer);
    const solid=document.createElementNS(ns,'path');solid.setAttribute('class','navWorldSolid');solid.setAttribute('d',outer);
    svg.append(ring,solid);
-   speed=document.createElement('strong');unit=document.createElement('small');unit.textContent='km/h';
+   speed=document.createElement('strong');unit=document.createElement('small');unit.textContent='';
    sign.append(svg,speed,unit);
  }
  const label=document.createElement('span');label.className='navWorldLabel';
@@ -4267,8 +4316,8 @@ function navWorldLayout(entries,position,now){
    navRuntime.worldCounts[kind]=n;
    if(!n)return;
    const pitch=h/n;
-   const markerW=kind==='voice'?160:166;
-   const markerH=kind==='voice'?44:141;
+   const markerW=kind==='voice'?160:180;
+   const markerH=kind==='voice'?44:150;
    // Reducir por densidad para conservar TODAS las balizas (también las anidadas).
    const fit=Math.min(1,(pitch-2)/markerH,(w-4)/markerW);
    ordered.forEach((entry,i)=>{
@@ -4280,7 +4329,7 @@ function navWorldLayout(entries,position,now){
      node.classList.toggle('is-active',isActive);
      node.classList.toggle('is-estimated',source!=='GPS');
      if(speed)speed.textContent=entry.text;
-     if(unit)unit.textContent='km/h';
+     if(unit)unit.textContent='';
      label.textContent=entry.label;
      const d=isActive?0:navWorldDistance(state,entry.distance,stamp,source);
      const closeness=Math.max(0,Math.min(1,1-d/(kind==='prevention'?1000:2400)));
@@ -4484,7 +4533,7 @@ function navMiniArrangeMarkers(){
  // V7.89: los microíconos NO se mueven de su PK; solo los textos se distribuyen.
  const entries=ui.markers.map((m,i)=>({m,index:i,anchor:Math.max(0,Math.min(height,m.anchorP*height))}))
    .sort((a,b)=>a.anchor-b.anchor||a.index-b.index);
- const pad=12,gap=14;
+ const pad=14,gap=19;
  const y=entries.map(e=>Math.max(pad,Math.min(height-pad,e.anchor)));
  // Compactar solamente los nombres si dos PK se encuentran muy próximos.
  for(let i=1;i<y.length;i++)y[i]=Math.max(y[i],y[i-1]+gap);
@@ -4516,7 +4565,7 @@ function navMiniArrangeMarkers(){
      const line=document.createElementNS(ns,'path');
      line.setAttribute('class','navStripLead-'+(m.kind==='signal'?'rail-signal':m.kind));
      // Puntero corto desde el microícono en la línea hasta el NOMBRE; nunca mueve el ícono.
-     line.setAttribute('d',`M8 ${anchor.toFixed(2)} L13 ${anchor.toFixed(2)} L20 ${labelY.toFixed(2)}`);
+     line.setAttribute('d',`M12 ${anchor.toFixed(2)} L21 ${anchor.toFixed(2)} L30 ${labelY.toFixed(2)}`);
      svg.append(line);
    }
  }
@@ -4731,6 +4780,50 @@ function navApplySmallTimers(view){
  navUi.tertiaryLabel.style.marginTop=view.secondaryVisible?'9px':'0';
 }
 
+// Horario fijo bidireccional: intervalos de la tabla de 63 minutos, no aprendizaje IMU.
+function navScheduledStationAt(trip,station){
+ if(!trip||!Number.isFinite(trip.scheduledAt)||!trip.startStation||trip.locationPending)return null;
+ const a=STATIONS_PUERTO_LIMACHE.indexOf(trip.startStation),b=STATIONS_PUERTO_LIMACHE.indexOf(station),d=STATIONS_PUERTO_LIMACHE.indexOf(trip.finalStation);
+ if(a<0||b<0||d<0||b<Math.min(a,d)||b>Math.max(a,d))return null;
+ let minutes=0;for(let i=Math.min(a,b);i<Math.max(a,b);i++)minutes+=NAV_REFERENCE_MINUTES_PUERTO_LIMACHE[i];
+ return trip.scheduledAt+minutes*60000;
+}
+function navScheduleClock(at,seconds=false){
+ if(!Number.isFinite(at))return '—';
+ const d=new Date(at);const pad=n=>String(n).padStart(2,'0');
+ return pad(d.getHours())+':'+pad(d.getMinutes())+(seconds?':'+pad(d.getSeconds()):'');
+}
+function navTdaText(ms){
+ if(!Number.isFinite(ms))return '—';
+ const sec=Math.floor(Math.abs(ms)/1000);return (ms<=-1000?'−':'')+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+}
+function navScheduleCheckpoints(trip){
+ const result=new Map();if(!trip?.startStation||trip.locationPending)return result;
+ const first=initialDepartureEvent(trip);
+ if(first&&Number.isFinite(first.endAt))result.set(trip.startStation,{at:first.endAt,type:'SALIDA'});
+ for(const e of trip.events||[]){
+   if((e.type==='TRAMO'||e.type==='TRAMO_PARCIAL')&&e.stationVerification&&Number.isFinite(e.endAt)){
+     const st=String(e.label||'').split('→').pop().trim();if(st)result.set(st,{at:e.endAt,type:'LLEGADA'});
+   }else if(e.type==='ESTACION'&&Number.isFinite(e.startAt)&&!result.has(e.label))result.set(e.label,{at:e.startAt,type:'LLEGADA'});
+ }
+ if(trip.state==='STATION'&&trip.currentStationLabel&&Number.isFinite(trip.eventStartAt))result.set(trip.currentStationLabel,{at:trip.eventStartAt,type:'LLEGADA'});
+ if(trip.arrivalConfirmed&&Number.isFinite(trip.endAt))result.set(trip.finalStation,{at:trip.endAt,type:'LLEGADA'});
+ return result;
+}
+function navStationDelay(trip,station){
+ const planned=navScheduledStationAt(trip,station),actual=navScheduleCheckpoints(trip).get(station)?.at;
+ return Number.isFinite(planned)&&Number.isFinite(actual)?actual-planned:null;
+}
+function navRenderSchedule(trip,now){
+ const arrival=navScheduledStationAt(trip,trip.finalStation),a=document.getElementById('navArrival'),el=document.getElementById('navTda');
+ a.textContent='LLEGADA '+navScheduleClock(arrival);
+ const checkpoints=navScheduleCheckpoints(trip);
+ let last=null;for(const [station,event] of checkpoints){if(!last||event.at>=last.at)last={station,at:event.at};}
+ let ms=last?navStationDelay(trip,last.station):null;
+ if(!last&&trip.state==='WAITING'&&Number.isFinite(navScheduledStationAt(trip,trip.startStation)))ms=now-trip.scheduledAt;
+ el.textContent='TDA: '+navTdaText(ms);el.classList.toggle('late',Number.isFinite(ms)&&ms>=1000);el.classList.toggle('early',Number.isFinite(ms)&&ms<=-1000);
+}
+
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
@@ -4772,9 +4865,11 @@ function navRender(now=Date.now()){
  navUi.source.classList.toggle('estimated',view.mode!=='GPS');
  const estimatedPk=view.mode==='EST.'&&view.uncertaintyM<=NAV_DR_MAX_VISUAL_ERROR_M
    ?(navPkAtChainage(view.chainage,view.via)||navEstimatedPk(from,to,view.via,p)):'—';
- navUi.pk.textContent=view.mode==='GPS'?`PK ${view.gps.label}`:estimatedPk!=='—'?`PK ≈${estimatedPk}`:'PK —';
- navUi.pkMode.textContent=''; // La procedencia está en el indicador de señal GPS.
+ navUi.pk.textContent=view.mode==='GPS'?pkForScreen(view.gps.label):estimatedPk!=='—'?pkForScreen(estimatedPk):'—';
+ navUi.pk.classList.toggle('estimated',view.mode!=='GPS'&&estimatedPk!=='—');
+ navUi.pkMode.textContent=''; // PK estimado: color atenuado y subrayado punteado, sin texto añadido.
  navUi.timerLabel.textContent='VIAJE';
+ navRenderSchedule(t,now);
  navUi.timer.textContent=fmtTenths(totalElapsed);
  navApplySmallTimers(navSmallTimers(t,now));
  navRenderNotice(now);
@@ -5259,22 +5354,23 @@ function renderImuStopTable(now=Date.now()){
   const reached=(trip.route||[]).slice(1).filter(station=>
     completed.has(station)||omitted.has(station)||
     (trip.state==='STATION'&&trip.currentStationLabel===station)||
-    (trip.state==='FINISHED'&&station===trip.finalStation&&Number.isFinite(trip.endAt))
+    (trip.state==='FINISHED'&&trip.arrivalConfirmed&&station===trip.finalStation&&Number.isFinite(trip.endAt))
   ).reverse();
   const rows=reached.map(station=>{
     const e=completed.get(station);
     const live=trip.state==='STATION'&&trip.currentStationLabel===station;
     const skipped=omitted.has(station)&&!e&&!live;
-    const isFinal=trip.state==='FINISHED'&&station===trip.finalStation&&!e;
+    const isFinal=trip.state==='FINISHED'&&trip.arrivalConfirmed&&station===trip.finalStation&&!e;
     // El tiempo de viaje termina en la llegada, y excluye la detencion posterior.
     // Nunca generar duraciones si el tramo anterior se perdio por una interrupcion.
     const travel=travelByArrival.get(station);
     const detail=skipped?'Tiempo de viaje —':travel
       ?`Tiempo de viaje ${fmtTenths(travel.durationMs)}${travel.type==='TRAMO_PARCIAL'?' (parcial)':''}`
       :'Tiempo de viaje —';
+    const stationTda=navStationDelay(trip,station);
     const dwellText=e?fmtTenths(e.durationMs):live?'00:00.0':skipped?'SIN DATOS':isFinal?'FIN':'—';
     const consentText=e?fmtTenths(e.consentMs||0):live?'00:00.0*':'—';
-    return `<div class="imuStopRow${live?' live':''}${skipped?' missed':''}${isFinal?' final-arrival':''}"><span><strong>${escHtml(station)}</strong><span class="imuStopDetail">${escHtml(detail)}</span></span><span class="time"${live?' data-live-dwell=""':''}>${dwellText}</span><span class="time"${live?' data-live-consent=""':''}>${consentText}</span></div>`;
+    return `<div class="imuStopRow${live?' live':''}${skipped?' missed':''}${isFinal?' final-arrival':''}"><span><strong>${escHtml(station)}</strong><span class="imuStopDetail">${escHtml(detail)}${Number.isFinite(stationTda)?` · TDA ${navTdaText(stationTda)}`:''}</span></span><span class="time"${live?' data-live-dwell=""':''}>${dwellText}</span><span class="time"${live?' data-live-consent=""':''}>${consentText}</span></div>`;
   });
   const html=rows.join('')+initialRow||'<div class="imuStopEmpty">Esperando origen y recorrido.</div>';
   const count=rows.length+(origin?1:0);
@@ -6848,16 +6944,15 @@ function saveImuSession(){
   try{if(imuSession)localStorage.setItem(IMU_SESSION_KEY,JSON.stringify(imuSession));else localStorage.removeItem(IMU_SESSION_KEY);}catch(e){}
 }
 function startImuSession(){
-  const email=(imuEmail.value||'').trim(),count=parseInt(imuServiceCount.value,10);
+  const email=(imuEmail.value||'').trim(),count=1;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){imuSessionMsg.textContent='Ingresa un correo válido para recibir el informe.';return;}
-  if(!Number.isInteger(count)||count<1||count>20){imuSessionMsg.textContent='La sesión debe tener entre 1 y 20 servicios.';return;}
   imuSession={id:'SES'+Date.now(),createdAt:Date.now(),email,plannedCount:count,services:[],sentAt:null};saveImuSession();
-  imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');imuSetupEl.style.display='block';imuSessionReport.classList.remove('show');imuSessionMsg.textContent='Sesión iniciada.';renderImuSessionStatus();renderVoiceBar();voiceResetForm();setDefaultSchedule();fillImuDestination();applyNextDestinationSuggestion();
+  imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');imuSetupEl.style.display='block';imuSessionReport.classList.remove('show');imuSessionMsg.textContent='';renderImuSessionStatus();renderVoiceBar();voiceResetForm();setDefaultSchedule();fillImuDestination();applyNextDestinationSuggestion();
 }
 function renderImuSessionStatus(){
   if(!imuSession){imuSessionStatus.classList.remove('show');return;}
   const next=Math.min(imuSession.services.length+1,imuSession.plannedCount);
-  imuSessionProgress.textContent=imuOnlyTrip?.serviceNumber?`SERVICIO ${imuOnlyTrip.serviceNumber}`:`SERVICIO ${next}/${imuSession.plannedCount}`;
+  imuSessionProgress.textContent=imuOnlyTrip?.serviceNumber?`SERVICIO ${imuOnlyTrip.serviceNumber}`:`SERVICIO`;
   imuSessionEmailLabel.textContent=imuSession.email;renderVoiceBar();
 }
 function mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0;}
@@ -6884,49 +6979,42 @@ function aggregateStations(){
   return [...map.entries()].map(([label,x])=>({label,n:x.dwell.length,avgDwell:mean(x.dwell),avgConsent:mean(x.consent),minDwell:Math.min(...x.dwell),maxDwell:Math.max(...x.dwell)}));
 }
 function buildSessionReport(){
-  if(!imuSession||!imuSession.services.length)return null;
-  const rows=imuSession.services.map(t=>({t,m:serviceMetrics(t)})),totals=rows.map(x=>x.m.totalMs),delays=rows.map(x=>x.m.delayMs),moving=rows.map(x=>x.m.movingMs),dwell=rows.map(x=>x.m.dwellMs),consent=rows.map(x=>x.m.consentMs);
-  const allSegments=[],allStations=[];for(const t of imuSession.services)for(const e of t.events||[]){if(e.type==='TRAMO')allSegments.push(e.durationMs);if(e.type==='ESTACION')allStations.push(e);}
-  const fastest=rows.reduce((a,b)=>a.m.totalMs<=b.m.totalMs?a:b),slowest=rows.reduce((a,b)=>a.m.totalMs>=b.m.totalMs?a:b);
-  const stats={count:rows.length,avgTotal:mean(totals),medianTotal:median(totals),sdTotal:sd(totals),minTotal:Math.min(...totals),maxTotal:Math.max(...totals),avgDelay:mean(delays),avgMoving:mean(moving),avgDwellTotal:mean(dwell),avgConsentTotal:mean(consent),avgSegment:mean(allSegments),avgStationDwell:mean(allStations.map(e=>e.durationMs)),avgStationConsent:mean(allStations.map(e=>e.consentMs||0)),fastest:fastest.t.serviceNumber,slowest:slowest.t.serviceNumber};
-  const avgRows=[
-    ['Tiempo total de viaje',stats.avgTotal],['Tiempo en movimiento por viaje',stats.avgMoving],['Tiempo de viaje entre estaciones',stats.avgSegment],['Detención total en estaciones por viaje',stats.avgDwellTotal],['Detención promedio por estación',stats.avgStationDwell],['Consentimiento total estimado por viaje',stats.avgConsentTotal],['Consentimiento promedio por estación',stats.avgStationConsent]
-  ];
-  let body=`<div style="font-size:17px;font-weight:950;margin:4px 0 8px">VIAJE PROMEDIO</div><table class="reportTable"><thead><tr><th>VARIABLE</th><th>PROMEDIO</th></tr></thead><tbody>${avgRows.map(([k,v])=>`<tr><td><strong>${k}</strong></td><td>${fmtDuration(v)}</td></tr>`).join('')}<tr><td><strong>Desfase promedio de salida</strong></td><td>${signedDuration(stats.avgDelay)}</td></tr><tr><td>Mediana tiempo total</td><td>${fmtDuration(stats.medianTotal)}</td></tr><tr><td>Desv. estándar tiempo total</td><td>${fmtDuration(stats.sdTotal)}</td></tr></tbody></table>`;
-  const segAgg=aggregateEvents('TRAMO'),stAgg=aggregateStations();
-  if(segAgg.length)body+=`<div style="font-size:17px;font-weight:950;margin:18px 0 4px">PROMEDIO POR TRAMO</div><table class="reportTable"><thead><tr><th>TRAMO</th><th>n</th><th>PROM.</th><th>MÍN.</th><th>MÁX.</th></tr></thead><tbody>${segAgg.map(x=>`<tr><td>${escHtml(x.label)}</td><td>${x.n}</td><td>${fmtDuration(x.avg)}</td><td>${fmtDuration(x.min)}</td><td>${fmtDuration(x.max)}</td></tr>`).join('')}</tbody></table>`;
-  if(stAgg.length)body+=`<div style="font-size:17px;font-weight:950;margin:18px 0 4px">PROMEDIO POR ESTACIÓN</div><table class="reportTable"><thead><tr><th>ESTACIÓN</th><th>n</th><th>DET.</th><th>CONSENT.</th></tr></thead><tbody>${stAgg.map(x=>`<tr><td>${escHtml(x.label)}</td><td>${x.n}</td><td>${fmtDuration(x.avgDwell)}</td><td>${fmtDuration(x.avgConsent)}</td></tr>`).join('')}</tbody></table>`;
-  body+=`<div style="font-size:17px;font-weight:950;margin:18px 0 4px">DETALLE DE CADA VIAJE</div><table class="reportTable"><thead><tr><th>SERVICIO</th><th>RECORRIDO</th><th>TOTAL</th><th>SALIDA</th><th>DET. EST.</th><th>CONSENT.</th></tr></thead><tbody>${rows.map(({t,m})=>`<tr><td><strong>${escHtml(t.serviceNumber)}</strong></td><td>${escHtml(t.startStation)} → ${escHtml(t.finalStation)}${t.via?` · ${t.via==='via1'?'Vía 1':'Vía 2'}`:''}${t.gpsSupport?' · GPS ubicación':''}</td><td>${fmtDuration(m.totalMs)}</td><td>${signedDuration(m.delayMs)}</td><td>${fmtDuration(m.dwellMs)}</td><td>${fmtDuration(m.consentMs)}</td></tr>`).join('')}</tbody></table>`;
-  return {rows,stats,segAgg,stAgg,body};
+ const t=imuSession?.services?.[0];if(!t)return null;
+ const m=serviceMetrics(t),checkpoints=navScheduleCheckpoints(t),plannedEnd=navScheduledStationAt(t,t.finalStation);
+ const metrics=[['Tiempo total',fmtDuration(m.totalMs)],['En movimiento',fmtDuration(m.movingMs)],['Detención total',fmtDuration(m.dwellMs)],['Consentimiento total',fmtDuration(m.consentMs)],['Llegada programada',navScheduleClock(plannedEnd)],['Llegada real',t.arrivalConfirmed?navScheduleClock(t.endAt,true):'—']];
+ const table=(headers,rows)=>`<table class="reportTable" style="border-collapse:collapse;width:100%;font-size:12px"><thead><tr>${headers.map(h=>`<th style="text-align:left;padding:6px;border-bottom:1px solid #888">${escHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td style="padding:6px;border-bottom:1px solid #888">${escHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const stations=(t.route||[]).filter(st=>navScheduledStationAt(t,st)!==null).map(st=>{
+   const mark=checkpoints.get(st),stop=(t.events||[]).find(e=>e.type==='ESTACION'&&e.label===st);
+   const dep=st===t.startStation?mark?.at:stop?.endAt;
+   return [st,navScheduleClock(navScheduledStationAt(t,st)),mark?navScheduleClock(mark.at,true):'—',navTdaText(navStationDelay(t,st)),navScheduleClock(dep,true),stop&&st!==t.finalStation?fmtDuration(stop.durationMs):'—',stop&&st!==t.finalStation?fmtDuration(stop.consentMs||0):'—'];
+ });
+ const events=(t.events||[]).map(e=>[e.type,e.label,navScheduleClock(e.endAt,true),fmtDuration(e.durationMs)]);
+ const status=t.arrivalConfirmed?'COMPLETADO':'REGISTRO FINALIZADO';
+ const body=`<div style="font-size:14px;font-weight:900;margin:8px 0">${escHtml(t.startStation||'—')} → ${escHtml(t.finalStation||'—')} · ${status}</div>`+table(['VARIABLE','VALOR'],metrics)+`<h4>ESTACIONES · TDA</h4>`+table(['ESTACIÓN','PROG.','SAL./LLEG.','TDA','SALIDA','DET.','CONS.'],stations)+`<h4>EVENTOS</h4>`+table(['TIPO','EVENTO','HORA','TIEMPO'],events);
+ const text=[`Servicio ${t.serviceNumber} · ${t.startStation||'—'} → ${t.finalStation}`,status,...metrics.map(r=>r.join(': ')),'ESTACIONES · PROGRAMADA / REAL / TDA / SALIDA / DET. / CONS.',...stations.map(r=>r.join(' | ')),'EVENTOS',...events.map(r=>r.join(' | '))].join('\n');
+ return {t,m,body,text};
 }
 function renderSessionReport(){
-  const r=buildSessionReport();if(!r)return;
-  imuLiveEl.classList.remove('show');imuSetupEl.style.display='none';imuSessionReport.classList.add('show');
-  imuReportSub.textContent=`${r.stats.count} servicios · informe para ${imuSession.email}`;imuReportContent.innerHTML=r.body;imuSendState.textContent=imuSession.sentAt?`Informe enviado automáticamente a ${imuSession.email}.`:`El informe se enviará automáticamente a ${imuSession.email}.`;imuSendState.className=imuSession.sentAt?'sendState ok':'sendState';
-  updateValidationReportExport();
+ const r=buildSessionReport();if(!r)return;
+ imuLiveEl.classList.remove('show');imuSetupEl.style.display='none';imuSessionReport.classList.add('show');
+ imuReportSub.textContent=`SERVICIO ${r.t.serviceNumber}`;imuReportContent.innerHTML=r.body;
+ imuSendState.textContent=imuSession.sentAt?'Informe solicitado por correo.':'Informe pendiente de envío.';imuSendState.className='sendState';
+ updateValidationReportExport();
 }
 function buildEmailPayload(){
-  const r=buildSessionReport();if(!r)return null;const sessionDate=new Date(imuSession.createdAt).toLocaleString('es-CL');
-  const tableStyle='border-collapse:collapse;width:100%;font-size:13px',th='padding:7px;border-bottom:2px solid #333;text-align:left',td='padding:7px;border-bottom:1px solid #ddd;vertical-align:top';
-  const avgRows=[['Tiempo total de viaje',r.stats.avgTotal],['Tiempo en movimiento por viaje',r.stats.avgMoving],['Tiempo de viaje entre estaciones',r.stats.avgSegment],['Detención total en estaciones por viaje',r.stats.avgDwellTotal],['Detención promedio por estación',r.stats.avgStationDwell],['Consentimiento total estimado por viaje',r.stats.avgConsentTotal],['Consentimiento promedio por estación',r.stats.avgStationConsent]];
-  const averageTable=`<h2>Viaje promedio</h2><table style="${tableStyle}"><tr><th style="${th}">Variable</th><th style="${th}">Promedio</th></tr>${avgRows.map(([k,v])=>`<tr><td style="${td}">${escHtml(k)}</td><td style="${td}"><b>${fmtDuration(v)}</b></td></tr>`).join('')}<tr><td style="${td}">Desfase promedio de salida</td><td style="${td}"><b>${signedDuration(r.stats.avgDelay)}</b></td></tr><tr><td style="${td}">Mediana tiempo total</td><td style="${td}">${fmtDuration(r.stats.medianTotal)}</td></tr><tr><td style="${td}">Desv. estándar tiempo total</td><td style="${td}">${fmtDuration(r.stats.sdTotal)}</td></tr><tr><td style="${td}">Mínimo / máximo total</td><td style="${td}">${fmtDuration(r.stats.minTotal)} (serv. ${escHtml(r.stats.fastest)}) / ${fmtDuration(r.stats.maxTotal)} (serv. ${escHtml(r.stats.slowest)})</td></tr></table>`;
-  const segTable=r.segAgg.length?`<h2>Promedio de tiempo entre estaciones</h2><table style="${tableStyle}"><tr><th style="${th}">Tramo</th><th style="${th}">n</th><th style="${th}">Promedio</th><th style="${th}">Mín.</th><th style="${th}">Máx.</th></tr>${r.segAgg.map(x=>`<tr><td style="${td}">${escHtml(x.label)}</td><td style="${td}">${x.n}</td><td style="${td}"><b>${fmtDuration(x.avg)}</b></td><td style="${td}">${fmtDuration(x.min)}</td><td style="${td}">${fmtDuration(x.max)}</td></tr>`).join('')}</table>`:'';
-  const stTable=r.stAgg.length?`<h2>Promedio de detención y consentimiento por estación</h2><table style="${tableStyle}"><tr><th style="${th}">Estación</th><th style="${th}">n</th><th style="${th}">Detención promedio</th><th style="${th}">Consentimiento promedio</th></tr>${r.stAgg.map(x=>`<tr><td style="${td}">${escHtml(x.label)}</td><td style="${td}">${x.n}</td><td style="${td}"><b>${fmtDuration(x.avgDwell)}</b></td><td style="${td}"><b>${fmtDuration(x.avgConsent)}</b></td></tr>`).join('')}</table>`:'';
-  const serviceRows=r.rows.map(({t,m})=>`<tr><td style="${td}"><b>${escHtml(t.serviceNumber)}</b></td><td style="${td}">${escHtml(t.startStation)} → ${escHtml(t.finalStation)}${t.via?` · ${t.via==='via1'?'Vía 1':'Vía 2'}`:''}${t.gpsSupport?' · GPS ubicación':''}</td><td style="${td}">${fmtDuration(m.totalMs)}</td><td style="${td}">${signedDuration(m.delayMs)}</td><td style="${td}">${fmtDuration(m.dwellMs)}</td><td style="${td}">${fmtDuration(m.consentMs)}</td></tr>`).join('');
-  const serviceSummary=`<h2>Detalle de cada viaje</h2><table style="${tableStyle}"><tr><th style="${th}">Servicio</th><th style="${th}">Recorrido</th><th style="${th}">Total</th><th style="${th}">Salida</th><th style="${th}">Det. estaciones</th><th style="${th}">Consent.</th></tr>${serviceRows}</table>`;
-  const detail=(imuSession.services||[]).map(t=>{const m=serviceMetrics(t),stops=(t.events||[]).filter(e=>e.type==='ESTACION');const stopTable=stops.length?`<h4>Tiempos y salidas por estación</h4><table style="${tableStyle}"><tr><th style="${th}">Estación</th><th style="${th}">Salida real</th><th style="${th}">Detención</th><th style="${th}">Consentimiento</th></tr>${stops.map(e=>`<tr><td style="${td}">${escHtml(e.label)}</td><td style="${td}">${fmtClock(e.endAt)}</td><td style="${td}"><b>${fmtDuration(e.durationMs)}</b></td><td style="${td}">${fmtDuration(e.consentMs||0)}</td></tr>`).join('')}</table>`:'';const ev=(t.events||[]).map(e=>{let extra='';if(e.type==='ESTACION')extra=`<br><span style="color:#666">Consentimiento: ${fmtDuration(e.consentMs||0)}</span>`;if(e.type==='SALIDA'&&Number.isFinite(e.delayMs))extra=`<br><span style="color:#666">${e.delayMs>=0?'Atraso':'Adelanto'}: ${fmtDuration(Math.abs(e.delayMs))}</span>`;return `<tr><td style="${td}">${escHtml(e.type)}</td><td style="${td}">${escHtml(e.label)}</td><td style="${td}">${fmtDuration(e.durationMs)}${extra}</td></tr>`;}).join('');const first=initialDepartureEvent(t);const initialTiming=first?`<p><b>Salida inicial ${escHtml(t.startStation)}:</b> programada ${fmtClock(t.scheduledAt)} · efectiva ${fmtClock(first.endAt)} · ${escHtml(initialDepartureDelayText(first.endAt-t.scheduledAt))}</p>`:`<p><b>Primer movimiento registrado:</b> ${fmtClock(t.actualStartAt)} · hora programada ${fmtClock(t.scheduledAt)} · desfase ${escHtml(initialDepartureDelayText(t.actualStartAt-t.scheduledAt))}. <i>Salida inicial no verificada (registro parcial).</i></p>`;return `<h3>Servicio ${escHtml(t.serviceNumber)} · ${escHtml(t.startStation)} → ${escHtml(t.finalStation)}</h3>${initialTiming}<p><b>Total:</b> ${fmtDuration(m.totalMs)} · <b>salida:</b> ${signedDuration(m.delayMs)} · <b>detención:</b> ${fmtDuration(m.dwellMs)} · <b>consentimiento:</b> ${fmtDuration(m.consentMs)}</p>${stopTable}<h4>Detalle cronológico</h4><table style="${tableStyle}"><tr><th style="${th}">Tipo</th><th style="${th}">Evento</th><th style="${th}">Duración</th></tr>${ev}</table>`;}).join('');
-  const html=`<div style="font-family:Arial,sans-serif;color:#111;max-width:920px;margin:auto"><h1>Informe de sesión · Registro IMU</h1><p>${escHtml(sessionDate)} · ${r.stats.count} servicios</p>${averageTable}${segTable}${stTable}${serviceSummary}${detail}<p style="color:#666;font-size:12px;margin-top:24px">Consentimiento estimado = tiempo detenido real − 8 s de cierre de puertas. Los 4 s de apertura quedan incluidos. Se supone que la salida ocurre al terminar el cierre. Los estados físicos se infieren con acelerometría; GPS valida el contexto de la estación y, cuando es fiable, la coherencia del instante de llegada.</p></div>`;
-  const text=`Informe de sesión IMU\nServicios: ${r.stats.count}\n\nVIAJE PROMEDIO\nTiempo total: ${fmtDuration(r.stats.avgTotal)}\nMovimiento: ${fmtDuration(r.stats.avgMoving)}\nEntre estaciones: ${fmtDuration(r.stats.avgSegment)}\nDetención total por viaje: ${fmtDuration(r.stats.avgDwellTotal)}\nDetención promedio por estación: ${fmtDuration(r.stats.avgStationDwell)}\nConsentimiento total por viaje: ${fmtDuration(r.stats.avgConsentTotal)}\nConsentimiento promedio por estación: ${fmtDuration(r.stats.avgStationConsent)}\nDesfase promedio salida: ${signedDuration(r.stats.avgDelay)}\nMediana total: ${fmtDuration(r.stats.medianTotal)}\nDesv. estándar: ${fmtDuration(r.stats.sdTotal)}`;
-  return {email:imuSession.email,subject:`Informe sesión IMU · ${r.stats.count} servicios · ${new Date(imuSession.createdAt).toLocaleDateString('es-CL')}`,html,text,sessionId:imuSession.id};
+ const r=buildSessionReport();if(!r)return null;
+ const date=new Date(imuSession.createdAt).toLocaleDateString('es-CL');
+ const subject=`Informe servicio ${r.t.serviceNumber} · ${date}`;
+ return {email:imuSession.email,subject,html:`<div style="font-family:Arial,sans-serif;color:#111;max-width:920px;margin:auto"><h2>${escHtml(subject)}</h2>${r.body}</div>`,text:r.text,sessionId:imuSession.id};
 }
 function sendSessionReport(){
-  if(!imuSession||imuSession.services.length<imuSession.plannedCount)return;
+  if(!imuSession||imuSession.services.length!==1||imuSession.sentAt)return;
   if(!REPORT_ENDPOINT||REPORT_ENDPOINT.includes('PEGAR_AQUI')){imuSendState.textContent='Falta configurar la URL del Apps Script de envío.';imuSendState.className='sendState bad';return;}
   const payload=buildEmailPayload();if(!payload)return;
-  imuSendState.textContent='Enviando informe automáticamente…';imuSendState.className='sendState';
+  imuSendState.textContent='Enviando informe…';imuSendState.className='sendState';
   const form=document.createElement('form');form.method='POST';form.action=REPORT_ENDPOINT;form.target='reportFrame';form.style.display='none';
   const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);form.submit();form.remove();
-  imuSession.sentAt=Date.now();saveImuSession();setTimeout(()=>{imuSendState.textContent=`Informe enviado automáticamente a ${imuSession.email}.`;imuSendState.className='sendState ok';},800);
+  imuSession.sentAt=Date.now();saveImuSession();setTimeout(()=>{imuSendState.textContent=`Envío solicitado a ${imuSession.email}.`;imuSendState.className='sendState';},800);
 }
 function finishImuTrip(auto=false,endAtOverride=null,preserveVoiceTimers=false){
   if(!imuOnlyTrip)return;const now=Date.now(),endAt=Number.isFinite(endAtOverride)?endAtOverride:now;
@@ -6935,14 +7023,14 @@ function finishImuTrip(auto=false,endAtOverride=null,preserveVoiceTimers=false){
   }else if(imuOnlyTrip.state==='MOVING'&&imuOnlyTrip.segmentStartAt&&!Number.isFinite(endAtOverride)){const firstPartial=!!imuOnlyTrip.partialFirstSegment;addImuEvent(firstPartial?'TRAMO_PARCIAL':'TRAMO',imuCurrentRouteText(),imuOnlyTrip.segmentStartAt,now,{partial:firstPartial});imuOnlyTrip.partialFirstSegment=false;}
   validationAutomaticMark('FINISHED','VIAJE FINALIZADO',endAt);
   finishValidationRun(endAt);
-  imuOnlyTrip.endAt=endAt;imuOnlyTrip.state='FINISHED';imuOnlyLastCompleted=JSON.parse(JSON.stringify(imuOnlyTrip));clearInterval(imuOnlyLoop);imuOnlyLoop=null;stopGpsSupport();if(!preserveVoiceTimers)clearVoiceTimers(true);
+  imuOnlyTrip.arrivalConfirmed=auto&&Number.isFinite(endAtOverride);imuOnlyTrip.endAt=endAt;imuOnlyTrip.state='FINISHED';imuOnlyLastCompleted=JSON.parse(JSON.stringify(imuOnlyTrip));clearInterval(imuOnlyLoop);imuOnlyLoop=null;stopGpsSupport();if(!preserveVoiceTimers)clearVoiceTimers(true);
   stopLiveStationFrame();renderImuStopTable(endAt);
-  navLearnFromTrip(imuOnlyLastCompleted);imuSession.services.push(imuOnlyLastCompleted);saveImuSession();saveLastCompletedRoute(imuOnlyLastCompleted);renderImuSessionStatus();renderImuDepartureCard(endAt);
+  navLearnFromTrip(imuOnlyLastCompleted);imuSession.services=[imuOnlyLastCompleted];saveImuSession();saveLastCompletedRoute(imuOnlyLastCompleted);renderImuSessionStatus();renderImuDepartureCard(endAt);
   navRender(endAt);imuStateOnly.textContent=`SERVICIO ${imuOnlyTrip.serviceNumber} COMPLETADO`;imuRouteOnly.textContent=imuOnlyTrip.finalStation;imuTimerOnly.textContent=fmtTenths(0);imuTimerLabelOnly.textContent='VIAJE CERRADO EN LA LLEGADA';imuFinishBtn.style.display='none';imuRecalBtn.style.display='none';
   if(imuValidationCurrent?.enabled)validationPanel.classList.add('show');
   updateValidationReportExport();
   if(Number.isFinite(endAtOverride))showImuCalibrationStatus(`LLEGADA FINAL CONFIRMADA ✓ · viaje cerrado a las ${fmtClock(endAt)} · sin detención ni consentimiento en la estación final.`,'ok',12000);
-  if(imuSession.services.length>=imuSession.plannedCount){imuNextServiceBtn.style.display='none';imuCalText.textContent='Sesión completa. El informe se enviará automáticamente…';renderSessionReport();setTimeout(sendSessionReport,600);}else{imuNextServiceBtn.style.display='inline-block';imuCalText.textContent=`Servicio ${imuSession.services.length} de ${imuSession.plannedCount} guardado. Continúa con el siguiente.`;}
+  imuNextServiceBtn.style.display='none';imuCalText.textContent='';renderSessionReport();setTimeout(sendSessionReport,600);
 }
 function nextImuService(){
   validationPanel?.classList.remove('show');
@@ -6950,14 +7038,14 @@ function nextImuService(){
 }
 function resetImuSession(){
   validationPanel?.classList.remove('show');validationReportCard?.classList.remove('show');
-  stopGpsSupport();clearVoiceTimers(true);pkVoiceRuntime.clear();pkLastGPSProcessed=null;pkLastGoodPosition=null;pkVoiceDiagnosticStatus.clear();voiceModal.classList.remove('show');stopLiveStationFrame();clearInterval(imuOnlyLoop);imuOnlyLoop=null;imuOnlyTrip=null;previousImuTickAt=null;recoveryNotice('');imuOnlyLastCompleted=null;imuBaseline=null;imuCalStart=null;imuDepartureHintAt=null;imuArrivalHintAt=null;imuCalValues=[];imuCalMode=null;imuScoreHistory=[];imuAutoCalStationKey=null;clearTimeout(imuCalUiTimer);imuCalLive.className='imuCalLive';imuRecalBtn.disabled=false;imuSession=null;saveImuSession();imuLiveEl.classList.remove('show');imuSessionReport.classList.remove('show');imuSetupEl.style.display='none';imuSessionStatus.classList.remove('show');imuSessionSetup.style.display='block';imuFinishBtn.style.display='inline-block';imuFinishBtn.textContent='FINALIZAR';imuRecalBtn.style.display='inline-block';imuEmail.value='';imuServiceCount.value='1';imuServiceNumber.value='';imuOrigin.value='';imuSessionMsg.textContent='Los servicios se guardan localmente.';renderVoiceBar();
+  stopGpsSupport();clearVoiceTimers(true);pkVoiceRuntime.clear();pkLastGPSProcessed=null;pkLastGoodPosition=null;pkVoiceDiagnosticStatus.clear();voiceModal.classList.remove('show');stopLiveStationFrame();clearInterval(imuOnlyLoop);imuOnlyLoop=null;imuOnlyTrip=null;previousImuTickAt=null;recoveryNotice('');imuOnlyLastCompleted=null;imuBaseline=null;imuCalStart=null;imuDepartureHintAt=null;imuArrivalHintAt=null;imuCalValues=[];imuCalMode=null;imuScoreHistory=[];imuAutoCalStationKey=null;clearTimeout(imuCalUiTimer);imuCalLive.className='imuCalLive';imuRecalBtn.disabled=false;imuSession=null;saveImuSession();imuLiveEl.classList.remove('show');imuSessionReport.classList.remove('show');imuSetupEl.style.display='none';imuSessionStatus.classList.remove('show');imuSessionSetup.style.display='block';imuFinishBtn.style.display='inline-block';imuFinishBtn.textContent='FINALIZAR';imuRecalBtn.style.display='inline-block';imuEmail.value='';imuServiceCount.value='1';imuServiceNumber.value='';imuOrigin.value='';imuSessionMsg.textContent='';renderVoiceBar();
 }
 function restoreImuSession(){
   try{
     const saved=JSON.parse(localStorage.getItem(IMU_SESSION_KEY)||'null');
     if(!saved||!saved.email||!Array.isArray(saved.services)||!saved.plannedCount)return;
-    imuSession=saved;for(const previous of saved.services)navLearnFromTrip(previous);imuEmail.value=saved.email;imuServiceCount.value=saved.plannedCount;imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');renderImuSessionStatus();renderVoiceBar();voiceResetForm();
-    if(saved.services.length>=saved.plannedCount){imuSetupEl.style.display='none';renderSessionReport();if(saved.sentAt){imuSendState.textContent=`Informe enviado automáticamente a ${saved.email}.`;imuSendState.className='sendState ok';}else setTimeout(sendSessionReport,700);}
+    if(saved.services.length>1)return; saved.plannedCount=1;imuSession=saved;for(const previous of saved.services)navLearnFromTrip(previous);imuEmail.value=saved.email;imuServiceCount.value=saved.plannedCount;imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');renderImuSessionStatus();renderVoiceBar();voiceResetForm();
+    if(saved.services.length>=saved.plannedCount){imuSetupEl.style.display='none';renderSessionReport();if(saved.sentAt){imuSendState.textContent=`Envío solicitado a ${saved.email}.`;imuSendState.className='sendState ok';}else setTimeout(sendSessionReport,700);}
     else{imuSetupEl.style.display='block';fillImuDestination();applyNextDestinationSuggestion();}
   }catch(e){}
 }
