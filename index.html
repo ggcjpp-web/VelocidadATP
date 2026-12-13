@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.86 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.87 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -943,40 +943,40 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSegmentStrip .navStripMarker{transform:translateY(-50%)!important}
 #navSegmentStrip .navStripMarker.rail-signal{
  flex-direction:column!important;align-items:center!important;gap:2px!important;
- transform:translateY(-13px)!important;width:53px!important;max-width:53px!important;
+ transform:translateY(-11px)!important;width:44px!important;max-width:44px!important;
 }
 #navSegmentStrip .navStripMarker.rail-signal .navStripShape{
  width:11px!important;height:25px!important;flex:none!important;
 }
 #navSegmentStrip .rail-signal .navStripRailCode{
- display:block!important;position:static!important;line-height:1.1!important;
- text-align:center!important;white-space:nowrap!important;font-size:8px!important;
+ display:block!important;position:static!important;line-height:1.08!important;
+ text-align:center!important;white-space:nowrap!important;font-size:7.5px!important;
 }
-#navSegmentStrip .navStripLeaders{width:195px!important}
+#navSegmentStrip .navStripLeaders{width:112px!important}
 /* Pintar SOLO la porción de la línea cubierta por una prevención. */
 #navSegmentStrip .navStripRanges{position:absolute;inset:0;pointer-events:none;z-index:1}
 #navSegmentStrip .navStripRange{
  position:absolute;left:0;right:0;background:#f1c93d;border-radius:2px;
 }
 #navSegmentStrip .navStripDots{z-index:2}
-/* Los semáforos de la escena van en la esquina superior derecha, en una
-   columna reservada; no ocupan el espacio de los triángulos de prevención. */
+/* Las señales del visor derecho salen desde el horizonte y avanzan por el lado derecho,
+   sin quedarse fijas como columna lateral. */
 #navRailSignals{
- left:auto!important;right:7px!important;top:7px!important;bottom:auto!important;
- width:58px!important;height:34%!important;max-height:175px!important;
+ left:53%!important;right:7px!important;top:8px!important;bottom:14px!important;
+ width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important;
 }
 #navRailSignals .navRailRef{
- left:0!important;width:58px!important;min-height:43px!important;
+ width:42px!important;min-height:39px!important;
  display:flex!important;flex-direction:column!important;align-items:center!important;
- gap:3px!important;
+ gap:2px!important;
 }
-#navRailSignals .navRailRefCode{display:block!important;text-align:center!important;max-width:58px!important}
-#navWorldPreventions{left:39%!important;right:64px!important}
+#navRailSignals .navRailRefCode{display:block!important;text-align:center!important;max-width:42px!important;font-size:8px!important}
+#navWorldPreventions{left:39%!important;right:80px!important}
 @media(max-width:380px){
- #navRailSignals{right:4px!important;width:54px!important}
- #navRailSignals .navRailRef{width:54px!important}
- #navWorldPreventions{left:39%!important;right:58px!important}
+ #navRailSignals{left:51%!important;right:4px!important}
+ #navWorldPreventions{left:39%!important;right:72px!important}
 }
+
 
 </style>
 </head>
@@ -1001,7 +1001,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.86</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.87</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -4244,7 +4244,6 @@ function navRailSignalsRender(position,sign,stamp,mode){
  if(!host)return;
  navRuntime.railMarkers ||= new Map();
  const markers=navRuntime.railMarkers;
- // Un PK estimado con demasiada incertidumbre no puede ubicar una señal con fiabilidad.
  const estimated=position.mode==='EST.';
  if(estimated&&(!Number.isFinite(position.uncertaintyM)||position.uncertaintyM>100)){
    host.replaceChildren();markers.clear();return;
@@ -4255,11 +4254,11 @@ function navRailSignalsRender(position,sign,stamp,mode){
    const target=navVisualPoint(signal.pk,signal.via);
    if(!Number.isFinite(target))continue;
    const distance=(target-position.chainage)*sign;
-   if(distance>=-22&&distance<=850)visible.push({signal,distance});
+   // Visible un poco antes y apenas después de sobrepasarla.
+   if(distance>=-65&&distance<=850)visible.push({signal,distance});
  }
- // Solamente las 4 referencias más cercanas, para no tapar prevenciones ni avisos.
  visible.sort((a,b)=>a.distance-b.distance);
- const shown=visible.slice(0,4),seen=new Set();
+ const shown=visible.slice(0,3),seen=new Set();
  for(const {signal,distance} of shown){
    const key=signal.via+'|'+signal.pk+'|'+signal.code;
    seen.add(key);
@@ -4267,7 +4266,6 @@ function navRailSignalsRender(position,sign,stamp,mode){
    if(!state){
      const node=document.createElement('div');node.className='navRailRef';
      node.setAttribute('aria-hidden','true');
-     // Información contextual disponible al tocar/inspeccionar, no texto visible.
      node.title=signal.code+' · '+signal.pk+' · símbolo ilustrativo, no estado de señal';
      node.append(navRailSignalIcon());
      const label=document.createElement('span');label.className='navRailRefCode';
@@ -4275,12 +4273,28 @@ function navRailSignalsRender(position,sign,stamp,mode){
      host.append(node);
      state={node,distance:null,stamp:null,mode:null};markers.set(key,state);
    }
-   const d=Math.max(0,navWorldDistance(state,Math.max(0,distance),stamp,mode));
-   const near=Math.max(0,Math.min(1,1-d/850));
-   const y=15+(1-near)*60; // Columna superior derecha: lejos abajo, cerca arriba.
-   state.node.style.top=y.toFixed(2)+'%';
-   state.node.style.transform='translateY(-50%) scale('+(0.70+.30*near).toFixed(3)+')';
-   state.node.style.opacity=String((estimated?.76:1)*(.67+.33*near));
+   const d=navWorldDistance(state,distance,stamp,mode);
+   let xPct,yPct,scale,opacity;
+   if(d>=0){
+     const t=Math.max(0,Math.min(1,1-d/850));
+     // Nace cerca del punto focal y avanza hacia la derecha al aproximarse.
+     xPct=.10+.78*Math.pow(t,.88);
+     yPct=.12+.72*Math.pow(t,1.08);
+     scale=.54+.48*t;
+     opacity=(estimated?.75:1)*(.44+.50*t);
+   }else{
+     const p=Math.max(0,Math.min(1,(-d)/65));
+     // Tras sobrepasarla, sigue un instante por el costado derecho y se desvanece.
+     xPct=.88+.14*p;
+     yPct=.84+.10*p;
+     scale=1.02-.18*p;
+     opacity=(estimated?.72:1)*(.72*(1-p));
+   }
+   state.node.style.left=(xPct*100).toFixed(2)+'%';
+   state.node.style.top=(yPct*100).toFixed(2)+'%';
+   state.node.style.transform='translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+   state.node.style.opacity=String(Math.max(0,Math.min(1,opacity)));
+   state.node.style.zIndex=String(d<0?18:10+Math.round((1-Math.max(0,Math.min(1,d/850)))*8));
    state.node.classList.toggle('is-estimated',estimated);
  }
  for(const [key,state] of markers){
@@ -4388,47 +4402,45 @@ function navMiniArrangeMarkers(){
  const height=ui.dots.clientHeight;
  if(!height||!ui.markers.length)return;
  ui.layoutHeight=height;
- // El punto verdadero sobre la línea NUNCA cambia. Solo se elige una columna
- // lateral libre, manteniendo el pictograma paralelo a su PK inicial.
+ // Compacto y ordenado: pocas columnas, muy cerca de la línea, aceptando un leve solape.
  const nodes=ui.markers.map((m,i)=>({
    ...m,index:i,anchorY:Math.max(0,Math.min(height,m.anchorP*height))
  })).sort((a,b)=>a.anchorY-b.anchorY ||
-   ({prevention:0,notice:1,signal:2}[a.kind]-{prevention:0,notice:1,signal:2}[b.kind]) || a.index-b.index);
- const columns=[27,83,137];
- const occupancy=columns.map(()=>[]);
+   ({prevention:0,signal:1,notice:2}[a.kind]-{prevention:0,signal:1,notice:2}[b.kind]) || a.index-b.index);
+ const columns={prevention:[42,60],signal:[30,46],notice:[30,46]};
+ const occupancy={prevention:[[],[]],signal:[[],[]],notice:[[],[]]};
  const ns='http://www.w3.org/2000/svg';
  let svg=ui.dots.querySelector('.navStripLeaders');
  if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
    svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);}
- svg.setAttribute('viewBox',`0 0 195 ${height}`);
+ svg.setAttribute('viewBox',`0 0 112 ${height}`);
  svg.replaceChildren();
  for(const item of nodes){
-   const above=item.kind==='signal'?13:item.kind==='prevention'?15:12;
-   const below=item.kind==='signal'?26:item.kind==='prevention'?15:12;
+   const dims=item.kind==='prevention'?{above:14,below:16}:{above:13,below:24};
    const yAnchor=item.anchorY;
-   // Únicamente en los extremos se evita salir fuera de las estaciones.
-   const yIcon=Math.max(above+1,Math.min(height-below-2,yAnchor));
-   let chosen=0,least=Infinity;
-   for(let c=0;c<columns.length;c++){
-     const collisions=occupancy[c].filter(box=>yIcon-above<box.end+3&&yIcon+below>box.start-3).length;
-     if(collisions<least){least=collisions;chosen=c;}
-     if(!collisions)break;
+   const yIcon=Math.max(dims.above+1,Math.min(height-dims.below-2,yAnchor));
+   const colSet=columns[item.kind]||[30,46];
+   const occ=occupancy[item.kind]||[[],[]];
+   let chosen=0,best=Infinity;
+   for(let c=0;c<colSet.length;c++){
+     const collisions=occ[c].filter(box=>yIcon-dims.above<box.end+2&&yIcon+dims.below>box.start-2).length;
+     if(collisions<best){best=collisions;chosen=c;}
    }
-   occupancy[chosen].push({start:yIcon-above,end:yIcon+below});
-   const left=columns[chosen];
-   item.el.style.left=left+'px';item.el.style.top=yIcon.toFixed(1)+'px';
+   occ[chosen].push({start:yIcon-dims.above,end:yIcon+dims.below});
+   const left=colSet[chosen];
+   item.el.style.left=left+'px';
+   item.el.style.top=yIcon.toFixed(1)+'px';
    const cls=item.kind==='prevention'?'prevention':item.kind==='signal'?'rail-signal':'notice';
    const line=document.createElementNS(ns,'path');
    line.setAttribute('class','navStripLead-'+cls);
-   // Si la referencia no está en un extremo, el puntero es completamente horizontal.
-   line.setAttribute('d',Math.abs(yIcon-yAnchor)<.5
-     ? `M0 ${yAnchor.toFixed(1)} H${left-3}`
+   line.setAttribute('d',Math.abs(yIcon-yAnchor)<.75
+     ? `M0 ${yAnchor.toFixed(1)} H${left-4}`
      : `M0 ${yAnchor.toFixed(1)} H10 L${left-4} ${yIcon.toFixed(1)}`);
    svg.append(line);
    const anchor=document.createElementNS(ns,'circle');
    anchor.setAttribute('class','navStripAnchor-'+cls);
    anchor.setAttribute('cx','0');anchor.setAttribute('cy',yAnchor.toFixed(1));
-   anchor.setAttribute('r','1.65');svg.append(anchor);
+   anchor.setAttribute('r','1.55');svg.append(anchor);
  }
 }
 addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
