@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.92 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.93 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1019,25 +1019,25 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  z-index:5!important;overflow:visible!important;
 }
 #navSegmentStrip .navStripMarker.prevention .navStripShape{
- width:12px!important;height:11px!important;padding:0!important;
+ width:10px!important;height:9px!important;padding:0!important;
  background:transparent!important;border:0!important;clip-path:none!important;box-shadow:none!important;
 }
-#navSegmentStrip .navStripMiniTri{width:12px!important;height:11px!important;display:block!important;filter:none!important}
-#navSegmentStrip .navStripMiniTri path{fill:#ffd53a!important;stroke:#ffd53a!important;stroke-width:2!important;stroke-linejoin:round!important}
+#navSegmentStrip .navStripMiniTri{width:10px!important;height:9px!important;display:block!important;filter:none!important}
+#navSegmentStrip .navStripMiniTri path{fill:#ffd53a!important;stroke:#ffd53a!important;stroke-width:1.5!important;stroke-linejoin:round!important}
 #navSegmentStrip .navStripMarker.prevention.is-active .navStripMiniTri{filter:drop-shadow(0 0 3px #f8cc45)!important}
-#navSegmentStrip .navStripMarker.rail-signal{width:10px!important;max-width:10px!important;height:10px!important;}
-#navSegmentStrip .navStripMarker.rail-signal .navStripShape{width:10px!important;height:10px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
-#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:8px!important;height:8px!important;border-radius:50%!important;border:0!important;background:#8ea2a7!important;box-shadow:none!important;padding:0!important;display:block!important;}
+#navSegmentStrip .navStripMarker.rail-signal{width:8px!important;max-width:8px!important;height:8px!important;}
+#navSegmentStrip .navStripMarker.rail-signal .navStripShape{width:8px!important;height:8px!important;display:flex!important;align-items:center!important;justify-content:center!important;}
+#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:6px!important;height:6px!important;border-radius:50%!important;border:0!important;background:#97aab0!important;box-shadow:none!important;padding:0!important;display:block!important;}
 #navSegmentStrip .navStripMarker.rail-signal .navRailBulb{display:none!important;}
-#navSegmentStrip .navStripMarker.notice{width:10px!important;height:10px!important;}
+#navSegmentStrip .navStripMarker.notice{width:8px!important;height:8px!important;}
 #navSegmentStrip .navStripMarker.notice .navStripShape{
- width:8px!important;height:8px!important;font-size:0!important;border:0!important;border-radius:50%!important;
- background:#8ea2a7!important;color:transparent!important;box-shadow:none!important;
+ width:6px!important;height:6px!important;font-size:0!important;border:0!important;border-radius:50%!important;
+ background:#97aab0!important;color:transparent!important;box-shadow:none!important;
 }
 #navSegmentStrip .navStripMiniLabel{
- position:absolute!important;left:22px!important;top:0;
+ position:absolute!important;left:20px!important;top:0;
  transform:translateY(-50%)!important;display:block!important;
- font-size:9px!important;font-weight:850!important;line-height:1!important;
+ font-size:8px!important;font-weight:850!important;line-height:1!important;
  letter-spacing:0!important;white-space:nowrap!important;pointer-events:none!important;
  color:#c9e3e3!important;text-shadow:0 1px 3px #021416!important;
  z-index:4!important;
@@ -1045,7 +1045,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSegmentStrip .navStripMiniLabel.prevention{color:#ffdc50!important;font-weight:950!important}
 #navSegmentStrip .navStripMiniLabel.notice{color:#8dd9df!important}
 #navSegmentStrip .navStripMiniLabel.is-active{font-weight:950!important}
-#navSegmentStrip .navStripLeaders{width:96px!important;z-index:1!important;overflow:visible!important}
+#navSegmentStrip .navStripLeaders{width:84px!important;z-index:1!important;overflow:visible!important}
 #navSegmentStrip .navStripLeaders path{stroke-width:.9!important;opacity:.68!important;fill:none!important}
 #navSegmentStrip .navStripLeaders circle{display:none!important}
 /* Desactivar completamente la visualización de semáforos en el visor derecho. */
@@ -1053,13 +1053,13 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 /* Restituir el área disponible para que las prevenciones sean las protagonistas. */
 #navWorldPreventions{right:6px!important}
 @media(max-width:380px){
- #navSegmentStrip .navStripMiniLabel{font-size:8px!important;left:20px!important}
- #navSegmentStrip .navStripMarker.prevention .navStripShape{width:11px!important;height:10px!important}
- #navSegmentStrip .navStripMiniTri{width:11px!important;height:10px!important}
+ #navSegmentStrip .navStripMiniLabel{font-size:7px!important;left:18px!important}
+ #navSegmentStrip .navStripMarker.prevention .navStripShape{width:9px!important;height:8px!important}
+ #navSegmentStrip .navStripMiniTri{width:9px!important;height:8px!important}
 }
 
 
-/* V7.92 — visor depurado: referencias minimalistas, TDA reforzado y PK limpio.
+/* V7.93 — balance visual del visor: línea vertical fina, cronómetros alineados y PK centrado.
    Horario de llegada: suma de intervalos de referencia (sin sumar detenciones otra vez).
    TDA: última llegada confirmada frente a su horario; en origen, desfase de salida.
    No es un instrumento de señalización ni modifica el motor GPS/IMU.
@@ -1071,23 +1071,23 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSource{display:none!important}
 #navArrival{font-size:clamp(11px,3.3vw,15px);font-weight:950;color:#d8f7f4;white-space:nowrap;font-variant-numeric:tabular-nums}
 #navTrack{height:clamp(350px,102vw,570px)!important;position:relative;container-type:inline-size}
-#navTrack .navSpeedChip{left:auto!important;right:8px!important;top:8px!important;bottom:auto!important;width:56%!important;max-width:56%!important;min-width:0!important;height:39%;padding:8px 11px!important;border-radius:18px;display:flex;flex-direction:column;justify-content:center;background:#091a1eee!important;border-color:#41666b;opacity:1!important}
+#navTrack .navSpeedChip{left:auto!important;right:8px!important;top:8px!important;bottom:auto!important;width:56%!important;max-width:56%!important;min-width:0!important;height:39%;padding:10px 11px 12px!important;border-radius:18px;display:flex;flex-direction:column;justify-content:space-evenly;background:#091a1eee!important;border-color:#41666b;opacity:1!important}
 #navTrack .navSpeedChip>small{display:none!important}
-#navTrack .navSpeedReading{justify-content:center!important;gap:6px;margin:0 0 5px!important;align-items:baseline}
+#navTrack .navSpeedReading{justify-content:center!important;gap:6px;margin:2px 0 10px!important;align-items:baseline}
 #navSpeedValue{font-size:clamp(48px,17cqw,106px)!important;line-height:.93!important;letter-spacing:-.055em}
 #navTrack .navSpeedReading span{font-size:clamp(12px,5cqw,27px)!important;letter-spacing:-.04em}
-#navTrack .navSpeedChip .navPkChip{text-align:center!important;padding:6px 0 0!important}
-#navTrack .navPkChip #navPkValue{font-size:clamp(21px,8cqw,44px)!important;line-height:1.08;color:#dcf8f7!important}
+#navTrack .navSpeedChip .navPkChip{text-align:center!important;padding:10px 0 6px!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important}
+#navTrack .navPkChip #navPkValue{font-size:clamp(21px,8cqw,42px)!important;line-height:1.02;color:#dcf8f7!important;display:block!important;width:100%!important}
 #navTrack .navSpeedChip.unavailable #navSpeedValue{color:#8ca5a7}
 #navTrack .navPkChip #navPkValue.estimated{color:#91aeb0!important;text-decoration:none!important}
 #navSegmentStrip{left:10px!important;top:8px!important;bottom:12px!important;width:40%!important;max-width:205px;z-index:10}
 #navSegmentStrip .navStripStation{font-size:clamp(11px,3.6cqw,17px)!important;max-height:24px;line-height:1.15;font-weight:900;overflow:visible;text-overflow:clip}
-#navSegmentStrip .navStripLine{left:16px;top:23px;bottom:24px;width:4px;background:#5c9698;box-shadow:0 0 5px #6cbfc466}
-#navSegmentStrip .navStripMarker.prevention .navStripShape,#navSegmentStrip .navStripMiniTri{width:15px!important;height:14px!important}
-#navSegmentStrip .navStripMarker.rail-signal,#navSegmentStrip .navStripMarker.rail-signal .navStripShape,#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:10px!important;height:10px!important}
+#navSegmentStrip .navStripLine{left:15px;top:23px;bottom:24px;width:3px;background:#6b9ea0;box-shadow:0 0 4px #6cbfc444}
+#navSegmentStrip .navStripMarker.prevention .navStripShape,#navSegmentStrip .navStripMiniTri{width:11px!important;height:10px!important}
+#navSegmentStrip .navStripMarker.rail-signal,#navSegmentStrip .navStripMarker.rail-signal .navStripShape,#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:7px!important;height:7px!important}
 #navSegmentStrip .navStripMarker.rail-signal .navRailBulb{display:none!important}
-#navSegmentStrip .navStripMiniLabel{left:24px!important;font-size:clamp(10px,3.2cqw,15px)!important}
-#navSegmentStrip .navStripLeaders{width:96px!important}
+#navSegmentStrip .navStripMiniLabel{left:20px!important;font-size:clamp(8px,2.7cqw,12px)!important}
+#navSegmentStrip .navStripLeaders{width:84px!important}
 #navSegmentStrip .navStripYou{width:15px;height:15px;z-index:6}
 #navWorldPreventions{left:42%!important;right:7px!important;top:42%!important;bottom:16%!important}
 #navWorldAlerts{left:42%!important;right:7px!important;top:84%!important;bottom:3%!important}
@@ -1098,15 +1098,23 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navWorldPreventions .navWorldLabel{font-size:15px!important;max-width:180px!important;padding:4px 6px!important;white-space:nowrap!important}
 #navCard #navNotice{bottom:4px!important;max-height:48px!important;width:56%!important;max-width:56%!important}
 #navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:none!important}
-.navTimerHeading{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-#navTda{font-size:clamp(14px,4.6cqw,20px);font-weight:950;letter-spacing:0;font-variant-numeric:tabular-nums;color:#cbe3e5;white-space:nowrap}
+.navTimerHeading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:20px}
+#navTda{font-size:clamp(12px,3.8cqw,16px);font-weight:950;letter-spacing:0;font-variant-numeric:tabular-nums;color:#cbe3e5;white-space:nowrap}
 #navTda.late{color:#ffcf75}#navTda.early{color:#7be6af}
+.navTimerBox{align-items:flex-start!important;padding-top:12px!important;gap:10px!important}
+.navTimerBox>div:first-child{display:flex;flex-direction:column;justify-content:flex-start;min-width:0;flex:1}
+#navMainTimer{margin-top:2px}
+.navTimersRight{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;min-width:108px;gap:1px;padding-top:1px}
+.navTimersRight span{line-height:1.05!important}
+.navTimersRight strong{line-height:1.02!important}
+#navSecondaryLabel{margin-top:0!important}
+#navTertiaryLabel{margin-top:8px!important;line-height:1.08!important}
 #imuNextServiceBtn{display:none!important}
 #imuSessionStatus{display:none!important}
 .imuSessionGrid{grid-template-columns:1fr!important}
 #imuReportContent{overflow-x:auto} #imuReportContent .reportTable{font-variant-numeric:tabular-nums;font-size:11px}
 #imuReportContent .reportTable td{vertical-align:top}
-@media(max-width:350px){#navTrack .navSpeedReading{gap:3px}#navCard .navTitle{font-size:10px}#navArrival{font-size:11px}#navTda{font-size:12px} .navTimerHeading{gap:4px}}
+@media(max-width:350px){#navTrack .navSpeedReading{gap:3px}#navCard .navTitle{font-size:10px}#navArrival{font-size:11px}#navTda{font-size:11px} .navTimerHeading{gap:4px}}
 
 </style>
 </head>
@@ -4543,20 +4551,9 @@ function navMiniArrangeMarkers(){
  // V7.89: los microíconos NO se mueven de su PK; solo los textos se distribuyen.
  const entries=ui.markers.map((m,i)=>({m,index:i,anchor:Math.max(0,Math.min(height,m.anchorP*height))}))
    .sort((a,b)=>a.anchor-b.anchor||a.index-b.index);
- const pad=14,gap=19;
- const y=entries.map(e=>Math.max(pad,Math.min(height-pad,e.anchor)));
- // Compactar solamente los nombres si dos PK se encuentran muy próximos.
- for(let i=1;i<y.length;i++)y[i]=Math.max(y[i],y[i-1]+gap);
- if(y.length&&y[y.length-1]>height-pad){
-   const over=y[y.length-1]-(height-pad);
-   for(let i=0;i<y.length;i++)y[i]-=over;
-   for(let i=y.length-2;i>=0;i--)y[i]=Math.min(y[i],y[i+1]-gap);
-   if(y[0]<pad){
-     // En tramos muy densos, reducir suavemente la distancia entre etiquetas.
-     const actualGap=Math.max(8,(height-2*pad)/Math.max(1,y.length-1));
-     for(let i=0;i<y.length;i++)y[i]=pad+i*actualGap;
-   }
- }
+ // V7.93: mantener tanto ícono como texto anclados en su PK real.
+ // Se privilegia paralelismo y limpieza visual aunque haya solapamientos.
+ const y=entries.map(e=>e.anchor);
  const ns='http://www.w3.org/2000/svg';
  let svg=ui.dots.querySelector('.navStripLeaders');
  if(!svg){
@@ -4575,7 +4572,7 @@ function navMiniArrangeMarkers(){
      const line=document.createElementNS(ns,'path');
      line.setAttribute('class','navStripLead-'+(m.kind==='signal'?'rail-signal':m.kind));
      // Puntero corto desde el microícono en la línea hasta el NOMBRE; nunca mueve el ícono.
-     line.setAttribute('d',`M12 ${anchor.toFixed(2)} L21 ${anchor.toFixed(2)} L30 ${labelY.toFixed(2)}`);
+     line.setAttribute('d',`M10 ${anchor.toFixed(2)} L18 ${anchor.toFixed(2)} L26 ${labelY.toFixed(2)}`);
      svg.append(line);
    }
  }
