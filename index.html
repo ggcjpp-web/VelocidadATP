@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.85 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.86 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,7 +401,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
-/* V7.85: un solo reloj pequeño durante la espera inicial y cada detención. */
+/* V7.86: un solo reloj pequeño durante la espera inicial y cada detención. */
 #navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
 
 #navTotalTimer{font-size:19px}
@@ -536,7 +536,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.85 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
+/* V7.86 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
 #navWorldAlerts{top:53%;left:47%;right:8px;bottom:78px;z-index:9}
@@ -653,7 +653,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 
 
 
-/* V7.85 · Señales ferroviarias: pictograma mini con rojo inferior fijo, NO aspecto real.
+/* V7.86 · Señales ferroviarias: pictograma mini con rojo inferior fijo, NO aspecto real.
    El marco es referencial, sin órdenes de circulación ni avisos de voz. */
 #navRailSignals{
  position:absolute;left:43%;width:64px;top:117px;bottom:86px;
@@ -724,7 +724,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.85 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.86 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:118px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -791,7 +791,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 
-/* V7.85 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+/* V7.86 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
 #navSegmentStrip .navStripStop{display:none!important}
 #navTrack .navProgressShell{display:none!important}
 #navSegmentStrip .navStripMarker{gap:0!important}
@@ -833,7 +833,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
 
 
-/* V7.85 — Dictado con confirmación exclusivamente visual y minimalista. */
+/* V7.86 — Dictado con confirmación exclusivamente visual y minimalista. */
 #imuDictationBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-weight:950;letter-spacing:.015em}
 #voiceDictationListBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-size:11px;border-radius:10px;padding:9px 11px;font-weight:900}
 #voiceDictationModal[hidden],#voiceDictationModal [hidden]{display:none!important}
@@ -860,11 +860,11 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal.listening #voiceDictationStatus::before{content:'●';color:#ff7166;display:inline-block;margin-right:6px}
 @media(max-width:360px){.voiceDictationCard{padding:12px}.voiceDictationField input,.voiceDictationField select{font-size:12px;padding:9px 7px}.voiceDictationActions button{font-size:11px}}
 
-/* V7.85: datos reconocidos por voz, visibles directamente en el formulario. */
+/* V7.86: datos reconocidos por voz, visibles directamente en el formulario. */
 #voiceDictationModal .voiceDictationField input.dictation-filled,
 #voiceDictationModal .voiceDictationField select.dictation-filled{border-color:#65cdbc;background:#143032}
 
-/* V7.85 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
+/* V7.86 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
 #voiceDictationModal .voiceDictationGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #voiceDictationModal #voiceDictationSave{display:block!important}
 #voiceDictationModal #voiceDictationTypeBox{display:none!important}
@@ -885,7 +885,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #dictationSavedToast button{flex:none;background:#275a55;color:#eafffa;border:1px solid #6cb5a7;
  border-radius:9px;padding:10px;font-size:11px;font-weight:950}
 
-/* V7.85: la confirmación es exclusivamente visual; sin respuesta hablada. */
+/* V7.86: la confirmación es exclusivamente visual; sin respuesta hablada. */
 #dictationSavedToast{max-width:390px;font-size:11px}
 /* Dictar muestra solo escucha; el resultado se despliega SOLO y automáticamente al terminar. */
 #voiceDictationModal[data-phase="listening"] .voiceDictationGrid{display:none!important}
@@ -897,7 +897,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal[data-phase="review"] .voiceDictationGrid{display:grid!important}
 
 
-/* V7.85 — Referencias del tramo legibles, separadas de la línea por punteros.
+/* V7.86 — Referencias del tramo legibles, separadas de la línea por punteros.
    Los puntos de anclaje preservan sus PK reales; las etiquetas no los desplazan. */
 #navSegmentStrip .navStripMarker{
  transform:translateY(-50%)!important;
@@ -937,6 +937,47 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripRailCode{font-size:7.5px!important}
 }
 
+
+/* V7.86 — Referencias en paralelo al PK inicial; si coinciden, usar columnas
+   horizontales con puntero fino, sin desplazarlas arriba/abajo. */
+#navSegmentStrip .navStripMarker{transform:translateY(-50%)!important}
+#navSegmentStrip .navStripMarker.rail-signal{
+ flex-direction:column!important;align-items:center!important;gap:2px!important;
+ transform:translateY(-13px)!important;width:53px!important;max-width:53px!important;
+}
+#navSegmentStrip .navStripMarker.rail-signal .navStripShape{
+ width:11px!important;height:25px!important;flex:none!important;
+}
+#navSegmentStrip .rail-signal .navStripRailCode{
+ display:block!important;position:static!important;line-height:1.1!important;
+ text-align:center!important;white-space:nowrap!important;font-size:8px!important;
+}
+#navSegmentStrip .navStripLeaders{width:195px!important}
+/* Pintar SOLO la porción de la línea cubierta por una prevención. */
+#navSegmentStrip .navStripRanges{position:absolute;inset:0;pointer-events:none;z-index:1}
+#navSegmentStrip .navStripRange{
+ position:absolute;left:0;right:0;background:#f1c93d;border-radius:2px;
+}
+#navSegmentStrip .navStripDots{z-index:2}
+/* Los semáforos de la escena van en la esquina superior derecha, en una
+   columna reservada; no ocupan el espacio de los triángulos de prevención. */
+#navRailSignals{
+ left:auto!important;right:7px!important;top:7px!important;bottom:auto!important;
+ width:58px!important;height:34%!important;max-height:175px!important;
+}
+#navRailSignals .navRailRef{
+ left:0!important;width:58px!important;min-height:43px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ gap:3px!important;
+}
+#navRailSignals .navRailRefCode{display:block!important;text-align:center!important;max-width:58px!important}
+#navWorldPreventions{left:39%!important;right:64px!important}
+@media(max-width:380px){
+ #navRailSignals{right:4px!important;width:54px!important}
+ #navRailSignals .navRailRef{width:54px!important}
+ #navWorldPreventions{left:39%!important;right:58px!important}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -960,7 +1001,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.85</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.86</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -3543,7 +3584,7 @@ function scheduleArrivalVoice(station,at){
   if(!voiceSettings)loadVoiceSettings();if(voiceSettings.announceStations){speakVoice(`Estación ${station}.`);navInfoMessage(`Estación: ${station}.`,'🚉');}if(voiceSettings.remindDoors){speakVoice('Recuerda abrir puertas.');navInfoMessage('Recuerda abrir puertas.','🚪');}
 }
 
-// V7.85: Fusion GPS + tiempo Trenos + IMU, fuera del detector fisico V7.35.
+// V7.86: Fusion GPS + tiempo Trenos + IMU, fuera del detector fisico V7.35.
 // La duración base utiliza los tiempos Trenos aportados por el usuario (referenciales).
 // Se sustituyen por medianas de viajes confirmados en el mismo sentido/vía.
 // Tiempos APROXIMADOS aportados por el usuario para Puerto → Limache.
@@ -3696,7 +3737,7 @@ function navResetTrip(){
  navUi.notice.classList.remove('show');
  imuLiveEl.classList.remove('table-open');navUi.tableToggle.textContent='VER ESTACIONES ▾';navUi.tableToggle.setAttribute('aria-expanded','false');
 }
-// V7.85 — Navegación inercial/temporal asistida por Trenos. El GPS es la autoridad.
+// V7.86 — Navegación inercial/temporal asistida por Trenos. El GPS es la autoridad.
 // Los sensores detectan movimiento y detención; NO se integra aceleración cruda como distancia
 // porque un teléfono móvil acumula deriva rápidamente sin orientación calibrada.
 const NAV_DR_MAX_ALERT_ERROR_M=130;
@@ -3960,7 +4001,7 @@ function navDrawRails(position,trip){
 }
 
 
-// V7.85 · Solo señales convencionales y de maniobra según el catálogo ya incluido.
+// V7.86 · Solo señales convencionales y de maniobra según el catálogo ya incluido.
 // Las dos referencias marcadas PK APROXIMADO / FUERA DEL RECORRIDO se mantienen
 // en el catálogo de origen pero no se colocan automáticamente en pantalla.
 function navSignalAbbreviation(name){
@@ -4236,7 +4277,7 @@ function navRailSignalsRender(position,sign,stamp,mode){
    }
    const d=Math.max(0,navWorldDistance(state,Math.max(0,distance),stamp,mode));
    const near=Math.max(0,Math.min(1,1-d/850));
-   const y=12+(1-near)*72; // lejos abajo; cerca arriba sin reordenamientos bruscos.
+   const y=15+(1-near)*60; // Columna superior derecha: lejos abajo, cerca arriba.
    state.node.style.top=y.toFixed(2)+'%';
    state.node.style.transform='translateY(-50%) scale('+(0.70+.30*near).toFixed(3)+')';
    state.node.style.opacity=String((estimated?.76:1)*(.67+.33*near));
@@ -4327,7 +4368,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.85: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.86: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -4338,73 +4379,56 @@ const navMiniRoute={
   segmentKey:null,signature:null,markers:[],progress:null
 };
 
-// V7.85: distribución del esquema vertical sin mover sus PK de referencia.
+// V7.86: distribución del esquema vertical sin mover sus PK de referencia.
 // Cada puntero conserva el punto exacto sobre la línea. Se separan únicamente
 // los pictogramas; en tramos muy densos se usan dos columnas angostas.
-function navMiniPackedPositions(items,height,gap){
- if(!items.length)return;
- const min=31,max=Math.max(min+1,height-31);
- const sep=items.length<2?0:Math.min(gap,(max-min)/(items.length-1));
- // Desplazamiento mínimo de vecinos, estable: no depende de la posición del tren.
- items[0].visualY=Math.max(min,Math.min(max,items[0].anchorY));
- for(let i=1;i<items.length;i++){
-   const target=Math.max(min,Math.min(max,items[i].anchorY));
-   items[i].visualY=Math.max(target,items[i-1].visualY+sep);
- }
- if(items.at(-1).visualY>max){
-   const excess=items.at(-1).visualY-max;
-   for(const item of items)item.visualY-=excess;
- }
- if(items[0].visualY<min){
-   const need=min-items[0].visualY;
-   for(const item of items)item.visualY+=need;
- }
- // Corrección inversa: mantiene libre el extremo superior y respeta el orden.
- for(let i=items.length-2;i>=0;i--){
-   items[i].visualY=Math.min(items[i].visualY,items[i+1].visualY-sep);
- }
- for(let i=1;i<items.length;i++){
-   items[i].visualY=Math.max(items[i].visualY,items[i-1].visualY+sep);
- }
-}
 function navMiniArrangeMarkers(){
  const ui=navMiniRoute;
  if(!ui.root||ui.root.hidden||!ui.dots)return;
  const height=ui.dots.clientHeight;
  if(!height||!ui.markers.length)return;
  ui.layoutHeight=height;
+ // El punto verdadero sobre la línea NUNCA cambia. Solo se elige una columna
+ // lateral libre, manteniendo el pictograma paralelo a su PK inicial.
  const nodes=ui.markers.map((m,i)=>({
    ...m,index:i,anchorY:Math.max(0,Math.min(height,m.anchorP*height))
  })).sort((a,b)=>a.anchorY-b.anchorY ||
    ({prevention:0,notice:1,signal:2}[a.kind]-{prevention:0,notice:1,signal:2}[b.kind]) || a.index-b.index);
- const minSpace=31;
- const twoColumns=nodes.length>Math.floor((height-62)/minSpace)+1;
- const lanes=twoColumns?[[],[]]:[[]];
- nodes.forEach((item,i)=>lanes[twoColumns?i%2:0].push(item));
- for(const lane of lanes)navMiniPackedPositions(lane,height,minSpace);
- // Líneas finas por debajo de todos los pictogramas.
+ const columns=[27,83,137];
+ const occupancy=columns.map(()=>[]);
  const ns='http://www.w3.org/2000/svg';
  let svg=ui.dots.querySelector('.navStripLeaders');
  if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
    svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);}
- svg.setAttribute('viewBox',`0 0 138 ${height}`);
+ svg.setAttribute('viewBox',`0 0 195 ${height}`);
  svg.replaceChildren();
- for(const [column,lane] of lanes.entries()){
-   const left=twoColumns?(column===0?25:81):25;
-   for(const item of lane){
-     const yAnchor=+item.anchorY.toFixed(1), yIcon=+item.visualY.toFixed(1);
-     item.el.style.left=left+'px';
-     item.el.style.top=yIcon+'px';
-     const cls=item.kind==='prevention'?'prevention':item.kind==='signal'?'rail-signal':'notice';
-     const line=document.createElementNS(ns,'path');
-     line.setAttribute('class','navStripLead-'+cls);
-     line.setAttribute('d',`M0 ${yAnchor} L9 ${yAnchor} L${left-6} ${yIcon} L${left-2} ${yIcon}`);
-     svg.append(line);
-     const anchor=document.createElementNS(ns,'circle');
-     anchor.setAttribute('class','navStripAnchor-'+cls);
-     anchor.setAttribute('cx','0');anchor.setAttribute('cy',String(yAnchor));
-     anchor.setAttribute('r','2.1');svg.append(anchor);
+ for(const item of nodes){
+   const above=item.kind==='signal'?13:item.kind==='prevention'?15:12;
+   const below=item.kind==='signal'?26:item.kind==='prevention'?15:12;
+   const yAnchor=item.anchorY;
+   // Únicamente en los extremos se evita salir fuera de las estaciones.
+   const yIcon=Math.max(above+1,Math.min(height-below-2,yAnchor));
+   let chosen=0,least=Infinity;
+   for(let c=0;c<columns.length;c++){
+     const collisions=occupancy[c].filter(box=>yIcon-above<box.end+3&&yIcon+below>box.start-3).length;
+     if(collisions<least){least=collisions;chosen=c;}
+     if(!collisions)break;
    }
+   occupancy[chosen].push({start:yIcon-above,end:yIcon+below});
+   const left=columns[chosen];
+   item.el.style.left=left+'px';item.el.style.top=yIcon.toFixed(1)+'px';
+   const cls=item.kind==='prevention'?'prevention':item.kind==='signal'?'rail-signal':'notice';
+   const line=document.createElementNS(ns,'path');
+   line.setAttribute('class','navStripLead-'+cls);
+   // Si la referencia no está en un extremo, el puntero es completamente horizontal.
+   line.setAttribute('d',Math.abs(yIcon-yAnchor)<.5
+     ? `M0 ${yAnchor.toFixed(1)} H${left-3}`
+     : `M0 ${yAnchor.toFixed(1)} H10 L${left-4} ${yIcon.toFixed(1)}`);
+   svg.append(line);
+   const anchor=document.createElementNS(ns,'circle');
+   anchor.setAttribute('class','navStripAnchor-'+cls);
+   anchor.setAttribute('cx','0');anchor.setAttribute('cy',yAnchor.toFixed(1));
+   anchor.setAttribute('r','1.65');svg.append(anchor);
  }
 }
 addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
@@ -4417,7 +4441,7 @@ function navMiniRouteRender(trip,position,from,to){
  if(trip.locationPending||from==='—'||to==='—'||from===to||
     !Number.isFinite(start)||!Number.isFinite(end)||Math.abs(end-start)<10){
    ui.root.hidden=true;ui.segmentKey=null;ui.signature=null;ui.progress=null;
-   ui.dots.replaceChildren();ui.markers=[];return;
+   ui.dots.replaceChildren();ui.root.querySelector('.navStripRanges')?.remove();ui.markers=[];return;
  }
  ui.root.hidden=false;
  const key=via+'|'+from+'|'+to;
@@ -4429,6 +4453,7 @@ function navMiniRouteRender(trip,position,from,to){
    ui.segmentKey=key;ui.signature=signature;ui.markers=[];
    ui.from.textContent=from;ui.to.textContent=to;
    ui.dots.replaceChildren();
+   ui.root.querySelector('.navStripRanges')?.remove();
    if(segmentChanged)ui.progress=null;
    const length=end-start;
    const entries=[];
@@ -4474,12 +4499,23 @@ function navMiniRouteRender(trip,position,from,to){
    if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)&&currentSegmentKey===canonicalVoiceSegmentKey('El Sol','El Belloto')){
      entries.push({kind:'notice',alert:{id:'BELLOTO_CUT'},entry:.88,exit:.88,text:'!',title:'Corte doble · Belloto'});
    }
+   // Destacar en la propia línea los intervalos de prevención del tramo.
+   // Las posiciones ya están normalizadas: estación de salida abajo, destino arriba.
+   const ranges=document.createElement('span');ranges.className='navStripRanges';
+   for(const e of entries){
+     if(e.kind!=='prevention'||!(e.exit>e.entry))continue;
+     const zone=document.createElement('span');zone.className='navStripRange';
+     zone.style.top=((1-e.exit)*100).toFixed(3)+'%';
+     zone.style.height=((e.exit-e.entry)*100).toFixed(3)+'%';
+     ranges.append(zone);
+   }
+   ui.dots.parentElement.prepend(ranges);
    entries.sort((a,b)=>a.entry-b.entry||String(a.alert?.id||'').localeCompare(String(b.alert?.id||'')));
    for(const e of entries){
      const marker=document.createElement('span');
      marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
      const trueP=1-e.entry;
-     // En V7.85 la altura real del PK queda en la línea; el pictograma se acomoda aparte.
+     // En V7.86 la altura real del PK queda en la línea; el pictograma se acomoda aparte.
      marker.style.left='25px';
      marker.style.top=(trueP*100).toFixed(2)+'%';
      marker.title=e.title;
@@ -4540,7 +4576,7 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
-/* V7.85: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+/* V7.86: los relojes auxiliares son representaciones de eventos IMU ya registrados.
    No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
 function navSmallTimers(trip,now){
  const state=trip?.state||'';
@@ -7072,7 +7108,7 @@ document.addEventListener('visibilitychange',()=>{
   screenHiddenAt=null;
 });
 
-// V7.85: Protección contra el cierre accidental mientras se utiliza el registro.
+// V7.86: Protección contra el cierre accidental mientras se utiliza el registro.
 // Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
 // de beforeunload cuando el navegador permite mostrarlo.
 let navExitAllowed=false;
@@ -7326,7 +7362,7 @@ pdfBulletinRefreshStatus();
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 
 
-// V7.85 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
+// V7.86 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
 // Se reutiliza voiceSettings.alerts: boletines, avisos manuales y dictados
 // comparten renderización, línea vertical y anuncios sonoros durante el trayecto.
 const dictationUi={
@@ -7347,7 +7383,7 @@ const dictationUi={
  toastText:document.getElementById('dictationSavedText')
 };
 const dictationSession={recognizer:null,listening:false,recognized:false,error:false,committed:false,ending:false,finalText:'',finalAlternatives:[],interimText:'',endTimer:null,hardTimer:null,toastTimer:null,lastSavedId:null,reviewed:false};
-// V7.85 — Interpretación flexible de dictados ferroviarios.
+// V7.86 — Interpretación flexible de dictados ferroviarios.
 // El reconocimiento de voz depende de Chrome; esta capa no necesita APIs externas.
 // No se inventan postes, velocidades ni límites de una prevención incompleta.
 const dictationUnits={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
