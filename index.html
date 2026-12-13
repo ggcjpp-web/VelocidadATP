@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.88 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.89 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1005,6 +1005,59 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 #navSegmentStrip .navStripLeaders circle{opacity:.8}
 
+
+/* V7.89 — Línea ferroviaria minimalista: microhitos en su PK y solo textos con puntero. */
+#navSegmentStrip .navStripMarker,
+#navSegmentStrip .navStripMarker.prevention,
+#navSegmentStrip .navStripMarker.rail-signal,
+#navSegmentStrip .navStripMarker.notice{
+ position:absolute!important;left:1px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ padding:0!important;margin:0!important;gap:0!important;
+ width:15px!important;max-width:15px!important;min-width:0!important;height:15px!important;
+ transform:translate(-50%,-50%)!important;white-space:nowrap!important;transition:none!important;
+ z-index:5!important;overflow:visible!important;
+}
+#navSegmentStrip .navStripMarker.prevention .navStripShape{
+ width:15px!important;height:14px!important;padding:0!important;
+ background:transparent!important;border:0!important;clip-path:none!important;box-shadow:none!important;
+}
+#navSegmentStrip .navStripMiniTri{width:15px!important;height:14px!important;display:block!important;filter:none!important}
+#navSegmentStrip .navStripMiniTri path{fill:none!important;stroke:#ffd53a!important;stroke-width:7!important;stroke-linejoin:round!important}
+#navSegmentStrip .navStripMarker.prevention.is-active .navStripMiniTri{filter:drop-shadow(0 0 2px #f8cc45)!important}
+#navSegmentStrip .navStripMarker.rail-signal{width:9px!important;max-width:9px!important;height:19px!important;}
+#navSegmentStrip .navStripMarker.rail-signal .navStripShape{width:9px!important;height:19px!important;}
+#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:9px!important;height:19px!important;border-radius:3px!important;}
+#navSegmentStrip .navStripMarker.rail-signal .navRailBulb{width:3px!important;height:3px!important;}
+#navSegmentStrip .navStripMarker.notice{width:12px!important;height:12px!important;}
+#navSegmentStrip .navStripMarker.notice .navStripShape{
+ width:12px!important;height:12px!important;font-size:8px!important;border:1px solid #91eeee!important;
+ background:#286f87!important;color:#fff!important;box-shadow:none!important;
+}
+#navSegmentStrip .navStripMiniLabel{
+ position:absolute!important;left:23px!important;top:0;
+ transform:translateY(-50%)!important;display:block!important;
+ font-size:9px!important;font-weight:850!important;line-height:1!important;
+ letter-spacing:0!important;white-space:nowrap!important;pointer-events:none!important;
+ color:#c9e3e3!important;text-shadow:0 1px 3px #021416!important;
+ z-index:4!important;
+}
+#navSegmentStrip .navStripMiniLabel.prevention{color:#ffdc50!important;font-weight:950!important}
+#navSegmentStrip .navStripMiniLabel.notice{color:#8dd9df!important}
+#navSegmentStrip .navStripMiniLabel.is-active{font-weight:950!important}
+#navSegmentStrip .navStripLeaders{width:110px!important;z-index:1!important;overflow:visible!important}
+#navSegmentStrip .navStripLeaders path{stroke-width:.9!important;opacity:.65!important;fill:none!important}
+#navSegmentStrip .navStripLeaders circle{display:none!important}
+/* Desactivar completamente la visualización de semáforos en el visor derecho. */
+#navRailSignals,.navRailRef{display:none!important}
+/* Restituir el área disponible para que las prevenciones sean las protagonistas. */
+#navWorldPreventions{right:6px!important}
+@media(max-width:380px){
+ #navSegmentStrip .navStripMiniLabel{font-size:8px!important;left:21px!important}
+ #navSegmentStrip .navStripMarker.prevention .navStripShape{width:14px!important;height:13px!important}
+ #navSegmentStrip .navStripMiniTri{width:14px!important;height:13px!important}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1028,7 +1081,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.88</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.89</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -1076,7 +1129,6 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div id="navWorldSignals" aria-live="off">
               <div id="navWorldAlerts" class="navWorldLane" aria-label="Avisos próximos"></div>
               <div id="navWorldPreventions" class="navWorldLane" aria-label="Prevenciones de velocidad"></div>
-              <div id="navRailSignals" aria-label="Referencias de señales ferroviarias"></div>
             </div>
             <div id="navSignStart" class="navSign navSignStart" hidden>
               <div class="navTriangle"><strong id="navSignSpeed">40</strong><small id="navSignUnit">km/h</small></div>
@@ -4384,7 +4436,7 @@ function navSceneSigns(trip,position,now=Date.now()){
        distance,text:'!',label:'CORTE DOBLE · BELLOTO'});
  }
  // Las señales son referencias visuales: no disparan avisos ni sustituyen el ATP.
- navRailSignalsRender(position,sign,position.mode==='GPS'?position.gps?.timestamp:Math.floor(now/500),position.mode);
+ // V7.89: las señales se dibujan solamente en la línea vertical, no en la escena derecha.
  // No se reemplaza la anterior al detectar una nueva.
  navRuntime.activePreventionId=entries.find(e=>e.kind==='prevention'&&e.active)?.a.id||null;
  navWorldLayout(entries,position,now);
@@ -4427,63 +4479,46 @@ function navMiniArrangeMarkers(){
  const ui=navMiniRoute;
  if(!ui.root||ui.root.hidden||!ui.dots)return;
  const height=ui.dots.clientHeight;
- if(height<75||!ui.markers.length)return;
+ if(height<40||!ui.markers.length)return;
  ui.layoutHeight=height;
- // Todas las referencias usan la misma columna. Su marca de PK en la línea no se mueve.
- const order={prevention:0,signal:1,notice:2};
- const nodes=ui.markers.map((m,i)=>({
-   ...m,index:i,anchorY:Math.max(0,Math.min(height,m.anchorP*height))
- })).sort((a,b)=>a.anchorY-b.anchorY ||
-   (order[a.kind]??9)-(order[b.kind]??9)||a.index-b.index);
- const n=nodes.length;
- const topPad=27,bottomPad=28,available=Math.max(1,height-topPad-bottomPad);
- // La distancia mínima se adapta al número de referencias, admitiendo leve solape
- // cuando el tramo es especialmente denso.
- const span=n>1?nodes[n-1].anchorY-nodes[0].anchorY:0;
- const gap=n>1?Math.min(31,available/(n-1),Math.max(15,(span+36)/(n-1))):0;
- // Regresión isotónica (PAVA): reparte los desplazamientos sin cruzar punteros.
- // Equivale a minimizar la suma de movimientos respecto de los PK reales.
- const blocks=[];
- for(let i=0;i<n;i++){
-   const anchor=Math.max(topPad,Math.min(height-bottomPad,nodes[i].anchorY));
-   blocks.push({from:i,to:i,sum:anchor-i*gap,count:1});
-   while(blocks.length>1){
-     const b=blocks[blocks.length-1],a=blocks[blocks.length-2];
-     if(a.sum/a.count<=b.sum/b.count)break;
-     a.to=b.to;a.sum+=b.sum;a.count+=b.count;blocks.pop();
+ // V7.89: los microíconos NO se mueven de su PK; solo los textos se distribuyen.
+ const entries=ui.markers.map((m,i)=>({m,index:i,anchor:Math.max(0,Math.min(height,m.anchorP*height))}))
+   .sort((a,b)=>a.anchor-b.anchor||a.index-b.index);
+ const pad=12,gap=14;
+ const y=entries.map(e=>Math.max(pad,Math.min(height-pad,e.anchor)));
+ // Compactar solamente los nombres si dos PK se encuentran muy próximos.
+ for(let i=1;i<y.length;i++)y[i]=Math.max(y[i],y[i-1]+gap);
+ if(y.length&&y[y.length-1]>height-pad){
+   const over=y[y.length-1]-(height-pad);
+   for(let i=0;i<y.length;i++)y[i]-=over;
+   for(let i=y.length-2;i>=0;i--)y[i]=Math.min(y[i],y[i+1]-gap);
+   if(y[0]<pad){
+     // En tramos muy densos, reducir suavemente la distancia entre etiquetas.
+     const actualGap=Math.max(8,(height-2*pad)/Math.max(1,y.length-1));
+     for(let i=0;i<y.length;i++)y[i]=pad+i*actualGap;
    }
  }
- const yValues=new Array(n);
- for(const b of blocks){
-   const offset=b.sum/b.count;
-   for(let i=b.from;i<=b.to;i++)yValues[i]=offset+i*gap;
- }
- if(yValues[0]<topPad){const delta=topPad-yValues[0];for(let i=0;i<n;i++)yValues[i]+=delta;}
- const overflow=yValues[n-1]-(height-bottomPad);
- if(overflow>0){for(let i=0;i<n;i++)yValues[i]-=overflow;}
  const ns='http://www.w3.org/2000/svg';
  let svg=ui.dots.querySelector('.navStripLeaders');
- if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
-   svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);}
- svg.setAttribute('viewBox',`0 0 66 ${height}`);
+ if(!svg){
+   svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
+   svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);
+ }
+ svg.setAttribute('viewBox',`0 0 110 ${height}`);
  svg.replaceChildren();
- for(let i=0;i<n;i++){
-   const item=nodes[i],left=item.kind==='prevention'?30:29;
-   const anchor=item.anchorY, y=yValues[i];
-   item.el.style.left=left+'px';
-   item.el.style.top=y.toFixed(1)+'px';
-   // Punteros cortos: rectos si coinciden; diagonales suaves si hubo separación.
-   const cls=item.kind==='prevention'?'prevention':item.kind==='signal'?'rail-signal':'notice';
-   const line=document.createElementNS(ns,'path');
-   line.setAttribute('class','navStripLead-'+cls);
-   line.setAttribute('d',Math.abs(y-anchor)<2
-     ? `M0 ${anchor.toFixed(1)} H${left-2}`
-     : `M0 ${anchor.toFixed(1)} H7 L${left-3} ${y.toFixed(1)}`);
-   svg.append(line);
-   const point=document.createElementNS(ns,'circle');
-   point.setAttribute('class','navStripAnchor-'+cls);
-   point.setAttribute('cx','0');point.setAttribute('cy',anchor.toFixed(1));
-   point.setAttribute('r','1.4');svg.append(point);
+ for(let i=0;i<entries.length;i++){
+   const {m,anchor}=entries[i],labelY=y[i];
+   // El centro del microícono coincide exactamente con el eje vertical.
+   m.el.style.left='1px';
+   m.el.style.top=anchor.toFixed(2)+'px';
+   if(m.labelEl){
+     m.labelEl.style.top=labelY.toFixed(2)+'px';
+     const line=document.createElementNS(ns,'path');
+     line.setAttribute('class','navStripLead-'+(m.kind==='signal'?'rail-signal':m.kind));
+     // Puntero corto desde el microícono en la línea hasta el NOMBRE; nunca mueve el ícono.
+     line.setAttribute('d',`M8 ${anchor.toFixed(2)} L13 ${anchor.toFixed(2)} L20 ${labelY.toFixed(2)}`);
+     svg.append(line);
+   }
  }
 }
 addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
@@ -4568,41 +4603,36 @@ function navMiniRouteRender(trip,position,from,to){
    entries.sort((a,b)=>a.entry-b.entry||String(a.alert?.id||'').localeCompare(String(b.alert?.id||'')));
    for(const e of entries){
      const marker=document.createElement('span');
-     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
+     const kindClass=e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice';
+     marker.className='navStripMarker '+kindClass+(e.alert?.dictatedNotice?' dictated-notice':'');
      const trueP=1-e.entry;
-     // En V7.86 la altura real del PK queda en la línea; el pictograma se acomoda aparte.
-     marker.style.left='25px';
+     marker.style.left='1px';
      marker.style.top=(trueP*100).toFixed(2)+'%';
      marker.title=e.title;
      marker.setAttribute('aria-label',e.title);
      const shape=document.createElement('span');shape.className='navStripShape';
      if(e.kind==='prevention'){
-       // Triángulo redondeado, solo la velocidad en el interior, sin cifra repetida debajo.
+       // Microtriángulo hueco: la velocidad se lee al costado como texto.
        const ns='http://www.w3.org/2000/svg';
        const svg=document.createElementNS(ns,'svg');
        svg.setAttribute('class','navStripMiniTri');svg.setAttribute('viewBox','0 0 100 94');
        svg.setAttribute('aria-hidden','true');
        const path=document.createElementNS(ns,'path');
        path.setAttribute('d','M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z');
-       const digits=document.createElementNS(ns,'text');
-       digits.setAttribute('x','50');digits.setAttribute('y','73');
-       digits.setAttribute('text-anchor','middle');
-       const value=String(e.text||'!');
-       digits.setAttribute('font-size',value.length>2?'27':'37');
-       digits.textContent=value;
-       svg.append(path,digits);shape.append(svg);
+       svg.append(path);shape.append(svg);
      }else if(e.kind==='signal'){
        shape.append(navRailSignalIcon());
      }else{
-       shape.textContent=e.alert?.dictatedNotice?'D':'!'; // D = aviso por dictado, círculo turquesa.
+       shape.textContent=e.alert?.dictatedNotice?'D':'!';
      }
      marker.append(shape);
-     if(e.kind==='signal'){
-       const code=document.createElement('span');code.className='navStripRailCode';
-       code.textContent=e.text;marker.append(code);
-     }
      ui.dots.append(marker);
-     ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind,anchorP:trueP});
+     const label=document.createElement('span');
+     label.className='navStripMiniLabel '+kindClass;
+     label.textContent=e.kind==='prevention'?String(e.text||'!'):e.kind==='signal'?e.text:(e.alert?.dictatedNotice?'DICTADO':'AVISO');
+     label.title=e.title;
+     ui.dots.append(label);
+     ui.markers.push({el:marker,labelEl:label,entry:e.entry,exit:e.exit,kind:e.kind,anchorP:trueP});
    }
    ui.layoutHeight=null;
    navMiniArrangeMarkers();
@@ -4627,6 +4657,7 @@ function navMiniRouteRender(trip,position,from,to){
      ?(Number.isFinite(current)&&current>=m.entry&&current<m.exit)
      :(Number.isFinite(current)&&Math.abs(current-m.entry)<=0.045);
    m.el.classList.toggle('is-active',active);
+   m.labelEl?.classList.toggle('is-active',active);
  }
 }
 
