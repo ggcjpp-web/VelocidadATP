@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.84 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.85 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,7 +401,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
-/* V7.84: un solo reloj pequeño durante la espera inicial y cada detención. */
+/* V7.85: un solo reloj pequeño durante la espera inicial y cada detención. */
 #navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
 
 #navTotalTimer{font-size:19px}
@@ -536,7 +536,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.84 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
+/* V7.85 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
 #navWorldAlerts{top:53%;left:47%;right:8px;bottom:78px;z-index:9}
@@ -653,7 +653,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 
 
 
-/* V7.84 · Señales ferroviarias: pictograma mini con rojo inferior fijo, NO aspecto real.
+/* V7.85 · Señales ferroviarias: pictograma mini con rojo inferior fijo, NO aspecto real.
    El marco es referencial, sin órdenes de circulación ni avisos de voz. */
 #navRailSignals{
  position:absolute;left:43%;width:64px;top:117px;bottom:86px;
@@ -724,7 +724,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.84 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.85 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:118px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -791,7 +791,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 
-/* V7.84 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+/* V7.85 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
 #navSegmentStrip .navStripStop{display:none!important}
 #navTrack .navProgressShell{display:none!important}
 #navSegmentStrip .navStripMarker{gap:0!important}
@@ -833,7 +833,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
 
 
-/* V7.84 — Dictado con confirmación exclusivamente visual y minimalista. */
+/* V7.85 — Dictado con confirmación exclusivamente visual y minimalista. */
 #imuDictationBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-weight:950;letter-spacing:.015em}
 #voiceDictationListBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-size:11px;border-radius:10px;padding:9px 11px;font-weight:900}
 #voiceDictationModal[hidden],#voiceDictationModal [hidden]{display:none!important}
@@ -860,11 +860,11 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal.listening #voiceDictationStatus::before{content:'●';color:#ff7166;display:inline-block;margin-right:6px}
 @media(max-width:360px){.voiceDictationCard{padding:12px}.voiceDictationField input,.voiceDictationField select{font-size:12px;padding:9px 7px}.voiceDictationActions button{font-size:11px}}
 
-/* V7.84: datos reconocidos por voz, visibles directamente en el formulario. */
+/* V7.85: datos reconocidos por voz, visibles directamente en el formulario. */
 #voiceDictationModal .voiceDictationField input.dictation-filled,
 #voiceDictationModal .voiceDictationField select.dictation-filled{border-color:#65cdbc;background:#143032}
 
-/* V7.84 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
+/* V7.85 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
 #voiceDictationModal .voiceDictationGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #voiceDictationModal #voiceDictationSave{display:block!important}
 #voiceDictationModal #voiceDictationTypeBox{display:none!important}
@@ -885,7 +885,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #dictationSavedToast button{flex:none;background:#275a55;color:#eafffa;border:1px solid #6cb5a7;
  border-radius:9px;padding:10px;font-size:11px;font-weight:950}
 
-/* V7.84: la confirmación es exclusivamente visual; sin respuesta hablada. */
+/* V7.85: la confirmación es exclusivamente visual; sin respuesta hablada. */
 #dictationSavedToast{max-width:390px;font-size:11px}
 /* Dictar muestra solo escucha; el resultado se despliega SOLO y automáticamente al terminar. */
 #voiceDictationModal[data-phase="listening"] .voiceDictationGrid{display:none!important}
@@ -895,6 +895,48 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal[data-phase="listening"] #voiceDictationCancel{flex:1}
 #voiceDictationModal[data-phase="listening"] .voiceDictationCard{max-width:380px}
 #voiceDictationModal[data-phase="review"] .voiceDictationGrid{display:grid!important}
+
+
+/* V7.85 — Referencias del tramo legibles, separadas de la línea por punteros.
+   Los puntos de anclaje preservan sus PK reales; las etiquetas no los desplazan. */
+#navSegmentStrip .navStripMarker{
+ transform:translateY(-50%)!important;
+ display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+ gap:5px!important;justify-content:flex-start!important;
+ min-width:0!important;width:max-content!important;max-width:96px!important;
+ white-space:nowrap!important;transition:none!important;
+ text-shadow:0 1px 3px #001419;
+}
+#navSegmentStrip .navStripMarker.rail-signal{gap:4px!important;min-width:0!important}
+#navSegmentStrip .navStripMarker .navStripShape{flex:none!important}
+#navSegmentStrip .navStripLeaders{
+ position:absolute;left:0;top:0;width:138px;height:100%;
+ overflow:visible;pointer-events:none;z-index:0;
+}
+#navSegmentStrip .navStripLeaders path{fill:none;stroke-width:1.15;opacity:.8;stroke-linecap:round;stroke-linejoin:round}
+#navSegmentStrip .navStripLeaders circle{stroke:#081d20;stroke-width:1}
+#navSegmentStrip .navStripLead-prevention{stroke:#e1b947}
+#navSegmentStrip .navStripAnchor-prevention{fill:#f4d14a}
+#navSegmentStrip .navStripLead-rail-signal{stroke:#8ea8ae;opacity:.64}
+#navSegmentStrip .navStripAnchor-rail-signal{fill:#8faab1}
+#navSegmentStrip .navStripLead-notice{stroke:#75d7d8}
+#navSegmentStrip .navStripAnchor-notice{fill:#76dde2}
+#navSegmentStrip .navStripMarker .navStripRailCode{font-size:8px!important;letter-spacing:-.025em}
+#navSegmentStrip .rail-signal .navRailRefIcon{
+ width:11px!important;height:25px!important;border-radius:4px!important;
+}
+#navSegmentStrip .rail-signal .navRailBulb{width:4px!important;height:4px!important}
+/* Las tres lentes son de color, pero están todas APAGADAS, sin emisión de luz. */
+.navRailBulb{border:1px solid rgba(183,207,202,.13);box-sizing:border-box;box-shadow:inset 0 1px 2px #0009!important}
+.navRailBulb.green{background:#275c46!important}
+.navRailBulb.amber{background:#7b6429!important}
+.navRailBulb.red{background:#7d3439!important;box-shadow:inset 0 1px 2px #0009!important}
+.navRailRefIcon{box-shadow:0 1px 3px #0008!important}
+@media(max-width:380px){
+ #navSegmentStrip .navStripMarker{gap:4px!important}
+ #navSegmentStrip .navStripMarker .navStripRailCode{font-size:7.5px!important}
+}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -918,7 +960,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.84</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.85</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -1547,7 +1589,7 @@ const VEHICLE_DETECTOR_PROFILES={
 // V7.26 · Catálogo levantado en terreno, ordenado por PK creciente (Puerto→Limache).
 // Vía A = ambas; 1/2 indican observación en esa vía. No se inventan postes intermedios.
 // PK de un mismo kilómetro NO es por sí mismo distancia métrica conocida.
-const PK_CORRIDOR_REFERENCES=[["00+00","Puerto","2","Estación","V2: Fin",""],["00+03","Puerto","2","Estación","V2: Inicio",""],["00+05","Aproximación a Puerto","2","Referencia","",""],["00+05","Señal maniobra Barón 1","1","Referencia","V1: Cambio de vía 2 a vía 1",""],["00+11","Cambios Puerto","2","Referencia","V2: Inicio",""],["00+19","Zona de cambio","1","Referencia","V1: Término confirmado; inicio no precisado","VERIFICAR"],["00+20","Señal de maniobra Barón 03","2","Referencia","",""],["00+26","Bellavista","A","Estación","V1: Inicio | V2: Fin",""],["00+29","Bellavista","2","Estación","V2: Inicio",""],["00+30","Bellavista","1","Estación","V1: Fin",""],["00+31","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["01+10","Señal de maniobra Barón 9","2","Referencia","",""],["01+12","Francia","2","Estación","V2: Fin",""],["01+13","Francia","1","Estación","V1: Inicio",""],["01+15","Francia","2","Estación","V2: Inicio",""],["01+16","Francia","1","Estación","V1: Fin",""],["01+17","Señal cruce nivel Simón Bolívar 02","1","Referencia","V1: Transcripción posterior contradictoria: verificar","VERIFICAR"],["01+21","Cruce peatonal Simón Bolívar","2","Referencia","V2: Fin",""],["01+22","Cruce peatonal Simón Bolívar","2","Referencia","V2: Inicio",""],["01+22","Cruce Simón Bolívar","1","Referencia","V1: Término",""],["01+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["02+03","Señal de cruce a nivel Barón 03","2","Referencia","",""],["02+08","Señal Barón 1","2","Referencia","",""],["02+09","Cruce peatonal Barón","1","Referencia","",""],["02+09","Paso peatonal Barón","2","Referencia","",""],["02+10","Barón","A","Estación","V1: Inicio | V2: Fin",""],["02+13","Barón","A","Estación","V1: Fin | V2: Inicio",""],["02+22","Señal Barón 6","1","Referencia","",""],["02+26","Inicio de pasarela","2","Referencia","V2: Pendiente de confirmar","VERIFICAR"],["02+32","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["03+09","Señal maniobra Barón 6","1","Referencia","V1: PK confirmado",""],["03+11","Pasarela peatonal superior","2","Referencia","V2: Universidad Santa María",""],["03+11","Señal de ingreso","2","Referencia","V2: Tornamesa y patio de maniobras Barón",""],["03+27","Portales","2","Estación","V2: Referencia aproximada de término","VERIFICAR"],["03+27","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["04+01","Portales","1","Estación","V1: Inicio",""],["04+05","Señal cruce nivel Portales","1","Referencia","",""],["04+07","Cruce Portales","A","Referencia","",""],["04+08","Portales","1","Estación","V1: Fin",""],["04+15","Botón de señal de cruce","2","Referencia","",""],["04+20","Pasarela del Colegio Industrial","2","Referencia","",""],["04+28","Cruce Los Mayos","1","Referencia","V1: No peatonal",""],["04+28","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["05+03","Paso superior o curva Los Mayos","1","Referencia","V1: Denominación por confirmar","VERIFICAR"],["05+04","Paso a nivel Los Mayos","2","Referencia","V2: Fin",""],["05+07","Paso a nivel Los Mayos","2","Referencia","V2: Inicio",""],["05+07","Paso Los Mayos","1","Referencia","V1: Término",""],["05+08","Subestación Portales","1","Referencia","",""],["05+14","Carteles","2","Referencia","V2: Referencia dictada: «carteles hasta»",""],["05+33","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["06+03","Recreo","A","Estación","V1: Inicio | V2: Fin; PK corregido",""],["06+03","Señal El Salto 02","1","Referencia","",""],["06+06","Recreo","1","Estación","V1: Fin",""],["06+07","Recreo","2","Estación","V2: Inicio",""],["06+14","Paso superior sin nombre","1","Referencia","V1: Hasta 06+16; ubicación próxima a Miramar",""],["06+14","Señal sin número","2","Referencia","",""],["06+20","Aproximación al túnel","1","Referencia","",""],["06+20","Aproximación de salida del túnel","2","Referencia","V2: Término",""],["06+25","Túnel","2","Referencia","V2: Término",""],["06+26","Túnel","1","Referencia","V1: Inicio",""],["06+34","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["07+23","Miramar","A","Estación","V1: Inicio | V2: Fin",""],["07+27","Miramar","A","Estación","V1: Fin | V2: Inicio",""],["07+46","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["08+18","Viña del Mar","A","Estación","V1: Inicio | V2: Fin",""],["08+21","Viña del Mar","A","Estación","V1: Fin | V2: Inicio",""],["08+29","Señal El Salto 04","1","Referencia","",""],["08+44","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["09+08","Señal El Salto 1","2","Referencia","",""],["09+10","Hospital","A","Estación","V1: Inicio | V2: Fin",""],["09+14","Hospital","A","Estación","V1: Fin | V2: Inicio",""],["09+44","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["10+11","Chorrillos","A","Estación","V1: Inicio | V2: Fin",""],["10+15","Chorrillos","A","Estación","V1: Fin | V2: Inicio",""],["10+43","Túnel","A","Referencia","V1: Final | V2: Inicio",""],["10+43","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["11+05","Señal cruce nivel Salto 02","1","Referencia","",""],["11+07","Aproximación al túnel de Viña","2","Referencia","",""],["11+08","Aproximación del túnel","1","Referencia","V1: Fin",""],["11+12","Cruce","2","Referencia","V2: Sin nombre",""],["11+17","Cruce","2","Referencia","V2: Sin nombre",""],["11+18","El Salto","1","Estación","V1: Inicio",""],["11+19","Inicio del Salto","2","Referencia","V2: Término del tramo indicado",""],["11+21","El Salto","1","Estación","V1: Fin",""],["11+21","Inicio del Salto","2","Referencia","V2: Inicio del tramo indicado",""],["11+21","Señal maniobra El Salto 02","1","Referencia","",""],["11+23","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["12+05","Señal de maniobra El Salto 03","2","Referencia","",""],["12+15","Señal maniobra El Salto 08","1","Referencia","",""],["12+20","Pasarela El Salto","1","Referencia","V1: En subestación",""],["12+20","Subestación eléctrica El Salto","1","Referencia","",""],["12+22","Señal de maniobra El Salto 7","2","Referencia","",""],["12+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["13+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["14+15","Señal El Salto 3","2","Referencia","V2: PK pendiente de confirmar","PK APROXIMADO"],["14+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["15+02","Puente Las Cucharas","2","Referencia","",""],["15+20","Cruce en el cerro","2","Referencia","",""],["15+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["16+07","Latona","2","Referencia","V2: Denominación por confirmar","VERIFICAR"],["16+22","Salida del puente","2","Referencia","",""],["16+33","Túnel","2","Referencia","",""],["16+34","Puente","2","Referencia","",""],["16+37","Tercera cámara ESVAL","2","Referencia","",""],["16+39","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["17+08","Segunda cámara ESVAL","2","Referencia","",""],["17+12","Primera cámara ESVAL","2","Referencia","",""],["17+26","Chun de la Muerte","2","Referencia","V2: Denominación por confirmar","VERIFICAR"],["17+29","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["18+05","Colegio Aconcagua","1","Referencia","V1: Referencia de término del tramo sin registro",""],["18+08","Señal El Salto 10","1","Referencia","",""],["18+09","Paso superior Los Carrera / Troncal","1","Referencia","",""],["18+10","Paso a nivel Los Carreras","2","Referencia","V2: Nombre alternativo por verificar: El Troncal","VERIFICAR"],["18+15","Zona de cambios Valencia","1","Referencia","",""],["18+16","Cambio de Valencia","2","Referencia","V2: Fin",""],["18+17","Cambio de Valencia","2","Referencia","V2: Inicio",""],["18+23","Señal El Salto 07","2","Referencia","",""],["18+30","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["19+01","Valencia","A","Estación","V1: Inicio | V2: Fin; inicio pendiente","VERIFICAR"],["19+04","Valencia","1","Estación","V1: Fin",""],["19+26","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["20+24","Pasarela peatonal Quilpué","1","Referencia","",""],["20+25","Pasarela metálica peatonal","2","Referencia","V2: Después de Quilpué",""],["20+27","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["21+06","Señal maniobra El Belloto 02","1","Referencia","",""],["21+12","Señal de maniobra Belloto 3","2","Referencia","",""],["21+14","Quilpué","A","Estación","V1: Inicio | V2: Fin",""],["21+17","Quilpué","A","Estación","V1: Fin | V2: Inicio",""],["21+17","Señal maniobra El Belloto 06","1","Referencia","",""],["21+26","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["22+02","Señal maniobra El Belloto 12","1","Referencia","",""],["22+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["23+07","El Sol","A","Estación","V1: Inicio | V2: Fin corregido",""],["23+09","El Sol","A","Estación","V1: Fin | V2: Inicio | V2: Inicio corregido",""],["23+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["24+04","Cruce bajo nivel Baden Powen","1","Referencia","V1: Nombre dictado, verificar","VERIFICAR"],["24+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["25+04","Señal maniobra El Belloto 18","1","Referencia","",""],["25+09","Señal maniobra El Belloto 11","2","Referencia","",""],["25+10","El Belloto","A","Estación","V1: Inicio | V2: Fin",""],["25+12","El Belloto","1","Estación","V1: Fin",""],["25+13","El Belloto","2","Estación","V2: Inicio",""],["25+13","Señal maniobra El Belloto 22","1","Referencia","",""],["25+14","Cruce a nivel Gómez Carreño","1","Referencia","",""],["25+21","Señal maniobra El Belloto 15","2","Referencia","",""],["25+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["26+05","Paso peatonal inferior Las Américas","1","Referencia","",""],["26+09","Las Américas","A","Estación","V1: Inicio | V2: Fin",""],["26+11","Las Américas","1","Estación","V1: Fin",""],["26+12","Las Américas","2","Estación","V2: Inicio",""],["26+18","Cruce Unimarc","1","Referencia","",""],["26+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["27+01","Señal El Belloto 01","2","Referencia","",""],["27+01","Señal El Belloto 02","1","Referencia","",""],["27+14","La Concepción","2","Estación","V2: Fin",""],["27+15","La Concepción","1","Estación","V1: Estación; inicio inferido de dictado","VERIFICAR"],["27+17","La Concepción","A","Estación","V1: Fin | V2: Inicio",""],["27+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["28+08","Municipalidad Villa Alemana","1","Referencia","",""],["28+12","Villa Alemana","A","Estación","V1: Inicio | V2: Fin",""],["28+14","Villa Alemana","A","Estación","V1: Fin | V2: Inicio",""],["28+15","Señal maniobra El Belloto 28","1","Referencia","",""],["28+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["29+06","Sargento Aldea","A","Estación","V1: Inicio | V2: Fin",""],["29+06","Señal maniobra El Belloto 19","2","Referencia","",""],["29+09","Sargento Aldea","A","Estación","V1: Fin | V2: Inicio",""],["29+11","Señal maniobra El Belloto 23","2","Referencia","",""],["29+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["30+01","Señal maniobra El Belloto 32","1","Referencia","",""],["30+03","Señal maniobra El Belloto 29","2","Referencia","",""],["30+12","Peñablanca","2","Estación","V2: Fin",""],["30+13","Peñablanca","1","Estación","V1: Inicio",""],["30+15","Peñablanca","A","Estación","V1: Fin | V2: Inicio",""],["30+21","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["31+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["32+17","Señal El Belloto 03","2","Referencia","",""],["32+18","Señal El Belloto 04","1","Referencia","",""],["32+21","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["33+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["34+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["35+15","Señal El Belloto 05","2","Referencia","",""],["35+15","Señal Limache 02","1","Referencia","",""],["35+18","Antena","2","Referencia","",""],["35+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["36+18","Ingreso curva Querónque","1","Referencia","",""],["36+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["37+06","Choque Querónque","A","Referencia","V2: Mencionado sin confirmación en nuevo recorrido",""],["37+18","Salida curva Querónque","1","Referencia","",""],["37+23","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["38+07","Puente Chico","1","Referencia","",""],["38+08","Puente Chico","2","Referencia","",""],["38+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["39+03","Señal Limache 04","1","Referencia","",""],["39+10","Paso superior autopista","1","Referencia","",""],["39+14","Puente Amarillo","A","Referencia","V1: Inicio | V2: Término",""],["39+16","Cruce autopista","2","Referencia","V2: Dictado ambiguo, revisar","VERIFICAR"],["39+16","Puente Amarillo","A","Referencia","V1: Fin | V2: Inicio",""],["39+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["40+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["41+11","Señal cruce Pito","1","Referencia","",""],["41+17","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["42+01","Cruce Los Aromos","2","Referencia","",""],["42+01","Cruce peatonal Los Aromos","1","Referencia","",""],["42+08","Cruce Pito","2","Referencia","",""],["42+21","Zona cambios Limache","1","Referencia","V1: Dictado fuera de secuencia","VERIFICAR"],["42+44","Señal maniobra Limache 03","2","Referencia","",""],["42+45","Aproximación estación Limache","1","Referencia","",""],["42+47","Limache","A","Estación","V1: Inicio | V2: Término",""],["42+50","Limache","A","Estación","V1: Fin | V2: Inicio de recorrido",""],["42+50","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["43+13","Señal maniobra Limache 02","1","Referencia","V1: PK fuera de secuencia; verificar","FUERA DEL RECORRIDO"]];
+const PK_CORRIDOR_REFERENCES=[["00+00","Puerto","2","Estación","V2: Fin",""],["00+03","Puerto","2","Estación","V2: Inicio",""],["00+05","Aproximación a Puerto","2","Referencia","",""],["00+05","Señal maniobra Barón 1","1","Referencia","V1: Cambio de vía 2 a vía 1",""],["00+11","Cambios Puerto","2","Referencia","V2: Inicio",""],["00+19","Zona de cambio","1","Referencia","V1: Término confirmado; inicio no precisado","VERIFICAR"],["00+20","Señal de maniobra Barón 03","2","Referencia","",""],["00+26","Bellavista","A","Estación","V1: Inicio | V2: Fin",""],["00+29","Bellavista","2","Estación","V2: Inicio",""],["00+30","Bellavista","1","Estación","V1: Fin",""],["00+31","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["01+10","Señal de maniobra Barón 9","2","Referencia","",""],["01+12","Francia","2","Estación","V2: Fin",""],["01+13","Francia","1","Estación","V1: Inicio",""],["01+15","Francia","2","Estación","V2: Inicio",""],["01+16","Francia","1","Estación","V1: Fin",""],["01+17","Señal cruce nivel Simón Bolívar 02","1","Referencia","V1: Transcripción posterior contradictoria: verificar","VERIFICAR"],["01+21","Cruce peatonal Simón Bolívar","2","Referencia","V2: Fin",""],["01+22","Cruce peatonal Simón Bolívar","2","Referencia","V2: Inicio",""],["01+22","Cruce Simón Bolívar","1","Referencia","V1: Término",""],["01+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["02+03","Señal de cruce a nivel Barón 03","2","Referencia","",""],["02+08","Señal Barón 1","2","Referencia","",""],["02+09","Cruce peatonal Barón","1","Referencia","",""],["02+09","Paso peatonal Barón","2","Referencia","",""],["02+10","Barón","A","Estación","V1: Inicio | V2: Fin",""],["02+13","Barón","A","Estación","V1: Fin | V2: Inicio",""],["02+22","Señal Barón 6","1","Referencia","",""],["02+26","Inicio de pasarela","2","Referencia","V2: Pendiente de confirmar","VERIFICAR"],["02+32","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["03+09","Señal maniobra Barón 6","1","Referencia","V1: PK confirmado",""],["03+11","Pasarela peatonal superior","2","Referencia","V2: Universidad Santa María",""],["03+11","Señal de ingreso","2","Referencia","V2: Tornamesa y patio de maniobras Barón",""],["03+27","Portales","2","Estación","V2: Referencia aproximada de término","VERIFICAR"],["03+27","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["04+01","Portales","1","Estación","V1: Inicio",""],["04+05","Señal cruce nivel Portales","1","Referencia","",""],["04+07","Cruce Portales","A","Referencia","",""],["04+08","Portales","1","Estación","V1: Fin",""],["04+15","Botón de señal de cruce","2","Referencia","",""],["04+20","Pasarela del Colegio Industrial","2","Referencia","",""],["04+28","Cruce Los Mayos","1","Referencia","V1: No peatonal",""],["04+28","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["05+03","Paso superior o curva Los Mayos","1","Referencia","V1: Denominación por confirmar","VERIFICAR"],["05+04","Paso a nivel Los Mayos","2","Referencia","V2: Fin",""],["05+07","Paso a nivel Los Mayos","2","Referencia","V2: Inicio",""],["05+07","Paso Los Mayos","1","Referencia","V1: Término",""],["05+08","Subestación Portales","1","Referencia","",""],["05+14","Carteles","2","Referencia","V2: Referencia dictada: «carteles hasta»",""],["05+33","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["06+03","Recreo","A","Estación","V1: Inicio | V2: Fin; PK corregido",""],["06+03","Señal El Salto 02","1","Referencia","",""],["06+06","Recreo","1","Estación","V1: Fin",""],["06+07","Recreo","2","Estación","V2: Inicio",""],["06+14","Paso superior sin nombre","1","Referencia","V1: Hasta 06+16; ubicación próxima a Miramar",""],["06+14","Señal Barón 03","2","Referencia","V2: nombre SB 03 confirmado por usuario; PK 06/14 aproximado, verificar ubicación exacta","VERIFICAR"],["06+20","Aproximación al túnel","1","Referencia","",""],["06+20","Aproximación de salida del túnel","2","Referencia","V2: Término",""],["06+25","Túnel","2","Referencia","V2: Término",""],["06+26","Túnel","1","Referencia","V1: Inicio",""],["06+34","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["07+23","Miramar","A","Estación","V1: Inicio | V2: Fin",""],["07+27","Miramar","A","Estación","V1: Fin | V2: Inicio",""],["07+46","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["08+18","Viña del Mar","A","Estación","V1: Inicio | V2: Fin",""],["08+21","Viña del Mar","A","Estación","V1: Fin | V2: Inicio",""],["08+29","Señal El Salto 04","1","Referencia","",""],["08+44","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["09+08","Señal El Salto 1","2","Referencia","",""],["09+10","Hospital","A","Estación","V1: Inicio | V2: Fin",""],["09+14","Hospital","A","Estación","V1: Fin | V2: Inicio",""],["09+44","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["10+11","Chorrillos","A","Estación","V1: Inicio | V2: Fin",""],["10+15","Chorrillos","A","Estación","V1: Fin | V2: Inicio",""],["10+43","Túnel","A","Referencia","V1: Final | V2: Inicio",""],["10+43","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["11+05","Señal cruce nivel Salto 02","1","Referencia","",""],["11+07","Aproximación al túnel de Viña","2","Referencia","",""],["11+08","Aproximación del túnel","1","Referencia","V1: Fin",""],["11+12","Cruce","2","Referencia","V2: Sin nombre",""],["11+17","Cruce","2","Referencia","V2: Sin nombre",""],["11+18","El Salto","1","Estación","V1: Inicio",""],["11+19","Inicio del Salto","2","Referencia","V2: Término del tramo indicado",""],["11+21","El Salto","1","Estación","V1: Fin",""],["11+21","Inicio del Salto","2","Referencia","V2: Inicio del tramo indicado",""],["11+21","Señal maniobra El Salto 02","1","Referencia","",""],["11+23","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["12+05","Señal de maniobra El Salto 03","2","Referencia","",""],["12+15","Señal maniobra El Salto 08","1","Referencia","",""],["12+20","Pasarela El Salto","1","Referencia","V1: En subestación",""],["12+20","Subestación eléctrica El Salto","1","Referencia","",""],["12+22","Señal de maniobra El Salto 7","2","Referencia","",""],["12+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["13+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["14+15","Señal El Salto 3","2","Referencia","V2: PK pendiente de confirmar","PK APROXIMADO"],["14+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["15+02","Puente Las Cucharas","2","Referencia","",""],["15+20","Cruce en el cerro","2","Referencia","",""],["15+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["16+07","Latona","2","Referencia","V2: Denominación por confirmar","VERIFICAR"],["16+22","Salida del puente","2","Referencia","",""],["16+33","Túnel","2","Referencia","",""],["16+34","Puente","2","Referencia","",""],["16+37","Tercera cámara ESVAL","2","Referencia","",""],["16+39","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["17+08","Segunda cámara ESVAL","2","Referencia","",""],["17+12","Primera cámara ESVAL","2","Referencia","",""],["17+26","Chun de la Muerte","2","Referencia","V2: Denominación por confirmar","VERIFICAR"],["17+29","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["18+05","Colegio Aconcagua","1","Referencia","V1: Referencia de término del tramo sin registro",""],["18+08","Señal El Salto 10","1","Referencia","",""],["18+09","Paso superior Los Carrera / Troncal","1","Referencia","",""],["18+10","Paso a nivel Los Carreras","2","Referencia","V2: Nombre alternativo por verificar: El Troncal","VERIFICAR"],["18+15","Zona de cambios Valencia","1","Referencia","",""],["18+16","Cambio de Valencia","2","Referencia","V2: Fin",""],["18+17","Cambio de Valencia","2","Referencia","V2: Inicio",""],["18+23","Señal El Salto 07","2","Referencia","",""],["18+30","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["19+01","Valencia","A","Estación","V1: Inicio | V2: Fin; inicio pendiente","VERIFICAR"],["19+04","Valencia","1","Estación","V1: Fin",""],["19+26","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["20+24","Pasarela peatonal Quilpué","1","Referencia","",""],["20+25","Pasarela metálica peatonal","2","Referencia","V2: Después de Quilpué",""],["20+27","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["21+06","Señal maniobra El Belloto 02","1","Referencia","",""],["21+12","Señal de maniobra Belloto 3","2","Referencia","",""],["21+14","Quilpué","A","Estación","V1: Inicio | V2: Fin",""],["21+17","Quilpué","A","Estación","V1: Fin | V2: Inicio",""],["21+17","Señal maniobra El Belloto 06","1","Referencia","",""],["21+26","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["22+02","Señal maniobra El Belloto 12","1","Referencia","",""],["22+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["23+07","El Sol","A","Estación","V1: Inicio | V2: Fin corregido",""],["23+09","El Sol","A","Estación","V1: Fin | V2: Inicio | V2: Inicio corregido",""],["23+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["24+04","Cruce bajo nivel Baden Powen","1","Referencia","V1: Nombre dictado, verificar","VERIFICAR"],["24+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["25+04","Señal maniobra El Belloto 18","1","Referencia","",""],["25+09","Señal maniobra El Belloto 11","2","Referencia","",""],["25+10","El Belloto","A","Estación","V1: Inicio | V2: Fin",""],["25+12","El Belloto","1","Estación","V1: Fin",""],["25+13","El Belloto","2","Estación","V2: Inicio",""],["25+13","Señal maniobra El Belloto 22","1","Referencia","",""],["25+14","Cruce a nivel Gómez Carreño","1","Referencia","",""],["25+21","Señal maniobra El Belloto 15","2","Referencia","",""],["25+25","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["26+05","Paso peatonal inferior Las Américas","1","Referencia","",""],["26+09","Las Américas","A","Estación","V1: Inicio | V2: Fin",""],["26+11","Las Américas","1","Estación","V1: Fin",""],["26+12","Las Américas","2","Estación","V2: Inicio",""],["26+18","Cruce Unimarc","1","Referencia","",""],["26+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["27+01","Señal El Belloto 01","2","Referencia","",""],["27+01","Señal El Belloto 02","1","Referencia","",""],["27+14","La Concepción","2","Estación","V2: Fin",""],["27+15","La Concepción","1","Estación","V1: Estación; inicio inferido de dictado","VERIFICAR"],["27+17","La Concepción","A","Estación","V1: Fin | V2: Inicio",""],["27+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["28+08","Municipalidad Villa Alemana","1","Referencia","",""],["28+12","Villa Alemana","A","Estación","V1: Inicio | V2: Fin",""],["28+14","Villa Alemana","A","Estación","V1: Fin | V2: Inicio",""],["28+15","Señal maniobra El Belloto 28","1","Referencia","",""],["28+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["29+06","Sargento Aldea","A","Estación","V1: Inicio | V2: Fin",""],["29+06","Señal maniobra El Belloto 19","2","Referencia","",""],["29+09","Sargento Aldea","A","Estación","V1: Fin | V2: Inicio",""],["29+11","Señal maniobra El Belloto 23","2","Referencia","",""],["29+19","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["30+01","Señal maniobra El Belloto 32","1","Referencia","",""],["30+03","Señal maniobra El Belloto 29","2","Referencia","",""],["30+12","Peñablanca","2","Estación","V2: Fin",""],["30+13","Peñablanca","1","Estación","V1: Inicio",""],["30+15","Peñablanca","A","Estación","V1: Fin | V2: Inicio",""],["30+21","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["31+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["32+17","Señal El Belloto 03","2","Referencia","",""],["32+18","Señal El Belloto 04","1","Referencia","",""],["32+21","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["33+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["34+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["35+15","Señal El Belloto 05","2","Referencia","",""],["35+15","Señal Limache 02","1","Referencia","",""],["35+18","Antena","2","Referencia","",""],["35+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["36+18","Ingreso curva Querónque","1","Referencia","",""],["36+24","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["37+06","Choque Querónque","A","Referencia","V2: Mencionado sin confirmación en nuevo recorrido",""],["37+18","Salida curva Querónque","1","Referencia","",""],["37+23","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["38+07","Puente Chico","1","Referencia","",""],["38+08","Puente Chico","2","Referencia","",""],["38+20","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["39+03","Señal Limache 04","1","Referencia","",""],["39+10","Paso superior autopista","1","Referencia","",""],["39+14","Puente Amarillo","A","Referencia","V1: Inicio | V2: Término",""],["39+16","Cruce autopista","2","Referencia","V2: Dictado ambiguo, revisar","VERIFICAR"],["39+16","Puente Amarillo","A","Referencia","V1: Fin | V2: Inicio",""],["39+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["40+18","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["41+11","Señal cruce Pito","1","Referencia","",""],["41+17","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["42+01","Cruce Los Aromos","2","Referencia","",""],["42+01","Cruce peatonal Los Aromos","1","Referencia","",""],["42+08","Cruce Pito","2","Referencia","",""],["42+21","Zona cambios Limache","1","Referencia","V1: Dictado fuera de secuencia","VERIFICAR"],["42+44","Señal maniobra Limache 03","2","Referencia","",""],["42+45","Aproximación estación Limache","1","Referencia","",""],["42+47","Limache","A","Estación","V1: Inicio | V2: Término",""],["42+50","Limache","A","Estación","V1: Fin | V2: Inicio de recorrido",""],["42+50","Poste de referencia del kilómetro","2","Poste registrado","Registro de postes levantado en Vía 2",""],["43+13","Señal maniobra Limache 02","1","Referencia","V1: PK fuera de secuencia; verificar","FUERA DEL RECORRIDO"]];
 const PK_STATION_RANGES=[["Puerto","00+00","00+03",null,null,"00+00","00+03","Solo una vía documentada"],["Bellavista","00+26","00+30","00+26","00+30","00+26","00+29","Diferencia entre vías"],["Francia","01+12","01+16","01+13","01+16","01+12","01+15","Diferencia entre vías"],["Barón","02+10","02+13","02+10","02+13","02+10","02+13","Coincidente"],["Portales","03+27","04+08","04+01","04+08","03+27","03+27","Límite parcial; Revisar anotación; Diferencia entre vías"],["Recreo","06+03","06+07","06+03","06+06","06+03","06+07","Diferencia entre vías"],["Miramar","07+23","07+27","07+23","07+27","07+23","07+27","Coincidente"],["Viña del Mar","08+18","08+21","08+18","08+21","08+18","08+21","Coincidente"],["Hospital","09+10","09+14","09+10","09+14","09+10","09+14","Coincidente"],["Chorrillos","10+11","10+15","10+11","10+15","10+11","10+15","Coincidente"],["El Salto","11+18","11+21","11+18","11+21",null,null,"Solo una vía documentada"],["Valencia","19+01","19+04","19+01","19+04","19+01","19+01","Límite parcial; Revisar anotación; Diferencia entre vías"],["Quilpué","21+14","21+17","21+14","21+17","21+14","21+17","Coincidente"],["El Sol","23+07","23+09","23+07","23+09","23+07","23+09","Coincidente"],["El Belloto","25+10","25+13","25+10","25+12","25+10","25+13","Diferencia entre vías"],["Las Américas","26+09","26+12","26+09","26+11","26+09","26+12","Diferencia entre vías"],["La Concepción","27+14","27+17","27+15","27+17","27+14","27+17","Revisar anotación; Diferencia entre vías"],["Villa Alemana","28+12","28+14","28+12","28+14","28+12","28+14","Coincidente"],["Sargento Aldea","29+06","29+09","29+06","29+09","29+06","29+09","Coincidente"],["Peñablanca","30+12","30+15","30+13","30+15","30+12","30+15","Diferencia entre vías"],["Limache","42+47","42+50","42+47","42+50","42+47","42+50","Coincidente"]];
 const PK_OBSERVED_POSTS={"0":31,"1":24,"2":32,"3":27,"4":28,"5":33,"6":34,"7":46,"8":44,"9":44,"10":43,"11":23,"12":25,"13":18,"14":19,"15":25,"16":39,"17":29,"18":30,"19":26,"20":27,"21":26,"22":24,"23":19,"24":19,"25":25,"26":18,"27":20,"28":20,"29":19,"30":21,"31":20,"32":21,"33":20,"34":20,"35":20,"36":24,"37":23,"38":20,"39":18,"40":18,"41":17,"42":50};
 // V7.44: mismos puntos PK usados en pantalla y en disparadores de avisos.
@@ -3501,7 +3543,7 @@ function scheduleArrivalVoice(station,at){
   if(!voiceSettings)loadVoiceSettings();if(voiceSettings.announceStations){speakVoice(`Estación ${station}.`);navInfoMessage(`Estación: ${station}.`,'🚉');}if(voiceSettings.remindDoors){speakVoice('Recuerda abrir puertas.');navInfoMessage('Recuerda abrir puertas.','🚪');}
 }
 
-// V7.84: Fusion GPS + tiempo Trenos + IMU, fuera del detector fisico V7.35.
+// V7.85: Fusion GPS + tiempo Trenos + IMU, fuera del detector fisico V7.35.
 // La duración base utiliza los tiempos Trenos aportados por el usuario (referenciales).
 // Se sustituyen por medianas de viajes confirmados en el mismo sentido/vía.
 // Tiempos APROXIMADOS aportados por el usuario para Puerto → Limache.
@@ -3654,7 +3696,7 @@ function navResetTrip(){
  navUi.notice.classList.remove('show');
  imuLiveEl.classList.remove('table-open');navUi.tableToggle.textContent='VER ESTACIONES ▾';navUi.tableToggle.setAttribute('aria-expanded','false');
 }
-// V7.84 — Navegación inercial/temporal asistida por Trenos. El GPS es la autoridad.
+// V7.85 — Navegación inercial/temporal asistida por Trenos. El GPS es la autoridad.
 // Los sensores detectan movimiento y detención; NO se integra aceleración cruda como distancia
 // porque un teléfono móvil acumula deriva rápidamente sin orientación calibrada.
 const NAV_DR_MAX_ALERT_ERROR_M=130;
@@ -3918,13 +3960,13 @@ function navDrawRails(position,trip){
 }
 
 
-// V7.84 · Solo señales convencionales y de maniobra según el catálogo ya incluido.
+// V7.85 · Solo señales convencionales y de maniobra según el catálogo ya incluido.
 // Las dos referencias marcadas PK APROXIMADO / FUERA DEL RECORRIDO se mantienen
 // en el catálogo de origen pero no se colocan automáticamente en pantalla.
 function navSignalAbbreviation(name){
  const raw=String(name||'').trim();
  if(!/^Señal\b/i.test(raw)||/cruce|pito|ingreso|salida|patio|bot[oó]n/i.test(raw))return null;
- if(/^Señal sin número$/i.test(raw))return 'SSN';
+ // No se representan señales sin identificación confirmada.
  const maneuver=/^Señal\s+(?:de\s+)?maniobra\b/i.test(raw);
  const tail=raw.replace(/^Señal\s+(?:de\s+)?maniobra\s+/i,'').replace(/^Señal\s+/i,'').trim();
  const m=tail.match(/^(El Belloto|Belloto|El Salto|Barón|Limache)\s+(\d{1,2})$/i);
@@ -4145,12 +4187,13 @@ function navWorldLayout(entries,position,now){
  }
 }
 
-// Semáforo mini exclusivamente ilustrativo. La luz roja inferior es fija.
-// La aplicación no consulta aspectos reales ni representa autoridad de vía.
+// Semáforo mini exclusivamente ilustrativo: 3 lentes de color apagados.
+// Verde arriba, amarillo al centro, rojo abajo; nunca muestra el aspecto real.
 function navRailSignalIcon(){
  const shell=document.createElement('span');shell.className='navRailRefIcon';
- for(let i=0;i<3;i++){
-   const bulb=document.createElement('span');bulb.className='navRailBulb'+(i===2?' red':'');
+ for(const color of ['green','amber','red']){
+   const bulb=document.createElement('span');
+   bulb.className='navRailBulb '+color;
    shell.append(bulb);
  }
  return shell;
@@ -4284,7 +4327,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.84: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.85: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -4294,6 +4337,78 @@ const navMiniRoute={
   you:document.getElementById('navStripYou'),
   segmentKey:null,signature:null,markers:[],progress:null
 };
+
+// V7.85: distribución del esquema vertical sin mover sus PK de referencia.
+// Cada puntero conserva el punto exacto sobre la línea. Se separan únicamente
+// los pictogramas; en tramos muy densos se usan dos columnas angostas.
+function navMiniPackedPositions(items,height,gap){
+ if(!items.length)return;
+ const min=31,max=Math.max(min+1,height-31);
+ const sep=items.length<2?0:Math.min(gap,(max-min)/(items.length-1));
+ // Desplazamiento mínimo de vecinos, estable: no depende de la posición del tren.
+ items[0].visualY=Math.max(min,Math.min(max,items[0].anchorY));
+ for(let i=1;i<items.length;i++){
+   const target=Math.max(min,Math.min(max,items[i].anchorY));
+   items[i].visualY=Math.max(target,items[i-1].visualY+sep);
+ }
+ if(items.at(-1).visualY>max){
+   const excess=items.at(-1).visualY-max;
+   for(const item of items)item.visualY-=excess;
+ }
+ if(items[0].visualY<min){
+   const need=min-items[0].visualY;
+   for(const item of items)item.visualY+=need;
+ }
+ // Corrección inversa: mantiene libre el extremo superior y respeta el orden.
+ for(let i=items.length-2;i>=0;i--){
+   items[i].visualY=Math.min(items[i].visualY,items[i+1].visualY-sep);
+ }
+ for(let i=1;i<items.length;i++){
+   items[i].visualY=Math.max(items[i].visualY,items[i-1].visualY+sep);
+ }
+}
+function navMiniArrangeMarkers(){
+ const ui=navMiniRoute;
+ if(!ui.root||ui.root.hidden||!ui.dots)return;
+ const height=ui.dots.clientHeight;
+ if(!height||!ui.markers.length)return;
+ ui.layoutHeight=height;
+ const nodes=ui.markers.map((m,i)=>({
+   ...m,index:i,anchorY:Math.max(0,Math.min(height,m.anchorP*height))
+ })).sort((a,b)=>a.anchorY-b.anchorY ||
+   ({prevention:0,notice:1,signal:2}[a.kind]-{prevention:0,notice:1,signal:2}[b.kind]) || a.index-b.index);
+ const minSpace=31;
+ const twoColumns=nodes.length>Math.floor((height-62)/minSpace)+1;
+ const lanes=twoColumns?[[],[]]:[[]];
+ nodes.forEach((item,i)=>lanes[twoColumns?i%2:0].push(item));
+ for(const lane of lanes)navMiniPackedPositions(lane,height,minSpace);
+ // Líneas finas por debajo de todos los pictogramas.
+ const ns='http://www.w3.org/2000/svg';
+ let svg=ui.dots.querySelector('.navStripLeaders');
+ if(!svg){svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
+   svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);}
+ svg.setAttribute('viewBox',`0 0 138 ${height}`);
+ svg.replaceChildren();
+ for(const [column,lane] of lanes.entries()){
+   const left=twoColumns?(column===0?25:81):25;
+   for(const item of lane){
+     const yAnchor=+item.anchorY.toFixed(1), yIcon=+item.visualY.toFixed(1);
+     item.el.style.left=left+'px';
+     item.el.style.top=yIcon+'px';
+     const cls=item.kind==='prevention'?'prevention':item.kind==='signal'?'rail-signal':'notice';
+     const line=document.createElementNS(ns,'path');
+     line.setAttribute('class','navStripLead-'+cls);
+     line.setAttribute('d',`M0 ${yAnchor} L9 ${yAnchor} L${left-6} ${yIcon} L${left-2} ${yIcon}`);
+     svg.append(line);
+     const anchor=document.createElementNS(ns,'circle');
+     anchor.setAttribute('class','navStripAnchor-'+cls);
+     anchor.setAttribute('cx','0');anchor.setAttribute('cy',String(yAnchor));
+     anchor.setAttribute('r','2.1');svg.append(anchor);
+   }
+ }
+}
+addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
+
 function navMiniRouteRender(trip,position,from,to){
  const ui=navMiniRoute;
  if(!ui.root)return;
@@ -4360,14 +4475,12 @@ function navMiniRouteRender(trip,position,from,to){
      entries.push({kind:'notice',alert:{id:'BELLOTO_CUT'},entry:.88,exit:.88,text:'!',title:'Corte doble · Belloto'});
    }
    entries.sort((a,b)=>a.entry-b.entry||String(a.alert?.id||'').localeCompare(String(b.alert?.id||'')));
-   const placed=[];
    for(const e of entries){
      const marker=document.createElement('span');
      marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
      const trueP=1-e.entry;
-     const neighbors=placed.filter(p=>Math.abs(p-trueP)<.07).length;
-     const xOffset=(neighbors%4)*25;
-     marker.style.left=((e.kind==='signal'?18:1)+xOffset)+'px';
+     // En V7.85 la altura real del PK queda en la línea; el pictograma se acomoda aparte.
+     marker.style.left='25px';
      marker.style.top=(trueP*100).toFixed(2)+'%';
      marker.title=e.title;
      marker.setAttribute('aria-label',e.title);
@@ -4398,10 +4511,13 @@ function navMiniRouteRender(trip,position,from,to){
        code.textContent=e.text;marker.append(code);
      }
      ui.dots.append(marker);
-     ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind});
-     placed.push(trueP);
+     ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind,anchorP:trueP});
    }
+   ui.layoutHeight=null;
+   navMiniArrangeMarkers();
  }
+ // La longitud de la línea cambia si gira el teléfono o varía el alto del visor.
+ if(ui.layoutHeight!==ui.dots.clientHeight&&ui.markers.length)navMiniArrangeMarkers();
  const estimatedUnsafe=position.mode==='EST.'&&position.uncertaintyM>NAV_DR_MAX_VISUAL_ERROR_M;
  const raw=!estimatedUnsafe&&Number.isFinite(position.chainage)?Math.max(0,Math.min(1,(position.chainage-start)/(end-start))):
    Number.isFinite(position.fraction)?Math.max(0,Math.min(1,position.fraction)):null;
@@ -4424,7 +4540,7 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
-/* V7.84: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+/* V7.85: los relojes auxiliares son representaciones de eventos IMU ya registrados.
    No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
 function navSmallTimers(trip,now){
  const state=trip?.state||'';
@@ -6956,7 +7072,7 @@ document.addEventListener('visibilitychange',()=>{
   screenHiddenAt=null;
 });
 
-// V7.84: Protección contra el cierre accidental mientras se utiliza el registro.
+// V7.85: Protección contra el cierre accidental mientras se utiliza el registro.
 // Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
 // de beforeunload cuando el navegador permite mostrarlo.
 let navExitAllowed=false;
@@ -7210,7 +7326,7 @@ pdfBulletinRefreshStatus();
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 
 
-// V7.84 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
+// V7.85 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
 // Se reutiliza voiceSettings.alerts: boletines, avisos manuales y dictados
 // comparten renderización, línea vertical y anuncios sonoros durante el trayecto.
 const dictationUi={
@@ -7231,7 +7347,7 @@ const dictationUi={
  toastText:document.getElementById('dictationSavedText')
 };
 const dictationSession={recognizer:null,listening:false,recognized:false,error:false,committed:false,ending:false,finalText:'',finalAlternatives:[],interimText:'',endTimer:null,hardTimer:null,toastTimer:null,lastSavedId:null,reviewed:false};
-// V7.84 — Interpretación flexible de dictados ferroviarios.
+// V7.85 — Interpretación flexible de dictados ferroviarios.
 // El reconocimiento de voz depende de Chrome; esta capa no necesita APIs externas.
 // No se inventan postes, velocidades ni límites de una prevención incompleta.
 const dictationUnits={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
