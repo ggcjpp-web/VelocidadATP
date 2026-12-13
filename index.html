@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.93 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.94 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1116,6 +1116,23 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #imuReportContent .reportTable td{vertical-align:top}
 @media(max-width:350px){#navTrack .navSpeedReading{gap:3px}#navCard .navTitle{font-size:10px}#navArrival{font-size:11px}#navTda{font-size:11px} .navTimerHeading{gap:4px}}
 
+
+/* V7.94 — Punteros continuos, sin escalado ni desplazamiento independiente. */
+#navSegmentStrip .navStripLine{width:3px!important}
+#navSegmentStrip .navStripMarker,
+#navSegmentStrip .navStripMarker.prevention,
+#navSegmentStrip .navStripMarker.rail-signal,
+#navSegmentStrip .navStripMarker.notice,
+#navSegmentStrip .navStripYou{left:50%!important;transform:translate(-50%,-50%)!important}
+#navSegmentStrip .navStripMiniLabel{left:20px!important;transform:translateY(-50%)!important;--strip-leader-color:#8ea8ae}
+#navSegmentStrip .navStripMiniLabel::before{
+ content:'';position:absolute;display:block;top:50%;right:100%;width:18.5px;height:1px;
+ transform:translateY(-50%);background:var(--strip-leader-color);pointer-events:none;
+}
+#navSegmentStrip .navStripMiniLabel.prevention{--strip-leader-color:#ffd53a}
+#navSegmentStrip .navStripMiniLabel.notice{--strip-leader-color:#8dd9df}
+#navSegmentStrip .navStripLeaders{display:none!important}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1139,7 +1156,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.91</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.94</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
@@ -4539,42 +4556,21 @@ const navMiniRoute={
   segmentKey:null,signature:null,markers:[],progress:null
 };
 
-// V7.86: distribución del esquema vertical sin mover sus PK de referencia.
-// Cada puntero conserva el punto exacto sobre la línea. Se separan únicamente
-// los pictogramas; en tramos muy densos se usan dos columnas angostas.
+// V7.94: cada marcador y su etiqueta comparten exactamente la misma altura.
+// El puntero pertenece a la etiqueta (CSS); no utiliza un SVG escalado.
 function navMiniArrangeMarkers(){
  const ui=navMiniRoute;
  if(!ui.root||ui.root.hidden||!ui.dots)return;
  const height=ui.dots.clientHeight;
  if(height<40||!ui.markers.length)return;
  ui.layoutHeight=height;
- // V7.89: los microíconos NO se mueven de su PK; solo los textos se distribuyen.
- const entries=ui.markers.map((m,i)=>({m,index:i,anchor:Math.max(0,Math.min(height,m.anchorP*height))}))
-   .sort((a,b)=>a.anchor-b.anchor||a.index-b.index);
- // V7.93: mantener tanto ícono como texto anclados en su PK real.
- // Se privilegia paralelismo y limpieza visual aunque haya solapamientos.
- const y=entries.map(e=>e.anchor);
- const ns='http://www.w3.org/2000/svg';
- let svg=ui.dots.querySelector('.navStripLeaders');
- if(!svg){
-   svg=document.createElementNS(ns,'svg');svg.setAttribute('class','navStripLeaders');
-   svg.setAttribute('aria-hidden','true');ui.dots.prepend(svg);
- }
- svg.setAttribute('viewBox',`0 0 110 ${height}`);
- svg.replaceChildren();
- for(let i=0;i<entries.length;i++){
-   const {m,anchor}=entries[i],labelY=y[i];
-   // El centro del microícono coincide exactamente con el eje vertical.
-   m.el.style.left='1px';
-   m.el.style.top=anchor.toFixed(2)+'px';
-   if(m.labelEl){
-     m.labelEl.style.top=labelY.toFixed(2)+'px';
-     const line=document.createElementNS(ns,'path');
-     line.setAttribute('class','navStripLead-'+(m.kind==='signal'?'rail-signal':m.kind));
-     // Puntero corto desde el microícono en la línea hasta el NOMBRE; nunca mueve el ícono.
-     line.setAttribute('d',`M10 ${anchor.toFixed(2)} L18 ${anchor.toFixed(2)} L26 ${labelY.toFixed(2)}`);
-     svg.append(line);
-   }
+ ui.dots.querySelector('.navStripLeaders')?.remove();
+ for(const m of ui.markers){
+   const anchor=Math.max(0,Math.min(height,m.anchorP*height));
+   const y=anchor.toFixed(2)+'px';
+   m.el.style.left='50%';
+   m.el.style.top=y;
+   if(m.labelEl)m.labelEl.style.top=y;
  }
 }
 addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
