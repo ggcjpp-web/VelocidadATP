@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.96 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.97 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1133,6 +1133,10 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSegmentStrip .navStripMiniLabel.notice{--strip-leader-color:#8dd9df}
 #navSegmentStrip .navStripLeaders{display:none!important}
 
+/* V7.97: contador independiente de incidencias. */
+#navIncidentCounter{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;padding:0 4px 5px;font-size:11px;font-weight:850;line-height:1.15;color:#a9c6c8;font-variant-numeric:tabular-nums}
+#navIncidentCounter strong{font-size:16px;color:#d8f7f4;font-weight:950}
+#navIncidentCounter.has-events strong{color:#ffcf75}
 </style>
 </head>
 <body class="mode-imu">
@@ -1156,7 +1160,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.96</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.97</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
@@ -1191,7 +1195,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
       </div>
       <div id="imuLive" class="imuLive">
         <section id="navCard" aria-label="Navegación del servicio">
-          <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div>
+          <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div><div id="navIncidentCounter" aria-label="Posibles ATPtazos">Posibles ATPtazos: <strong id="navAtpCount">0</strong></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
             <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas>
             <div class="navDepthGlow" aria-hidden="true"></div>
@@ -4829,6 +4833,7 @@ function navRenderSchedule(trip,now){
 
 function navRender(now=Date.now()){
  const t=imuOnlyTrip;if(!t)return;
+ incidentRender(t);
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
  const from=route[at]||t.startStation||'—',to=route[at+1]||t.finalStation||'—';
  const moving=t.state==='MOVING',stopped=t.state==='STATION',waiting=t.state==='WAITING'||t.state==='LOCATING',finished=t.state==='FINISHED';
@@ -6396,10 +6401,125 @@ function recordStationGpsAdvisory(expected,arrival,ctx){
 }
 
 
+// V7.97: detector paralelo, únicamente de registro. No escribe pos, estado,
+// tiempos de tramo, TDA ni referencias de calibración del detector de andenes.
+const INCIDENT_MIN_MS=2000, INCIDENT_STATION_MS=8000, INCIDENT_RESUME_MS=700;
+const INCIDENT_SIGNAL_M=500, INCIDENT_GAP_MS=1500;
+let incidentRuntime=null;
+const incidentTypes=new Set(['POSIBLE_ATPTAZO','DETENCION_OPERACIONAL','DETENCION_PROXIMA_SENAL']);
+function incidentCount(t){return (t?.events||[]).filter(e=>e.type==='POSIBLE_ATPTAZO').length;}
+function incidentRender(t){
+ const n=incidentCount(t),el=document.getElementById('navAtpCount');
+ if(el&&el.textContent!==String(n))el.textContent=String(n);
+ document.getElementById('navIncidentCounter')?.classList.toggle('has-events',n>0);
+}
+function incidentReset(){incidentRuntime=null;}
+function incidentLocation(t,now){
+ const via=gpsCurrentVia(t),snap=pkGlobalSnapshot(now);
+ const from=t.route?.[t.pos],to=t.route?.[t.pos+1];
+ const location={via,segment:from&&to?`${from} → ${to}`:'Tramo sin ubicar',pk:null,signal:null,signalDistanceM:null,accuracyM:null};
+ // No atribuir una señal a un PK extrapolado por tiempo dentro de una parada.
+ if(!snap?.reliable||!Number.isFinite(snap.chainageM)||now-snap.timestamp>3000)return location;
+ location.pk=snap.label;location.accuracyM=Math.round(snap.accuracy);
+ const sign=t.direction==='puerto'?-1:1;
+ let best=null;
+ for(const signal of NAV_RAIL_SIGNALS){
+   if(signal.via!==via)continue;
+   const point=navSignalVisualPoint(signal),d=(point-snap.chainageM)*sign;
+   const limit=Number.isFinite(signal.incidentRangeM)?signal.incidentRangeM:INCIDENT_SIGNAL_M;
+   if(Number.isFinite(d)&&d>=0&&d<=limit&&(!best||d<best.distance))best={code:signal.code,distance:d};
+ }
+ if(best){location.signal=best.code;location.signalDistanceM=Math.round(best.distance);}
+ return location;
+}
+function incidentGpsAssessment(start,end,points){
+ // Evaluar solo fixes distintos DENTRO del reposo, no los de antes/después.
+ const p=(points||[]).filter(x=>x.ts>=start&&x.ts<=end&&Number.isFinite(x.accuracy)&&x.accuracy<=55&&Number.isFinite(x.speed));
+ const stopped=p.filter(x=>x.speed<=GPS_STOP_SPEED_MPS);
+ const moving=p.filter(x=>x.speed>=GPS_MOVE_SPEED_MPS);
+ const span=a=>a.length>=2?a[a.length-1].ts-a[0].ts:0;
+ const zero=stopped.length>=2&&span(stopped)>=600;
+ const contrary=moving.length>=2&&span(moving)>=1000&&!zero;
+ return {contrary,confidence:zero&&!moving.length?'Alta (GPS + IMU)':zero?'Media (GPS mixto + IMU)':'Baja (IMU; GPS no concluyente)'};
+}
+function incidentClose(t,r,end,incomplete=false){
+ const c=r?.candidate;if(!c)return;
+ r.candidate=null;r.resumeAt=null;r.armed=false;
+ const duration=end-c.start;
+ if(duration<INCIDENT_MIN_MS)return;
+ // Una interrupción o cierre manual no demuestra que una parada breve terminó.
+ if(incomplete&&duration<INCIDENT_STATION_MS)return;
+ const evidence=incidentGpsAssessment(c.start,end,c.gps);
+ if(evidence.contrary||c.contradicted)return;
+ const short=duration<INCIDENT_STATION_MS;
+ const loc=c.location;
+ const type=short?'POSIBLE_ATPTAZO':loc.signal?'DETENCION_PROXIMA_SENAL':'DETENCION_OPERACIONAL';
+ const label=short?'Posible ATPtazo':loc.signal?'Detención próxima a señal':'Detención operacional';
+ // La cercanía no identifica aspecto de señal ni causa de frenado.
+ const where=[loc.segment,loc.pk?'PK '+loc.pk:null,loc.signal?`${loc.signal} · ${loc.signalDistanceM} m antes`:null].filter(Boolean).join(' · ');
+ addImuEvent(type,label+' · '+where,c.start,end,{incident:true,confidence:evidence.confidence,location:loc,incomplete:!!incomplete});
+ incidentRender(t);
+}
+function incidentTick(t,now,fastScore,slowScore,gLevel,gFast,gravityAvailable){
+ if(!t||t.state!=='MOVING'||!Number.isFinite(t.segmentStartAt)){incidentReset();return;}
+ const key=t.id+'|'+t.pos+'|'+t.segmentStartAt;
+ let r=incidentRuntime;
+ if(!r||r.key!==key){r=incidentRuntime={key,last:now,armed:now-t.segmentStartAt<=5000&&!t.sensorRecovery,candidate:null,resumeAt:null,motionAt:null};}
+ if(now-r.last>INCIDENT_GAP_MS){incidentReset();return;}
+ r.last=now;
+ // Perfil de reposo aprendido, sin analizar magnitud de desaceleración.
+ const profile=gravityRestProfileNow(),trusted=Number.isFinite(t.trustedRestG)?t.trustedRestG:profile.n>=6?profile.gMedian:null;
+ const lim=gravityLearnedRestLimits(trusted),native=physThresholds();
+ const quiet=gravityAvailable?
+   lim.available&&Number.isFinite(gLevel)&&Number.isFinite(gFast)&&gLevel<=lim.median&&gFast<=lim.fast:
+   Number.isFinite(slowScore)&&Number.isFinite(fastScore)&&slowScore<=native.stop&&fastScore<=native.move;
+ const active=gravityAvailable?
+   lim.available&&Number.isFinite(gLevel)&&Number.isFinite(gFast)&&(gLevel>lim.median*1.2||gFast>lim.fast*1.2):
+   Number.isFinite(slowScore)&&Number.isFinite(fastScore)&&(slowScore>native.move||fastScore>native.move);
+ const fresh=gpsRequested&&gpsLast&&now-gpsLast.ts>=0&&now-gpsLast.ts<=2200&&gpsLast.accuracy<=55&&Number.isFinite(gpsLast.speed);
+ const gpsMoving=fresh&&gpsLast.speed>=GPS_MOVE_SPEED_MPS;
+ if(!r.candidate){
+   if(!r.armed){
+     if(active||(gpsMoving&&!quiet)){r.motionAt??=now;if(now-r.motionAt>=INCIDENT_RESUME_MS){r.armed=true;r.motionAt=null;}}
+     else r.motionAt=null;
+     return;
+   }
+   if(quiet){r.candidate={start:now,location:incidentLocation(t,now),gps:[],lastFix:null,contradicted:false};r.resumeAt=null;}
+   else return;
+ }
+ const c=r.candidate;
+ if(fresh&&gpsLast.ts>=c.start&&gpsLast.ts!==c.lastFix){
+   c.lastFix=gpsLast.ts;c.gps.push({ts:gpsLast.ts,speed:gpsLast.speed,accuracy:gpsLast.accuracy});
+   // Evitar acumular indefinidamente muestras de una detención prolongada.
+   if(c.gps.length>600)c.gps.splice(20,c.gps.length-600);
+ }
+ // El reposo termina al comenzar movimiento sostenido; el tiempo de confirmación
+ // de la reanudación no se añade a la duración de la parada.
+ const gpsPreviouslyStopped=c.gps.some(x=>x.speed<=GPS_STOP_SPEED_MPS&&x.ts<now-500);
+ const resume=active||gpsMoving&&(!quiet||gpsPreviouslyStopped);
+ if(resume){
+   r.resumeAt??=now;
+   if(now-r.resumeAt>=INCIDENT_RESUME_MS){const end=r.resumeAt;incidentClose(t,r,end);r.armed=true;r.motionAt=null;}
+   return;
+ }
+ if(quiet){r.resumeAt=null;}
+ else if(r.resumeAt!==null)r.resumeAt=null;
+ // GPS que demuestra marcha dentro de una supuesta meseta IMU: descartar.
+ // No convertir el GPS posterior a la reanudación en un veto retrospectivo.
+ if(quiet&&now-c.start>=INCIDENT_MIN_MS){
+   const e=incidentGpsAssessment(c.start,now,c.gps);
+   if(e.contrary&&gpsMoving){r.candidate=null;r.armed=false;r.motionAt=null;return;}
+ }
+ // Actualizar la ubicación solo con fixes fiables durante el inicio del reposo.
+ if(quiet&&now-c.start<=3500&&fresh&&gpsLast.speed<=GPS_STOP_SPEED_MPS){
+   const loc=incidentLocation(t,now);if(loc.pk)c.location=loc;
+ }
+}
 function imuOnlyTick(){
   if(!imuOnlyTrip)return;
   const now=Date.now();
   if(previousImuTickAt!==null&&now-previousImuTickAt>RECOVERY_GAP_MS){
+    incidentReset();
     markSensorInterruption(now,`Sin actualización durante ${Math.round((now-previousImuTickAt)/1000)} s`);
   }
   previousImuTickAt=now;
@@ -6446,6 +6566,7 @@ function imuOnlyTick(){
   // No clasificar silencio de sensores como reposo cuando se suspende la pantalla.
   // Las decisiones físicas se reanudan únicamente con muestras reales frescas.
   if(imuSensorLastT===null||performance.now()-imuSensorLastT>2500){
+    incidentReset();
     imuStateOnly.textContent='RECONECTANDO SENSORES';
     imuTimerLabelOnly.textContent='REGISTRO EN PAUSA · SIN IMU RECIENTE';
     return;
@@ -6557,6 +6678,7 @@ function imuOnlyTick(){
   // V7.20 no transforma la PRIMERA caída de vibración en hora de llegada. Primero exige
   // una meseta final de reposo durante 8 s y, solo después, reconstruye retrospectivamente
   // el borde de esa meseta. Las aproximaciones suaves rechazadas pasan a ser referencia de MOVIMIENTO.
+  incidentTick(imuOnlyTrip,now,fastScore,slowScore,gravityLevel,gravityFastLevel,gravityChannelAvailable);
   if(state==='MOVING'){
     gravityPushMotionTrace(now,gravityLevel,slowScore,gravityFastLevel,gravityVector.coherence);
 
@@ -6774,6 +6896,7 @@ function imuOnlyTick(){
               return;
             }
             const arrival=guard.effectiveAt;
+            incidentReset(); // la parada confirmada de andén no es una incidencia
             const origin=imuOnlyTrip.route[imuOnlyTrip.pos];
             const dest=imuOnlyTrip.route[expectedNext];
             // Identificar la fuente que autorizó la estación para poder estudiar
@@ -6984,17 +7107,20 @@ function aggregateStations(){
 function buildSessionReport(){
  const t=imuSession?.services?.[0];if(!t)return null;
  const m=serviceMetrics(t),checkpoints=navScheduleCheckpoints(t),plannedEnd=navScheduledStationAt(t,t.finalStation);
- const metrics=[['Tiempo total',fmtDuration(m.totalMs)],['En movimiento',fmtDuration(m.movingMs)],['Detención total',fmtDuration(m.dwellMs)],['Consentimiento total',fmtDuration(m.consentMs)],['Llegada programada',navScheduleClock(plannedEnd)],['Llegada real',t.arrivalConfirmed?navScheduleClock(t.endAt,true):'—']];
+ const metrics=[['Tiempo total',fmtDuration(m.totalMs)],['Tiempo en tramos',fmtDuration(m.movingMs)],['Detención total',fmtDuration(m.dwellMs)],['Consentimiento total',fmtDuration(m.consentMs)],['Llegada programada',navScheduleClock(plannedEnd)],['Llegada real',t.arrivalConfirmed?navScheduleClock(t.endAt,true):'—']];
  const table=(headers,rows)=>`<table class="reportTable" style="border-collapse:collapse;width:100%;font-size:12px"><thead><tr>${headers.map(h=>`<th style="text-align:left;padding:6px;border-bottom:1px solid #888">${escHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td style="padding:6px;border-bottom:1px solid #888">${escHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const stations=(t.route||[]).filter(st=>navScheduledStationAt(t,st)!==null).map(st=>{
    const mark=checkpoints.get(st),stop=(t.events||[]).find(e=>e.type==='ESTACION'&&e.label===st);
    const dep=st===t.startStation?mark?.at:stop?.endAt;
    return [st,navScheduleClock(navScheduledStationAt(t,st)),mark?navScheduleClock(mark.at,true):'—',navTdaText(navStationDelay(t,st)),navScheduleClock(dep,true),stop&&st!==t.finalStation?fmtDuration(stop.durationMs):'—',stop&&st!==t.finalStation?fmtDuration(stop.consentMs||0):'—'];
  });
- const events=(t.events||[]).map(e=>[e.type,e.label,navScheduleClock(e.endAt,true),fmtDuration(e.durationMs)]);
+ const incidents=(t.events||[]).filter(e=>incidentTypes.has(e.type)).sort((a,b)=>a.startAt-b.startAt);
+ const incidentRows=incidents.map(e=>[navScheduleClock(e.startAt,true),e.label,fmtTenths(e.durationMs),e.confidence||'—',e.incomplete?'Sin reanudación observada':'Cerrado']);
+ metrics.push(['Posibles ATPtazos',String(incidentCount(t))],['Detenciones operacionales / próximas a señal',String(incidents.length-incidentCount(t))],['Tiempo de incidencias dentro de tramos',fmtTenths(incidents.reduce((a,e)=>a+e.durationMs,0))]);
+ const events=(t.events||[]).filter(e=>!incidentTypes.has(e.type)).map(e=>[e.type,e.label,navScheduleClock(e.endAt,true),fmtDuration(e.durationMs)]);
  const status=t.arrivalConfirmed?'COMPLETADO':'REGISTRO FINALIZADO';
- const body=`<div style="font-size:14px;font-weight:900;margin:8px 0">${escHtml(t.startStation||'—')} → ${escHtml(t.finalStation||'—')} · ${status}</div>`+table(['VARIABLE','VALOR'],metrics)+`<h4>ESTACIONES · TDA</h4>`+table(['ESTACIÓN','PROG.','SAL./LLEG.','TDA','SALIDA','DET.','CONS.'],stations)+`<h4>EVENTOS</h4>`+table(['TIPO','EVENTO','HORA','TIEMPO'],events);
- const text=[`Servicio ${t.serviceNumber} · ${t.startStation||'—'} → ${t.finalStation}`,status,...metrics.map(r=>r.join(': ')),'ESTACIONES · PROGRAMADA / REAL / TDA / SALIDA / DET. / CONS.',...stations.map(r=>r.join(' | ')),'EVENTOS',...events.map(r=>r.join(' | '))].join('\n');
+ const body=`<div style="font-size:14px;font-weight:900;margin:8px 0">${escHtml(t.startStation||'—')} → ${escHtml(t.finalStation||'—')} · ${status}</div>`+table(['VARIABLE','VALOR'],metrics)+`<h4>ESTACIONES · TDA</h4>`+table(['ESTACIÓN','PROG.','SAL./LLEG.','TDA','SALIDA','DET.','CONS.'],stations)+`<h4>INCIDENCIAS</h4>`+table(['HORA','EVENTO / UBICACIÓN','DURACIÓN','CONFIANZA','CIERRE'],incidentRows)+`<h4>EVENTOS</h4>`+table(['TIPO','EVENTO','HORA','TIEMPO'],events);
+ const text=[`Servicio ${t.serviceNumber} · ${t.startStation||'—'} → ${t.finalStation}`,status,...metrics.map(r=>r.join(': ')),'ESTACIONES · PROGRAMADA / REAL / TDA / SALIDA / DET. / CONS.',...stations.map(r=>r.join(' | ')),'INCIDENCIAS',...incidentRows.map(r=>r.join(' | ')),'EVENTOS',...events.map(r=>r.join(' | '))].join('\n');
  return {t,m,body,text};
 }
 function renderSessionReport(){
@@ -7021,6 +7147,8 @@ function sendSessionReport(){
 }
 function finishImuTrip(auto=false,endAtOverride=null,preserveVoiceTimers=false){
   if(!imuOnlyTrip)return;const now=Date.now(),endAt=Number.isFinite(endAtOverride)?endAtOverride:now;
+  if(!auto&&imuOnlyTrip.state==='MOVING'&&incidentRuntime?.candidate)incidentClose(imuOnlyTrip,incidentRuntime,Math.min(endAt,incidentRuntime.last),true);
+  incidentReset();
   if(imuOnlyTrip.state==='STATION'&&!Number.isFinite(endAtOverride)){
     const dwell=now-imuOnlyTrip.eventStartAt;addImuEvent('ESTACION',imuOnlyTrip.route[imuOnlyTrip.pos],imuOnlyTrip.eventStartAt,now,{consentMs:estimatedConsentMs(dwell),consentRule:CONSENT_RULE_ID});
   }else if(imuOnlyTrip.state==='MOVING'&&imuOnlyTrip.segmentStartAt&&!Number.isFinite(endAtOverride)){const firstPartial=!!imuOnlyTrip.partialFirstSegment;addImuEvent(firstPartial?'TRAMO_PARCIAL':'TRAMO',imuCurrentRouteText(),imuOnlyTrip.segmentStartAt,now,{partial:firstPartial});imuOnlyTrip.partialFirstSegment=false;}
