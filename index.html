@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.82 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V7.84 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -401,7 +401,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navNoticeMeta{font-size:9px;line-height:1.15;margin-top:3px}
 .navTimerBox{padding-top:12px}
 #navTertiaryLabel{font-size:10px;line-height:1.2;max-width:132px;overflow-wrap:anywhere}
-/* V7.82: un solo reloj pequeño durante la espera inicial y cada detención. */
+/* V7.84: un solo reloj pequeño durante la espera inicial y cada detención. */
 #navSecondaryLabel[hidden],#navSecondaryTimer[hidden],#navTertiaryLabel[hidden],#navTotalTimer[hidden]{display:none!important}
 
 #navTotalTimer{font-size:19px}
@@ -536,7 +536,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
-/* V7.82 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
+/* V7.84 · Prevenciones ARRIBA y avisos de voz ABAJO. Cada categoría mantiene su propia franja. */
 #navWorldSignals{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
 .navWorldLane{position:absolute;pointer-events:none;overflow:hidden;contain:layout style}
 #navWorldAlerts{top:53%;left:47%;right:8px;bottom:78px;z-index:9}
@@ -652,6 +652,48 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 }
 
 
+
+/* V7.84 · Señales ferroviarias: pictograma mini con rojo inferior fijo, NO aspecto real.
+   El marco es referencial, sin órdenes de circulación ni avisos de voz. */
+#navRailSignals{
+ position:absolute;left:43%;width:64px;top:117px;bottom:86px;
+ z-index:10;pointer-events:none;overflow:visible;
+}
+.navRailRef{
+ position:absolute;left:1px;top:85%;width:61px;min-height:41px;
+ display:flex;flex-direction:column;align-items:center;gap:2px;
+ opacity:0;transform:translateY(-50%) scale(.68);transform-origin:50% 50%;
+ transition:top .42s ease-out,transform .42s ease-out,opacity .25s linear;
+ will-change:top,transform;white-space:nowrap;pointer-events:none;
+}
+.navRailRefIcon{
+ width:12px;height:28px;box-sizing:border-box;border:1px solid #789299;
+ border-radius:5px;background:#101d25;
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
+ box-shadow:0 0 0 1px #071619,0 2px 4px #0007;
+}
+.navRailBulb{display:block;width:5px;height:5px;border-radius:50%;background:#34464a;box-shadow:inset 0 1px 1px #10191e}
+.navRailBulb.red{background:#f24747;box-shadow:0 0 5px #f2474799}
+.navRailRefCode{font-size:9px;line-height:1.03;font-weight:900;letter-spacing:-.025em;color:#e2f4f3;text-shadow:0 1px 3px #001316;max-width:62px;text-align:center}
+.navRailRef.is-estimated .navRailRefIcon{border-style:dashed}
+/* La línea izquierda conserva sus prevenciones y avisos; las señales son mini y sin PK escrito. */
+#navSegmentStrip .navStripMarker.rail-signal{
+ flex-direction:row!important;align-items:center!important;gap:3px!important;
+ min-width:56px;justify-content:flex-start;z-index:2;
+}
+#navSegmentStrip .navStripMarker.rail-signal .navStripShape{
+ width:9px!important;height:20px!important;flex:none;
+ padding:0!important;border:0!important;background:transparent!important;
+ clip-path:none!important;box-shadow:none!important;
+}
+#navSegmentStrip .rail-signal .navRailRefIcon{width:9px;height:20px;border-radius:3px;box-shadow:none}
+#navSegmentStrip .rail-signal .navRailBulb{width:3px;height:3px}
+#navSegmentStrip .rail-signal .navStripRailCode{
+ color:#c8e4e2;font-size:8px;font-weight:900;line-height:1;
+ letter-spacing:-.035em;white-space:nowrap;text-shadow:0 1px 2px #001316;
+}
+@media(max-width:380px){#navRailSignals{left:41%;width:55px;top:110px}}
+
 /* V7.63 · Carga revisada de boletines PDF */
 .bulletinSetupBox{margin-top:12px;border:1px solid #33595a;border-radius:13px;padding:12px;background:#101e20;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .bulletinSetupTitle{width:100%;font-size:11px;letter-spacing:.07em;font-weight:950;color:#ccf7ee}
@@ -682,7 +724,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #bulletinPdfApply:disabled{opacity:.35}
 @media(max-width:390px){.bulletinPdfPanel{padding:10px}.bulletinPdfTable{font-size:9px}.bulletinPdfHead strong{font-size:14px}}
 
-/* V7.82 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
+/* V7.84 — Mapa minimalista del tramo. Únicamente a la izquierda del visor. */
 #navSegmentStrip{
  position:absolute;left:10px;top:118px;bottom:21px;width:min(136px,39%);
  z-index:10;pointer-events:none;display:flex;flex-direction:column;
@@ -749,7 +791,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  #navSegmentStrip .navStripMarker .navStripMeta{font-size:6px}
 }
 
-/* V7.82 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
+/* V7.84 — Solo en la línea izquierda: símbolos legibles, sin números duplicados ni círculos de estaciones. */
 #navSegmentStrip .navStripStop{display:none!important}
 #navTrack .navProgressShell{display:none!important}
 #navSegmentStrip .navStripMarker{gap:0!important}
@@ -791,7 +833,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navExitConfirm #navExitAccept{background:#54312a;color:#ffe6dc;border-color:#a46853}
 
 
-/* V7.82 — Dictado con confirmación exclusivamente visual y minimalista. */
+/* V7.84 — Dictado con confirmación exclusivamente visual y minimalista. */
 #imuDictationBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-weight:950;letter-spacing:.015em}
 #voiceDictationListBtn{background:#183d3e;color:#b8f7ed;border:1px solid #498c85;font-size:11px;border-radius:10px;padding:9px 11px;font-weight:900}
 #voiceDictationModal[hidden],#voiceDictationModal [hidden]{display:none!important}
@@ -818,11 +860,11 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #voiceDictationModal.listening #voiceDictationStatus::before{content:'●';color:#ff7166;display:inline-block;margin-right:6px}
 @media(max-width:360px){.voiceDictationCard{padding:12px}.voiceDictationField input,.voiceDictationField select{font-size:12px;padding:9px 7px}.voiceDictationActions button{font-size:11px}}
 
-/* V7.82: datos reconocidos por voz, visibles directamente en el formulario. */
+/* V7.84: datos reconocidos por voz, visibles directamente en el formulario. */
 #voiceDictationModal .voiceDictationField input.dictation-filled,
 #voiceDictationModal .voiceDictationField select.dictation-filled{border-color:#65cdbc;background:#143032}
 
-/* V7.82 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
+/* V7.84 — Revisar antes de incorporar: campos reconocidos siempre visibles. */
 #voiceDictationModal .voiceDictationGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #voiceDictationModal #voiceDictationSave{display:block!important}
 #voiceDictationModal #voiceDictationTypeBox{display:none!important}
@@ -843,7 +885,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #dictationSavedToast button{flex:none;background:#275a55;color:#eafffa;border:1px solid #6cb5a7;
  border-radius:9px;padding:10px;font-size:11px;font-weight:950}
 
-/* V7.82: la confirmación es exclusivamente visual; sin respuesta hablada. */
+/* V7.84: la confirmación es exclusivamente visual; sin respuesta hablada. */
 #dictationSavedToast{max-width:390px;font-size:11px}
 /* Dictar muestra solo escucha; el resultado se despliega SOLO y automáticamente al terminar. */
 #voiceDictationModal[data-phase="listening"] .voiceDictationGrid{display:none!important}
@@ -876,7 +918,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.82</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.84</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">SESIÓN DE SERVICIOS</div>
         <div class="imuSessionGrid">
@@ -924,6 +966,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
             <div id="navWorldSignals" aria-live="off">
               <div id="navWorldAlerts" class="navWorldLane" aria-label="Avisos próximos"></div>
               <div id="navWorldPreventions" class="navWorldLane" aria-label="Prevenciones de velocidad"></div>
+              <div id="navRailSignals" aria-label="Referencias de señales ferroviarias"></div>
             </div>
             <div id="navSignStart" class="navSign navSignStart" hidden>
               <div class="navTriangle"><strong id="navSignSpeed">40</strong><small id="navSignUnit">km/h</small></div>
@@ -3458,18 +3501,20 @@ function scheduleArrivalVoice(station,at){
   if(!voiceSettings)loadVoiceSettings();if(voiceSettings.announceStations){speakVoice(`Estación ${station}.`);navInfoMessage(`Estación: ${station}.`,'🚉');}if(voiceSettings.remindDoors){speakVoice('Recuerda abrir puertas.');navInfoMessage('Recuerda abrir puertas.','🚪');}
 }
 
-// V7.46: presentacion y avisos auxiliares, fuera del motor fisico V7.35.
-// La duracion base usa tiempos por tramo aportados por el usuario (aproximados).
+// V7.84: Fusion GPS + tiempo Trenos + IMU, fuera del detector fisico V7.35.
+// La duración base utiliza los tiempos Trenos aportados por el usuario (referenciales).
 // Se sustituyen por medianas de viajes confirmados en el mismo sentido/vía.
 // Tiempos APROXIMADOS aportados por el usuario para Puerto → Limache.
 // Vía 2 usa el orden inverso como referencia INICIAL hasta medir sus propios tiempos.
 // Nunca cambian la detección física IMU/GPS, ni se interpretan como velocidad autorizada.
-const NAV_REFERENCE_MINUTES_PUERTO_LIMACHE=[2,2,2,4,3,3,2,2,2,2,7,3,2,3,2,2,2,2,3,10];
+// Trenos: Limache → Puerto (63 min), invertidos aquí para el índice Puerto → Limache;
+// los mismos intervalos son referencia inicial en vía 1 y vía 2 (se aprenden por separado).
+const NAV_REFERENCE_MINUTES_PUERTO_LIMACHE=[2,2,2,3,3,2,2,2,2,2,12,3,2,3,2,2,2,2,2,11];
 const NAV_BASE_TOTAL_MINUTES=NAV_REFERENCE_MINUTES_PUERTO_LIMACHE.reduce((a,b)=>a+b,0);
 const NAV_SEGMENT_HISTORY_KEY='registro.imu.segmentHistory.v1';
 const NAV_MAX_SAMPLES=24;
 const NAV_OUTAGE_HOLD_MS=4500;
-const navRuntime={seen:new Set(),lastNotice:null,noticeAt:0,source:'',gpsLostSince:null,activePreventionId:null,greenFlash:null,lastReliableScene:null,markerMotion:{yellow:{id:null,value:null},green:{id:null,value:null}},worldMarkers:new Map()};
+const navRuntime={seen:new Set(),lastNotice:null,noticeAt:0,source:'',gpsLostSince:null,activePreventionId:null,greenFlash:null,lastReliableScene:null,markerMotion:{yellow:{id:null,value:null},green:{id:null,value:null}},worldMarkers:new Map(),deadReckoning:null,learnedTripEventCount:new Map()};
 let navSegmentHistory=null;
 const navUi={
  card:document.getElementById('navCard'),title:document.getElementById('navTitle'),source:document.getElementById('navSource'),
@@ -3480,24 +3525,49 @@ const navUi={
 };
 function navHistoryRead(){
  if(navSegmentHistory)return navSegmentHistory;
- try{const x=JSON.parse(localStorage.getItem(NAV_SEGMENT_HISTORY_KEY)||'null');navSegmentHistory=x&&typeof x==='object'&&Array.isArray(x.seenTrips)&&x.segments?x:{seenTrips:[],segments:{}};}
- catch(e){navSegmentHistory={seenTrips:[],segments:{}};}
+ try{
+   const x=JSON.parse(localStorage.getItem(NAV_SEGMENT_HISTORY_KEY)||'null');
+   navSegmentHistory=x&&typeof x==='object'&&x.segments&&Array.isArray(x.seenTrips)?x:{seenTrips:[],segments:{}};
+ }catch(e){navSegmentHistory={seenTrips:[],segments:{}};}
+ if(!Array.isArray(navSegmentHistory.seenEvents))navSegmentHistory.seenEvents=[];
  return navSegmentHistory;
 }
-function navLearnFromTrip(trip){
+// Aprendizaje progresivo solo con tramos concluidos y verificados físicamente.
+// No aprender de posiciones estimadas, segmentos parciales ni eventos duplicados.
+function navLearnFromTrip(trip,final=true){
  if(!trip?.id||!Array.isArray(trip.events))return;
- const data=navHistoryRead();if(data.seenTrips.includes(trip.id))return;
+ const data=navHistoryRead();
+ if(data.seenTrips.includes(trip.id))return; // Respeta el historial de versiones anteriores.
  const via=trip.via||directionToVia(trip.direction);
+ let changed=false;
  for(const e of trip.events){
-   if(e.type!=='TRAMO'||e.partial||!e.stationVerification||!Number.isFinite(e.durationMs)||e.durationMs<60000||e.durationMs>1800000)continue;
+   if(e.type!=='TRAMO'||e.partial||!e.stationVerification||!Number.isFinite(e.durationMs)||e.durationMs<45000||e.durationMs>1800000)continue;
    const parts=String(e.label||'').split(/\s*→\s*/);if(parts.length!==2)continue;
-   const [from,to]=parts;if(!stationRailSegmentData(from,to,via)||Math.abs(STATIONS_PUERTO_LIMACHE.indexOf(from)-STATIONS_PUERTO_LIMACHE.indexOf(to))!==1)continue;
+   const [from,to]=parts;
+   if(!stationRailSegmentData(from,to,via)||Math.abs(STATIONS_PUERTO_LIMACHE.indexOf(from)-STATIONS_PUERTO_LIMACHE.indexOf(to))!==1)continue;
+   const id=String(trip.id)+':'+via+':'+from+':'+to+':'+String(e.endAt||e.startAt||0);
+   if(data.seenEvents.includes(id))continue;
+   const i=Math.min(STATIONS_PUERTO_LIMACHE.indexOf(from),STATIONS_PUERTO_LIMACHE.indexOf(to));
+   const baseline=NAV_REFERENCE_MINUTES_PUERTO_LIMACHE[i]*60000;
+   if(e.durationMs<Math.max(45000,baseline*.50)||e.durationMs>Math.max(baseline*2.3,120000))continue;
    const key=via+':'+from+'|'+to;
    (data.segments[key]||(data.segments[key]=[])).push(Math.round(e.durationMs));
    data.segments[key]=data.segments[key].slice(-NAV_MAX_SAMPLES);
+   data.seenEvents.push(id);changed=true;
  }
- data.seenTrips.push(trip.id);data.seenTrips=data.seenTrips.slice(-300);
- try{localStorage.setItem(NAV_SEGMENT_HISTORY_KEY,JSON.stringify(data));}catch(e){}
+ if(final&&!data.seenTrips.includes(trip.id)){data.seenTrips.push(trip.id);changed=true;}
+ if(changed){
+   data.seenTrips=data.seenTrips.slice(-300);
+   data.seenEvents=data.seenEvents.slice(-1200);
+   try{localStorage.setItem(NAV_SEGMENT_HISTORY_KEY,JSON.stringify(data));}catch(e){}
+ }
+}
+function navLearnLiveSegments(trip){
+ if(!trip?.id)return;
+ const count=trip.events?.length||0;
+ if(navRuntime.learnedTripEventCount.get(trip.id)===count)return;
+ navRuntime.learnedTripEventCount.set(trip.id,count);
+ navLearnFromTrip(trip,false);
 }
 function navSegmentDuration(from,to,via){
  const fromI=STATIONS_PUERTO_LIMACHE.indexOf(from),toI=STATIONS_PUERTO_LIMACHE.indexOf(to);
@@ -3510,7 +3580,10 @@ function navSegmentDuration(from,to,via){
  const verified=observed.filter(x=>Number.isFinite(x)&&x>=Math.max(60000,referenceMs*.55)&&x<=referenceMs*2.3).sort((a,b)=>a-b);
  if(verified.length){
    const m=verified.length>>1;
-   return {ms:Math.round(verified.length%2?verified[m]:(verified[m-1]+verified[m])/2),learned:true,n:verified.length,referenceMs};
+   const med=verified.length%2?verified[m]:(verified[m-1]+verified[m])/2;
+   // Un único viaje no debe distorsionar el horario de referencia.
+   const learningWeight=Math.min(.85,verified.length/(verified.length+3));
+   return {ms:Math.round(referenceMs*(1-learningWeight)+med*learningWeight),learned:true,n:verified.length,referenceMs};
  }
  return {ms:referenceMs,learned:false,n:0,referenceMs};
 }
@@ -3576,83 +3649,200 @@ function navRenderNotice(now=Date.now()){
  navUi.noticeMeta.textContent=item.source==='TIEMPO'?'EST. · SIN GPS':item.source==='GPS'?'GPS':'';
 }
 function navResetTrip(){
+ navRuntime.deadReckoning=null;navRuntime.learnedTripEventCount.clear();
  navRuntime.seen.clear();navRuntime.lastNotice=null;navRuntime.noticeAt=0;navRuntime.source='';navRuntime.gpsLostSince=null;navRuntime.activePreventionId=null;navRuntime.greenFlash=null;navRuntime.lastReliableScene=null;navRailState.paintedTravel=null;navRuntime.markerMotion={yellow:{id:null,value:null},green:{id:null,value:null}};navResetWorldSignals();
  navUi.notice.classList.remove('show');
  imuLiveEl.classList.remove('table-open');navUi.tableToggle.textContent='VER ESTACIONES ▾';navUi.tableToggle.setAttribute('aria-expanded','false');
+}
+// V7.84 — Navegación inercial/temporal asistida por Trenos. El GPS es la autoridad.
+// Los sensores detectan movimiento y detención; NO se integra aceleración cruda como distancia
+// porque un teléfono móvil acumula deriva rápidamente sin orientación calibrada.
+const NAV_DR_MAX_ALERT_ERROR_M=130;
+const NAV_DR_MAX_VISUAL_ERROR_M=220;
+const NAV_DR_MAX_OUTAGE_MS=6*60000;
+const NAV_DR_GPS_FRESH_MS=3500; // Un fix viejo no es GPS vivo: pasar al estimador antes de los 10 s del geolocalizador.
+const NAV_DR_GPS_SNAP_LIMIT_M=340;
+function navDeadReckoningPosition(trip,now,from,to){
+ const via=trip.via||directionToVia(trip.direction),direction=trip.direction==='puerto'?-1:1;
+ const start=stationRailChainageM(from,via),end=stationRailChainageM(to,via);
+ const segment=stationRailSegmentData(from,to,via),duration=navSegmentDuration(from,to,via);
+ const gps=pkGlobalSnapshot(now),gpsGood=!!gps?.reliable&&gps.via===via&&now-gps.timestamp<=NAV_DR_GPS_FRESH_MS;
+ const moving=trip.state==='MOVING',stopped=trip.state==='STATION'||trip.state==='WAITING'||trip.state==='LOCATING'||trip.state==='FINISHED';
+ const validSegment=segment&&Number.isFinite(start)&&Number.isFinite(end)&&Math.abs(end-start)>10&&duration?.ms>0;
+ const key=String(trip.id||trip.serviceNumber||'servicio')+'|'+via+'|'+from+'|'+to;
+ let st=navRuntime.deadReckoning;
+ if(!st||st.tripId!==trip.id||st.via!==via){
+   st={tripId:trip.id,via,segmentKey:key,chainage:null,displayChainage:null,lastTick:now,
+     lastGpsTimestamp:null,lastGpsAt:null,uncertaintyM:80,speedMps:null,stopped:false,priorMode:'',output:null};
+   navRuntime.deadReckoning=st;
+ }
+ if(st.lastTick===now&&st.output&&st.segmentKey===key)return st.output;
+ const changed=st.segmentKey!==key;
+ const dt=Math.max(0,Math.min(5,(now-st.lastTick)/1000));
+ st.lastTick=now;st.segmentKey=key;
+ if(!validSegment||trip.locationPending){
+   st.output={mode:'SIN POS.',chainage:null,fraction:0,via,gps,gpsGood:false,uncertaintyM:Infinity,
+     confidence:false,elapsed:0,ref:duration};return st.output;
+ }
+ const low=Math.min(start,end),high=Math.max(start,end),avgSpeed=segment.lengthM/(duration.ms/1000);
+ const travelBounds=(x,off=25)=>clamp(x,low-off,high+off);
+ const last=navRuntime.lastReliableScene;
+ if(changed){
+   // La transición de tramo viene del detector físico de estación, no del estimador.
+   const at=stopped?start:(Number.isFinite(st.chainage)&&st.chainage>=low-100&&st.chainage<=high+100?st.chainage:start);
+   st.chainage=at;st.displayChainage=at;st.speedMps=stopped?0:Math.max(1,Math.min(25,avgSpeed));
+   st.uncertaintyM=last?.via===via?Math.max(30,last.accuracy||35):65;
+   st.stopped=stopped;st.priorMode='';st.output=null;
+ }
+ // GPS suficientemente preciso: fija posición y velocidad. En su retorno solo se
+ // anima la representación visual, sin retrasar ni modificar la posición GPS de seguridad.
+ if(gpsGood&&Number.isFinite(gps.chainageM)&&gps.chainageM>=low-300&&gps.chainageM<=high+300){
+   const raw=travelBounds(gps.chainageM,200);
+   const fixChanged=st.lastGpsTimestamp!==gps.timestamp;
+   if(fixChanged){
+     const nativeSpeed=Number.isFinite(gpsLast?.speed)?gpsLast.speed:null;
+     const derivedSpeed=navGpsSpeedKmh(now);
+     const s=nativeSpeed!==null?nativeSpeed:(derivedSpeed?derivedSpeed.value/3.6:null);
+     const measured=Number.isFinite(s)&&s>=0&&s<=43?s:null;
+     if(measured!==null)st.speedMps=measured;
+     st.lastGpsTimestamp=gps.timestamp;st.lastGpsAt=gps.timestamp;
+   }
+   const wasEstimated=st.priorMode==='EST.';
+   if(wasEstimated)st.recovering=true;
+   const oldDisplay=Number.isFinite(st.displayChainage)?st.displayChainage:raw;
+   st.chainage=raw;
+   // Suavizar el RETORNO, no demorar GPS normal. El fix real se conserva aparte
+   // para los disparadores GPS; la escena se pone al día sin saltos visuales.
+   const error=raw-oldDisplay;
+   if(st.recovering){
+     const cap=Math.max(2,dt*32);
+     st.displayChainage=oldDisplay+clamp(error,-cap,cap);
+     if(Math.abs(error)<=4){st.displayChainage=raw;st.recovering=false;}
+   }else st.displayChainage=raw;
+   st.uncertaintyM=Math.max(8,Math.min(85,gps.accuracy+gps.offRouteM*.15));
+   st.stopped=stopped||(Number.isFinite(gpsLast?.speed)&&gpsLast.speed<=.55);
+   st.priorMode='GPS';
+   const chainage=st.displayChainage;
+   st.output={mode:'GPS',chainage,rawGpsChainage:raw,fraction:clamp((chainage-start)/(end-start),0,.999),via,gps,
+     gpsGood:true,uncertaintyM:st.uncertaintyM,confidence:true,elapsed:moving?now-(trip.segmentStartAt||now):0,ref:duration};
+   navRuntime.lastReliableScene={chainage:raw,via,at:now,accuracy:gps.accuracy};
+   return st.output;
+ }
+ // La primera pérdida parte de la última localización fiable, cuando existe.
+ if(!Number.isFinite(st.chainage)){
+   const anchor=last&&last.via===via&&Number.isFinite(last.chainage)&&last.chainage>=low-130&&last.chainage<=high+130;
+   st.chainage=anchor?last.chainage:start;
+   st.displayChainage=st.chainage;
+   st.uncertaintyM=anchor?Math.max(30,last.accuracy||40):90;
+   st.speedMps=stopped?0:avgSpeed;
+   st.lastGpsAt=anchor?last.at:null;
+ }
+ const imuFresh=imuEnabled&&imuSensorLastT!==null&&performance.now()-imuSensorLastT<1800;
+ // Solo una candidata física estable, nunca simple ausencia de vibración, congela
+ // una circulación sin señal GPS (la detención STATION siempre tiene prioridad).
+ const candidateStop=moving&&imuFresh&&Number.isFinite(physStopSince)&&now-physStopSince>=4500;
+ const frozen=stopped||candidateStop;
+ if(frozen){
+   if(stopped){
+     // En estación validada por IMU, su PK geográfico conocido vuelve a ser ancla.
+     if(Math.abs(st.chainage-start)<350||changed)st.chainage=start;
+   }
+   st.speedMps=0;st.stopped=true;
+   st.uncertaintyM=Math.min(600,st.uncertaintyM+dt*(stopped?.05:.18));
+ }else if(moving){
+   const elapsedWithoutGps=st.lastGpsAt===null?Infinity:Math.max(0,now-st.lastGpsAt);
+   const recentSpeed=Number.isFinite(st.speedMps)?st.speedMps:avgSpeed;
+   let velocity=recentSpeed;
+   if(st.stopped)velocity=Math.min(2.5,avgSpeed*.35);
+   const phase=imuFresh?imuMotionPhaseNow():'SIN IMU';
+   if(phase==='ACELERANDO')velocity+=.28*dt;
+   else if(phase==='FRENANDO')velocity-=.40*dt;
+   else velocity+=(avgSpeed-velocity)*Math.min(.12,dt/22);
+   velocity=clamp(velocity,0,Math.min(38,Math.max(avgSpeed*1.75,8)));
+   // Evitar saltos cuando la pestaña fue suspendida; no confiar en sensores viejos.
+   const advance=imuFresh?dt:Math.min(dt,1.0);
+   st.chainage=travelBounds(st.chainage+direction*velocity*advance,0);
+   st.speedMps=velocity;
+   st.stopped=false;
+   const rate=imuFresh?.42+velocity*.055:1.5+velocity*.16;
+   st.uncertaintyM=Math.min(900,st.uncertaintyM+dt*rate);
+   if(!imuFresh&&elapsedWithoutGps>30000)st.uncertaintyM=Math.min(900,st.uncertaintyM+dt*2);
+ }else st.speedMps=0;
+ // No prolongar una estimación de carretera arbitrariamente ni cruzar estaciones
+ // sin confirmación de detención física/GPS.
+ const age=st.lastGpsAt===null?null:now-st.lastGpsAt;
+ if(age!==null&&age>NAV_DR_MAX_OUTAGE_MS)st.uncertaintyM=Math.max(st.uncertaintyM,NAV_DR_MAX_VISUAL_ERROR_M+1);
+ if(stopped)st.displayChainage=st.chainage;
+ else{
+   const prior=Number.isFinite(st.displayChainage)?st.displayChainage:st.chainage;
+   st.displayChainage=prior+clamp(st.chainage-prior,-Math.max(2,dt*27),Math.max(2,dt*27));
+ }
+ st.priorMode='EST.';
+ const chainage=st.displayChainage;
+ st.output={mode:'EST.',chainage,fraction:clamp((chainage-start)/(end-start),0,.999),via,gps,
+   gpsGood:false,uncertaintyM:st.uncertaintyM,confidence:st.uncertaintyM<=NAV_DR_MAX_ALERT_ERROR_M,
+   elapsed:moving?Math.max(0,now-(trip.segmentStartAt||now)):0,ref:duration,imuFresh,estimatedSpeedMps:st.speedMps};
+ return st.output;
+}
+// Conversión inversa (aproximada) de posición lineal a PK. Nunca se atribuye a
+// postes una distancia uniforme real; se usa la geometría ya calibrada del visor.
+function navPkAtChainage(chainage,via){
+ if(!Number.isFinite(chainage))return null;
+ const edges=pkUnifiedGeometry(via);
+ let chosen=null,min=Infinity;
+ for(const edge of edges){
+   const a=Math.min(edge.startChainageM,edge.endChainageM),b=Math.max(edge.startChainageM,edge.endChainageM);
+   const d=chainage<a?a-chainage:chainage>b?chainage-b:0;
+   if(d<min){chosen=edge;min=d;if(d===0)break;}
+ }
+ if(!chosen||min>170)return null;
+ const fraction=clamp((chainage-chosen.startChainageM)/(chosen.endChainageM-chosen.startChainageM),0,1);
+ return pkScalarLabel(chosen.a.pk+(chosen.b.pk-chosen.a.pk)*fraction);
 }
 // Se activa EXCLUSIVAMENTE si no hay posicion PK utilizable durante varios segundos.
 // Sin internet pero con GPS bueno se mantiene la referencia espacial.
 // Un evento ya emitido por GPS o por salida no se repite usando tiempo.
 function navOfflinePkTick(now=Date.now()){
  const trip=imuOnlyTrip;
- if(!trip||!['MOVING'].includes(trip.state)||trip.locationPending||trip.partialFirstSegment||trip.sensorRecovery){navRuntime.gpsLostSince=null;return;}
- const gpsSnap=pkGlobalSnapshot(now),gpsGood=!!gpsSnap?.reliable;
- if(gpsGood){navRuntime.gpsLostSince=null;return;}
- if(navRuntime.gpsLostSince===null)navRuntime.gpsLostSince=now;
- if(now-navRuntime.gpsLostSince<NAV_OUTAGE_HOLD_MS)return;
- if(!voiceSettings?.pkAlertsEnabled||voiceSettings.enabled===false||!Number.isFinite(trip.segmentStartAt))return;
+ if(!trip||trip.state!=='MOVING'||trip.locationPending||trip.partialFirstSegment||trip.sensorRecovery)return;
+ const gpsNow=pkGlobalSnapshot(now);
+ if(gpsNow?.reliable&&now-gpsNow.timestamp<=NAV_DR_GPS_FRESH_MS)return; // GPS vivo primero.
+ if(!voiceSettings?.pkAlertsEnabled||voiceSettings.enabled===false)return;
+ const from=trip.route?.[trip.pos],to=trip.route?.[trip.pos+1];if(!from||!to)return;
+ const position=navDeadReckoningPosition(trip,now,from,to);
+ if(position.mode!=='EST.'||!position.confidence)return;
+ const sign=trip.direction==='puerto'?-1:1,via=position.via;
  for(const a of voiceAlerts()){
    if(a.triggerMode!=='pk'||!voiceEligible(a,trip)||navRuntime.seen.has(a.id)||pkVoiceRuntime.get(a.id)===null)continue;
-   const seg=navPkSegmentMatch(a,trip);if(!seg)continue;
-   const {duration,fraction,from,to,via}=seg;
-   const length=stationRailSegmentData(from,to,via)?.lengthM;
-   const mode=a.leadMode||'meters',lead=Number(a.leadValue)||0;
-   let leadMs=mode==='seconds'?Math.max(15000,lead*1000)
-     :mode==='cross'?25000
-     :mode==='hybrid'?Math.max(25000,duration.ms*1000/Math.max(300,length||1000))
-     :Math.max(20000,duration.ms*Math.min(3000,lead)/Math.max(300,length||1000));
-   // Anticipar además 12 % de la referencia para absorber variaciones reales;
-   // es preferible un recordatorio temprano a perderlo por falta de GPS.
-   leadMs=Math.min(180000,leadMs+Math.min(40000,duration.ms*.12));
-   const triggerAt=trip.segmentStartAt+Math.max(0,duration.ms*fraction-leadMs);
-   if(now<triggerAt)continue;
-   // No extrapolar avisos de un tramo sin salida fisica confirmada,
-   // ni disparar si se ha excedido de forma extrema el tiempo estimado.
-   if(now>trip.segmentStartAt+Math.max(duration.ms*2.3,180000))continue;
-   if(navPresentNotice(a,'TIEMPO',now)){
-     pkVoiceRuntime.set(a.id,null);
-     pkVoiceDiagnostic(a,'emitido_tiempo_sin_gps',null,null,{segment:`${from} → ${to}`,estimateMs:duration.ms,learnedSamples:duration.n});
-     speakVoiceRepeated(navRuntime.lastNotice.text,a.repeatCount||2,trip.serviceNumber);
-   }
+   const target=pkUnifiedTargetChainage(pkScalar(a.triggerPk),via,true);
+   if(!Number.isFinite(target))continue;
+   const remaining=(target-position.chainage)*sign;
+   const mode=a.leadMode||'meters';
+   const speed=Math.max(0,position.estimatedSpeedMps||navRuntime.deadReckoning?.speedMps||0);
+   const lead=Number(a.leadValue)||0;
+   const distLimit=mode==='cross'?0:mode==='seconds'?speed*lead:mode==='hybrid'?PREVENTION_GPS_LEAD_M:lead;
+   const threshold=mode==='cross'?35:Math.min(NAV_DR_MAX_ALERT_ERROR_M,Math.max(55,distLimit*.25));
+   if(!Number.isFinite(distLimit)||position.uncertaintyM>threshold||speed<.8||remaining< -55)continue;
+   const dep=mode==='hybrid'?preventionPreferredDeparture(a,trip):null;
+   if(dep&&trip.route.indexOf(dep.station)>trip.pos)continue;
+   const prior=pkVoiceRuntime.get(a.id);
+   if(prior!==undefined&&prior>distLimit&&remaining>distLimit){pkVoiceRuntime.set(a.id,remaining);continue;}
+   // Si GPS se perdió ya dentro del radio, solo avisar cuando el PK sigue por delante
+   // y la estimación conserva precisión suficiente.
+   const alreadyInside=prior===undefined&&remaining>=Math.max(45,position.uncertaintyM);
+   if(remaining<=distLimit&&remaining>=-35&&(alreadyInside||prior>distLimit)){
+     if(navPresentNotice(a,'TIEMPO',now)){
+       pkVoiceRuntime.set(a.id,null);
+       pkVoiceDiagnostic(a,'emitido_est_inercial',null,remaining,{uncertaintyM:Math.round(position.uncertaintyM)});
+       speakVoiceRepeated(navRuntime.lastNotice.text,a.repeatCount||2,trip.serviceNumber);
+     }
+   }else if(remaining>distLimit)pkVoiceRuntime.set(a.id,remaining);
  }
 }
-// Construir una ubicación VISUAL solamente. Nunca se utiliza para detectar estaciones.
-// GPS fiable -> posición proyectada. Sin GPS -> referencia temporal del tramo
-// confirmado por IMU, siempre visible como EST. Ninguna distancia temporal
-// se utiliza para validar restricciones ferroviarias.
+// GPS con prioridad; en ausencia de posición fiable usar un único estimador
+// temporal/inercial para la escena, el PK y los avisos. No altera el detector físico.
 function navScenePosition(trip,now,from,to,moving,stopped,finished){
- const via=trip.via||directionToVia(trip.direction),gps=pkGlobalSnapshot(now),gpsGood=!!gps?.reliable;
- const start=stationRailChainageM(from,via),end=stationRailChainageM(to,via);
- const segmentOk=Number.isFinite(start)&&Number.isFinite(end)&&Math.abs(end-start)>10;
- const ref=moving?navSegmentDuration(from,to,via):null;
- const elapsed=moving?Math.max(0,now-(trip.segmentStartAt||now)):0;
- let fraction=0,chainage=null,mode='ESPERA';
- if(gpsGood){
-   // El GPS fiable siempre tiene prioridad y no se interpola con el reloj.
-   chainage=gps.chainageM;mode='GPS';
-   navRuntime.lastReliableScene={chainage,via,at:now};
-   if(segmentOk)fraction=Math.max(0,Math.min(.999,(chainage-start)/(end-start)));
- }else if(moving&&ref&&segmentOk&&!trip.locationPending&&!trip.partialFirstSegment){
-   // Respaldo EXCLUSIVAMENTE visual: extrapolar desde el último GPS válido,
-   // si sigue perteneciendo al tramo, para evitar saltos al perder recepción.
-   fraction=Math.max(0,Math.min(.97,elapsed/ref.ms));
-   const last=navRuntime.lastReliableScene;
-   if(last&&last.via===via&&last.at<=now&&Math.abs(end-start)>10&&
-      (last.chainage-start)/(end-start)>=-.03&&(last.chainage-start)/(end-start)<=1.03){
-     const gpsFraction=Math.max(0,Math.min(.97,(last.chainage-start)/(end-start)));
-     const extra=Math.max(0,now-last.at)/ref.ms;
-     fraction=Math.min(.97,gpsFraction+extra);
-   }
-   chainage=start+(end-start)*fraction;mode='EST.';
- }else if((stopped||finished)&&segmentOk){
-   // Al detenerse sin GPS, congelar la última posición espacial válida;
-   // nunca retroceder la escena solo porque el detector cambió de estado.
-   const last=navRuntime.lastReliableScene;
-   const near=last&&last.via===via&&Math.abs(last.chainage-start)<750;
-   chainage=near?last.chainage:start;mode='ESTACIÓN';
-   fraction=stopped?0:1;
- }
- return {fraction,chainage,mode,gps,via,ref,elapsed,gpsGood};
+ return navDeadReckoningPosition(trip,now,from,to);
 }
 
 // V7.55: escena ferroviaria dibujada en perspectiva, dependiente de PK/posicion.
@@ -3726,6 +3916,26 @@ function navDrawRails(position,trip){
  shade.addColorStop(0,'rgba(1,11,15,0)');shade.addColorStop(1,'rgba(2,14,18,.28)');
  g.fillStyle=shade;g.fillRect(0,h*.75,w,h*.25);
 }
+
+
+// V7.84 · Solo señales convencionales y de maniobra según el catálogo ya incluido.
+// Las dos referencias marcadas PK APROXIMADO / FUERA DEL RECORRIDO se mantienen
+// en el catálogo de origen pero no se colocan automáticamente en pantalla.
+function navSignalAbbreviation(name){
+ const raw=String(name||'').trim();
+ if(!/^Señal\b/i.test(raw)||/cruce|pito|ingreso|salida|patio|bot[oó]n/i.test(raw))return null;
+ if(/^Señal sin número$/i.test(raw))return 'SSN';
+ const maneuver=/^Señal\s+(?:de\s+)?maniobra\b/i.test(raw);
+ const tail=raw.replace(/^Señal\s+(?:de\s+)?maniobra\s+/i,'').replace(/^Señal\s+/i,'').trim();
+ const m=tail.match(/^(El Belloto|Belloto|El Salto|Barón|Limache)\s+(\d{1,2})$/i);
+ if(!m)return null;
+ const area=/belloto/i.test(m[1])?'EB':/salto/i.test(m[1])?'ES':/bar[oó]n/i.test(m[1])?'B':'L';
+ return 'S'+(maneuver?'M':'')+area+' '+m[2].padStart(2,'0');
+}
+const NAV_RAIL_SIGNALS=PK_CORRIDOR_REFERENCES.map((r,i)=>({
+ pk:String(r[0]).replace('+','/'),name:r[1],via:r[2]==='1'?'via1':r[2]==='2'?'via2':null,
+ code:navSignalAbbreviation(r[1]),flag:String(r[5]||''),index:i
+})).filter(x=>x.code&&x.via&&x.flag!=='PK APROXIMADO'&&x.flag!=='FUERA DEL RECORRIDO');
 
 function navAlertShortText(a){
  if(a?.dictatedNotice){
@@ -3823,6 +4033,9 @@ function navResetWorldSignals(){
  alerts?.replaceChildren();preventions?.replaceChildren();
  navRuntime.worldMarkers.clear();
  navRuntime.worldCounts={voice:0,prevention:0};
+ const rail=document.getElementById('navRailSignals');
+ rail?.replaceChildren();
+ navRuntime.railMarkers?.clear();
 }
 function navWorldNode(entry){
  const key=entry.key;
@@ -3931,12 +4144,73 @@ function navWorldLayout(entries,position,now){
    if(!seen.has(key)){state.node.remove();navRuntime.worldMarkers.delete(key);}
  }
 }
+
+// Semáforo mini exclusivamente ilustrativo. La luz roja inferior es fija.
+// La aplicación no consulta aspectos reales ni representa autoridad de vía.
+function navRailSignalIcon(){
+ const shell=document.createElement('span');shell.className='navRailRefIcon';
+ for(let i=0;i<3;i++){
+   const bulb=document.createElement('span');bulb.className='navRailBulb'+(i===2?' red':'');
+   shell.append(bulb);
+ }
+ return shell;
+}
+function navRailSignalsRender(position,sign,stamp,mode){
+ const host=document.getElementById('navRailSignals');
+ if(!host)return;
+ navRuntime.railMarkers ||= new Map();
+ const markers=navRuntime.railMarkers;
+ // Un PK estimado con demasiada incertidumbre no puede ubicar una señal con fiabilidad.
+ const estimated=position.mode==='EST.';
+ if(estimated&&(!Number.isFinite(position.uncertaintyM)||position.uncertaintyM>100)){
+   host.replaceChildren();markers.clear();return;
+ }
+ const visible=[];
+ for(const signal of NAV_RAIL_SIGNALS){
+   if(signal.via!==position.via)continue;
+   const target=navVisualPoint(signal.pk,signal.via);
+   if(!Number.isFinite(target))continue;
+   const distance=(target-position.chainage)*sign;
+   if(distance>=-22&&distance<=850)visible.push({signal,distance});
+ }
+ // Solamente las 4 referencias más cercanas, para no tapar prevenciones ni avisos.
+ visible.sort((a,b)=>a.distance-b.distance);
+ const shown=visible.slice(0,4),seen=new Set();
+ for(const {signal,distance} of shown){
+   const key=signal.via+'|'+signal.pk+'|'+signal.code;
+   seen.add(key);
+   let state=markers.get(key);
+   if(!state){
+     const node=document.createElement('div');node.className='navRailRef';
+     node.setAttribute('aria-hidden','true');
+     // Información contextual disponible al tocar/inspeccionar, no texto visible.
+     node.title=signal.code+' · '+signal.pk+' · símbolo ilustrativo, no estado de señal';
+     node.append(navRailSignalIcon());
+     const label=document.createElement('span');label.className='navRailRefCode';
+     label.textContent=signal.code;node.append(label);
+     host.append(node);
+     state={node,distance:null,stamp:null,mode:null};markers.set(key,state);
+   }
+   const d=Math.max(0,navWorldDistance(state,Math.max(0,distance),stamp,mode));
+   const near=Math.max(0,Math.min(1,1-d/850));
+   const y=12+(1-near)*72; // lejos abajo; cerca arriba sin reordenamientos bruscos.
+   state.node.style.top=y.toFixed(2)+'%';
+   state.node.style.transform='translateY(-50%) scale('+(0.70+.30*near).toFixed(3)+')';
+   state.node.style.opacity=String((estimated?.76:1)*(.67+.33*near));
+   state.node.classList.toggle('is-estimated',estimated);
+ }
+ for(const [key,state] of markers){
+   if(!seen.has(key)){state.node.remove();markers.delete(key);}
+ }
+}
+
 function navSceneSigns(trip,position,now=Date.now()){
  // Más de una prevención puede verse al mismo tiempo. Son objetos independientes.
  navHideMarker(navUi.signStart);navHideMarker(navUi.signEnd);
  navRuntime.greenFlash=null;
  const via=position.via,sign=trip.direction==='puerto'?-1:1;
- const positionOk=Number.isFinite(position.chainage);
+ const positionOk=Number.isFinite(position.chainage)&&
+   (position.mode==='GPS'||(position.mode==='EST.'&&position.uncertaintyM<=NAV_DR_MAX_VISUAL_ERROR_M));
  if(!positionOk){navResetWorldSignals();navRuntime.activePreventionId=null;return;}
  const gpsGood=position.mode==='GPS'&&position.gpsGood&&Number.isFinite(position.gps?.pk);
  const gpsOrdinal=gpsGood?position.gps.pk:NaN;
@@ -3984,6 +4258,8 @@ function navSceneSigns(trip,position,now=Date.now()){
      entries.push({key:'A:BELLOTO_CORTE',kind:'voice',active:false,
        distance,text:'!',label:'CORTE DOBLE · BELLOTO'});
  }
+ // Las señales son referencias visuales: no disparan avisos ni sustituyen el ATP.
+ navRailSignalsRender(position,sign,position.mode==='GPS'?position.gps?.timestamp:Math.floor(now/500),position.mode);
  // No se reemplaza la anterior al detectar una nueva.
  navRuntime.activePreventionId=entries.find(e=>e.kind==='prevention'&&e.active)?.a.id||null;
  navWorldLayout(entries,position,now);
@@ -4008,7 +4284,7 @@ function navGpsSpeedKmh(now=Date.now()){
  if(mps<0||mps>50)return null;
  return {value:Math.round(mps*3.6),derived:true};
 }
-// V7.82: esquema del tramo completo, independiente de las balizas 3D a la derecha.
+// V7.84: esquema del tramo completo, independiente de las balizas 3D a la derecha.
 // Todos los puntos de prevención que intersectan el tramo se ven simultáneamente.
 const navMiniRoute={
   root:document.getElementById('navSegmentStrip'),
@@ -4070,6 +4346,16 @@ function navMiniRouteRender(trip,position,from,to){
      const label=navAlertShortText(alert)||'Aviso';
      entries.push({kind:'notice',alert,entry,exit:entry,text:'!',title:label});
    }
+   // Referencias en el mismo tramo de la línea vertical, sin PK ni textos largos.
+   for(const signal of NAV_RAIL_SIGNALS){
+     if(signal.via!==via)continue;
+     const point=navVisualPoint(signal.pk,via);
+     if(!Number.isFinite(point))continue;
+     const frac=(point-start)/length;
+     if(frac<0||frac>1)continue;
+     entries.push({kind:'signal',alert:{id:'S-'+signal.index},entry:frac,exit:frac,
+       text:signal.code,title:signal.code});
+   }
    if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)&&currentSegmentKey===canonicalVoiceSegmentKey('El Sol','El Belloto')){
      entries.push({kind:'notice',alert:{id:'BELLOTO_CUT'},entry:.88,exit:.88,text:'!',title:'Corte doble · Belloto'});
    }
@@ -4077,11 +4363,11 @@ function navMiniRouteRender(trip,position,from,to){
    const placed=[];
    for(const e of entries){
      const marker=document.createElement('span');
-     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
+     marker.className='navStripMarker '+(e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice')+(e.alert?.dictatedNotice?' dictated-notice':'');
      const trueP=1-e.entry;
      const neighbors=placed.filter(p=>Math.abs(p-trueP)<.07).length;
      const xOffset=(neighbors%4)*25;
-     marker.style.left=(1+xOffset)+'px';
+     marker.style.left=((e.kind==='signal'?18:1)+xOffset)+'px';
      marker.style.top=(trueP*100).toFixed(2)+'%';
      marker.title=e.title;
      marker.setAttribute('aria-label',e.title);
@@ -4101,26 +4387,36 @@ function navMiniRouteRender(trip,position,from,to){
        digits.setAttribute('font-size',value.length>2?'27':'37');
        digits.textContent=value;
        svg.append(path,digits);shape.append(svg);
+     }else if(e.kind==='signal'){
+       shape.append(navRailSignalIcon());
      }else{
        shape.textContent=e.alert?.dictatedNotice?'D':'!'; // D = aviso por dictado, círculo turquesa.
      }
      marker.append(shape);
+     if(e.kind==='signal'){
+       const code=document.createElement('span');code.className='navStripRailCode';
+       code.textContent=e.text;marker.append(code);
+     }
      ui.dots.append(marker);
      ui.markers.push({el:marker,entry:e.entry,exit:e.exit,kind:e.kind});
      placed.push(trueP);
    }
  }
- const raw=Number.isFinite(position.chainage)?Math.max(0,Math.min(1,(position.chainage-start)/(end-start))):
+ const estimatedUnsafe=position.mode==='EST.'&&position.uncertaintyM>NAV_DR_MAX_VISUAL_ERROR_M;
+ const raw=!estimatedUnsafe&&Number.isFinite(position.chainage)?Math.max(0,Math.min(1,(position.chainage-start)/(end-start))):
    Number.isFinite(position.fraction)?Math.max(0,Math.min(1,position.fraction)):null;
  if(raw===null){ui.you.hidden=true;}else{
-   const p=ui.progress===null?raw:Math.max(ui.progress,raw);
+   // En GPS, aceptar corrección hacia atrás cuando la extrapolación se adelantó;
+   // los pequeños titubeos de GPS se ignoran. Fuera de GPS no retroceder artificialmente.
+   const p=position.mode==='GPS'?(ui.progress!==null&&Math.abs(raw-ui.progress)<.003?ui.progress:raw):
+      (ui.progress===null?raw:Math.max(ui.progress,raw));
    ui.progress=p;
    ui.you.hidden=false;
    ui.you.style.top=((1-p)*100).toFixed(2)+'%';
  }
- const current=Number.isFinite(position.chainage)?(position.chainage-start)/(end-start):raw;
+ const current=!estimatedUnsafe&&Number.isFinite(position.chainage)?(position.chainage-start)/(end-start):NaN;
  for(const m of ui.markers){
-   const active=m.kind==='prevention'
+   const active=m.kind==='signal'?false:m.kind==='prevention'
      ?(Number.isFinite(current)&&current>=m.entry&&current<m.exit)
      :(Number.isFinite(current)&&Math.abs(current-m.entry)<=0.045);
    m.el.classList.toggle('is-active',active);
@@ -4128,7 +4424,7 @@ function navMiniRouteRender(trip,position,from,to){
 }
 
 
-/* V7.82: los relojes auxiliares son representaciones de eventos IMU ya registrados.
+/* V7.84: los relojes auxiliares son representaciones de eventos IMU ya registrados.
    No cambian el detector, la hora programada ni el cronómetro grande de viaje. */
 function navSmallTimers(trip,now){
  const state=trip?.state||'';
@@ -4202,6 +4498,7 @@ function navRender(now=Date.now()){
  const route=t.route||[],at=Math.max(0,Math.min(route.length-1,t.pos||0));
  const from=route[at]||t.startStation||'—',to=route[at+1]||t.finalStation||'—';
  const moving=t.state==='MOVING',stopped=t.state==='STATION',waiting=t.state==='WAITING'||t.state==='LOCATING',finished=t.state==='FINISHED';
+ navLearnLiveSegments(t);
  const view=navScenePosition(t,now,from,to,moving,stopped,finished);
  navDrawRails(view,t);
  const speedReading=navGpsSpeedKmh(now);
@@ -4232,10 +4529,12 @@ function navRender(now=Date.now()){
  navUi.depthTarget.style.transform=`translateX(-50%) scale(${scale.toFixed(3)})`;
  navUi.depthTarget.style.opacity=String(.78+p*.22);
  navUi.depthTarget.style.filter='none';
- navUi.source.textContent=view.mode==='GPS'?'GPS':'SIN GPS';
+ navUi.source.textContent=view.mode==='GPS'?'GPS':view.mode==='EST.'&&view.uncertaintyM<=NAV_DR_MAX_VISUAL_ERROR_M
+   ?`EST. ±${Math.round(view.uncertaintyM/10)*10} m`:'SIN POS. FIABLE';
  navUi.source.classList.toggle('estimated',view.mode!=='GPS');
- const estimatedPk=view.mode==='EST.'?navEstimatedPk(from,to,view.via,p):'—';
- navUi.pk.textContent=view.mode==='GPS'?`PK ${view.gps.label}`:estimatedPk!=='—'?`PK ${estimatedPk}`:'PK —';
+ const estimatedPk=view.mode==='EST.'&&view.uncertaintyM<=NAV_DR_MAX_VISUAL_ERROR_M
+   ?(navPkAtChainage(view.chainage,view.via)||navEstimatedPk(from,to,view.via,p)):'—';
+ navUi.pk.textContent=view.mode==='GPS'?`PK ${view.gps.label}`:estimatedPk!=='—'?`PK ≈${estimatedPk}`:'PK —';
  navUi.pkMode.textContent=''; // La procedencia está en el indicador de señal GPS.
  navUi.timerLabel.textContent='VIAJE';
  navUi.timer.textContent=fmtTenths(totalElapsed);
@@ -5192,9 +5491,29 @@ function gravityExpectedStationContext(gps,now=Date.now()){
   const tunnelExitFallback=expected==='El Salto'&&route[pos]==='Chorrillos'&&
     !!imuOnlyTrip.tunnelImuFallbackActive;
   const tunnelImuOnly=(tunnelExpected||tunnelExitFallback)&&!gpsUsableForTunnel;
-  const canConfirm=gpsAgrees||tunnelImuOnly;
+  // Respaldo fuera de túnel: el PK estimado solo acompaña a una DETENCIÓN
+  // confirmada físicamente. Nunca confirma una estación por tiempo solamente.
+  let estimatedNear=false,estimatedStationDistance=null;
+  const from=route[pos],via=imuOnlyTrip.via||directionToVia(imuOnlyTrip.direction);
+  const freshPk=pkGlobalSnapshot(now);
+  const usablePk=!!freshPk?.reliable&&now-freshPk.timestamp<=NAV_DR_GPS_FRESH_MS;
+  if(!usablePk&&imuOnlyTrip.state==='MOVING'&&!imuOnlyTrip.partialFirstSegment&&!imuOnlyTrip.sensorRecovery&&
+     Number.isFinite(imuOnlyTrip.segmentStartAt)){
+    const estimated=navDeadReckoningPosition(imuOnlyTrip,now,from,expected);
+    const stationChain=stationRailChainageM(expected,via),duration=navSegmentDuration(from,expected,via);
+    const travelMs=now-imuOnlyTrip.segmentStartAt;
+    const anchorAge=navRuntime.deadReckoning?.lastGpsAt===null?Infinity:now-navRuntime.deadReckoning.lastGpsAt;
+    if(estimated.mode==='EST.'&&estimated.uncertaintyM<=70&&Number.isFinite(stationChain)&&
+       anchorAge<=150000&&duration&&travelMs>=Math.max(45000,duration.ms*.55)&&
+       travelMs<=duration.ms*1.65){
+      estimatedStationDistance=Math.abs(estimated.chainage-stationChain);
+      estimatedNear=estimatedStationDistance<=Math.min(90,Math.max(45,estimated.uncertaintyM+25));
+    }
+  }
+  const canConfirm=gpsAgrees||tunnelImuOnly||estimatedNear;
   const mode=near?'expected-confirm':
              tunnelImuOnly?(tunnelExitFallback?'tunnel-exit-imu':'tunnel-imu'):
+             estimatedNear?'imu-est-pk':
              approach?'expected-approach':
              recentWithoutGps?'expected-recent':
              valid?'expected-far':'no-gps-context';
@@ -5204,6 +5523,7 @@ function gravityExpectedStationContext(gps,now=Date.now()){
     expectedIndex,expected,gpsValid:valid,distance,accuracy:acc,
     approachRadius,confirmRadius,approach,near,recentApproach,
     recentWithoutGps,gpsAgrees,canConfirm,segmentCompatible,segmentIndex:seg,mode,
+    estimatedNear,estimatedStationDistance,
     tunnelExpected,tunnelExitFallback,tunnelImuOnly,gpsUsableForTunnel
   };
 }
@@ -6122,6 +6442,7 @@ function imuOnlyTick(){
             // Identificar la fuente que autorizó la estación para poder estudiar
             // con datos reales la detección dentro del túnel.
             const stationVerification=routeCtx.tunnelImuOnly?'IMU_TUNEL':
+              routeCtx.estimatedNear?'IMU_PK_ESTIMADO':
               routeCtx.near?'GPS_ESTACION':'GPS_APROXIMACION_RECIENTE';
             if(stationVerification==='IMU_TUNEL'){
               imuOnlyTrip.tunnelImuFallbackActive=true;
@@ -6635,7 +6956,7 @@ document.addEventListener('visibilitychange',()=>{
   screenHiddenAt=null;
 });
 
-// V7.82: Protección contra el cierre accidental mientras se utiliza el registro.
+// V7.84: Protección contra el cierre accidental mientras se utiliza el registro.
 // Atrás en Android/Chrome muestra diálogo propio; cerrar/recargar pestaña usa el aviso nativo
 // de beforeunload cuando el navegador permite mostrarlo.
 let navExitAllowed=false;
@@ -6889,7 +7210,7 @@ pdfBulletinRefreshStatus();
 navHistoryRead();chooseMode('imu');fillTripSelectors();loadVoiceSettings();pkPopulateReferenceOptions();fillImuDestination();applyNextDestinationSuggestion();setDefaultSchedule();restoreImuSession();renderVoiceBar();voiceResetForm();updateMiniReadout();
 
 
-// V7.82 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
+// V7.84 — Dictado de un toque, resultado automático al terminar, confirmación manual antes del guardado.
 // Se reutiliza voiceSettings.alerts: boletines, avisos manuales y dictados
 // comparten renderización, línea vertical y anuncios sonoros durante el trayecto.
 const dictationUi={
@@ -6910,7 +7231,7 @@ const dictationUi={
  toastText:document.getElementById('dictationSavedText')
 };
 const dictationSession={recognizer:null,listening:false,recognized:false,error:false,committed:false,ending:false,finalText:'',finalAlternatives:[],interimText:'',endTimer:null,hardTimer:null,toastTimer:null,lastSavedId:null,reviewed:false};
-// V7.82 — Interpretación flexible de dictados ferroviarios.
+// V7.84 — Interpretación flexible de dictados ferroviarios.
 // El reconocimiento de voz depende de Chrome; esta capa no necesita APIs externas.
 // No se inventan postes, velocidades ni límites de una prevención incompleta.
 const dictationUnits={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29};
