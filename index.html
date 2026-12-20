@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V7.97 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.1 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1086,7 +1086,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navSegmentStrip .navStripMarker.prevention .navStripShape,#navSegmentStrip .navStripMiniTri{width:11px!important;height:10px!important}
 #navSegmentStrip .navStripMarker.rail-signal,#navSegmentStrip .navStripMarker.rail-signal .navStripShape,#navSegmentStrip .navStripMarker.rail-signal .navRailRefIcon{width:7px!important;height:7px!important}
 #navSegmentStrip .navStripMarker.rail-signal .navRailBulb{display:none!important}
-#navSegmentStrip .navStripMiniLabel{left:20px!important;font-size:clamp(10px,3.2cqw,14px)!important}
+#navSegmentStrip .navStripMiniLabel{left:20px!important;font-size:clamp(12px,3.65cqw,16px)!important}
 #navSegmentStrip .navStripLeaders{width:84px!important}
 #navSegmentStrip .navStripYou{width:15px;height:15px;z-index:6}
 #navWorldPreventions{left:42%!important;right:7px!important;top:42%!important;bottom:16%!important}
@@ -1137,6 +1137,27 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navIncidentCounter{display:flex;justify-content:flex-end;align-items:baseline;gap:5px;padding:0 4px 5px;font-size:11px;font-weight:850;line-height:1.15;color:#a9c6c8;font-variant-numeric:tabular-nums}
 #navIncidentCounter strong{font-size:16px;color:#d8f7f4;font-weight:950}
 #navIncidentCounter.has-events strong{color:#ffcf75}
+
+/* V7.98 · Levantamiento GPS separado */
+#surveyPanel[hidden],#surveyEdit[hidden]{display:none!important}#surveyPanel{position:fixed;inset:0;z-index:160;background:#080b0c;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))}.surveyShell{max-width:560px;margin:auto}.surveyTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.surveyTop strong{font-size:17px}.surveyCard{display:flex;flex-direction:column;gap:8px;background:#0e1719;border-radius:15px;padding:12px;margin-bottom:10px}.surveyCard label,.surveyStats small{font-size:10px;font-weight:850;color:#a9bcbf;letter-spacing:.06em}.surveyCard input,.surveyCard select{width:100%;padding:12px;background:#1a2427;border:0;border-radius:10px;color:#fff;font:inherit;font-size:14px}.surveyCard button{min-height:46px}.surveyStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.surveyStats div{background:#142024;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:3px}.surveyStats strong{font-size:24px;font-variant-numeric:tabular-nums}.surveyButtons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.surveyButtons button{font-size:12px}.surveyHistoryRow{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid #263638;padding:8px 0;font-size:12px}.surveyHistoryRow button{min-height:36px;padding:8px 12px}#surveyEdit{display:flex;flex-direction:column;gap:7px;padding:10px;background:#172426;border-radius:10px}#surveyStatus{font-size:12px;color:#a9eeee;min-height:16px}#surveyOpen{width:100%;margin-top:10px}#surveyPanel button:disabled{opacity:.35}#surveyPanel small{color:#a9bcbf}
+
+/* V7.100 · Esquema móvil por distancia, exclusivamente visual. */
+#navSegmentStrip .navStripRoute{overflow:hidden}
+#navSegmentStrip .navStripLine{top:9px!important;bottom:9px!important;left:15px!important;width:3px!important}
+#navStripFrom,#navStripTo{display:none!important}
+#navSegmentStrip .navStripYou{top:66.6667%!important;transition:none!important;z-index:9!important;width:11px!important;height:11px!important}
+#navSegmentStrip .navStripYou.is-estimated{background:#92b6b7!important;box-shadow:none!important}
+#navSegmentStrip .navStripMarker .navStripPoint{width:5px;height:5px;display:block;border-radius:50%;background:#97aab0;box-shadow:none}
+#navSegmentStrip .navStripMarker.station .navStripPoint{width:8px;height:8px;background:#b5e1dc;border-radius:2px}
+#navSegmentStrip .navStripMiniLabel.station{color:#e1f5f2;font-weight:950!important;font-size:clamp(13px,3.9cqw,17px)!important;--strip-leader-color:#8bb3b2}
+#navSegmentStrip .navStripMiniLabel{left:18px!important}
+#navSegmentStrip .navStripMiniLabel::before{width:18px!important}
+#navSegmentStrip .navStripMarker[hidden],#navSegmentStrip .navStripMiniLabel[hidden],#navSegmentStrip .navStripRange[hidden]{display:none!important}
+#navSegmentStrip .navStripRange{opacity:.65}
+#surveyReason[hidden]{display:none!important}#surveyReason{padding:10px;background:#172426;border-radius:12px;display:flex;flex-direction:column;gap:7px}
+#surveyStop{background:#642b30}#surveyMove{background:#12665a}#surveyReason .surveyButtons button.selected{background:#a9eeee;color:#092425}
+#surveyMarkList{max-height:240px;overflow:auto}#surveyMarkList button{min-height:32px;font-size:11px}#surveyImuStatus{font-size:11px;color:#a9bcbf}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1147,6 +1168,15 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   <div class="navExitBtns"><button type="button" id="navExitStay">CONTINUAR</button><button type="button" id="navExitAccept">SALIR</button></div>
  </div>
 </div>
+<section id="surveyPanel" hidden aria-label="Levantamiento GPS">
+ <div class="surveyShell"><div class="surveyTop"><strong>LEVANTAMIENTO GPS</strong><button id="surveyClose" type="button">VOLVER</button></div>
+ <div class="surveyCard"><label>VÍA DE CIRCULACIÓN</label><select id="surveyVia"><option value="via1">1 · Puerto → Limache</option><option value="via2">2 · Limache → Puerto</option></select><label>UBICACIÓN DEL TELÉFONO EN EL TREN</label><input id="surveyPhone" placeholder="Ej. cabina, lado derecho" maxlength="150"><button id="surveyStart" class="primary">INICIAR LEVANTAMIENTO</button><div id="surveyStatus" role="status">—</div></div>
+ <div class="surveyStats"><div><small>MUESTRAS</small><strong id="surveyCount">0</strong></div><div><small>PRECISIÓN GPS</small><strong id="surveyQuality">—</strong></div><div><small>TIEMPO</small><strong id="surveyElapsed">00:00</strong></div><div><small>EDAD GPS</small><strong id="surveyAge">—</strong></div><div><small>MARCAS</small><strong id="surveyMarks">0</strong></div></div>
+ <div class="surveyCard"><div class="surveyButtons"><button id="surveyStop" type="button">DETENCIÓN REAL</button><button id="surveyMove" type="button">INICIO REAL MOVIMIENTO</button></div><div id="surveyReason" hidden><strong id="surveyReasonTitle">MOTIVO DE DETENCIÓN</strong><div class="surveyButtons" id="surveyReasonButtons"><button data-reason="station">ANDÉN</button><button data-reason="atp">ATP</button><button data-reason="red_signal">SEÑAL ROJA</button><button data-reason="operational">OPERACIONAL</button><button data-reason="other">OTRA</button><button data-reason="unknown">NO IDENTIFICADO</button></div><label id="surveyCauseRefLabel" hidden>REFERENCIA (OPCIONAL)</label><select id="surveyCauseRef" hidden></select><button id="surveyReasonDone">LISTO</button></div><small id="surveyImuStatus">IMU —</small><small id="surveyLastMotion">—</small></div><div class="surveyCard"><label>REFERENCIA</label><select id="surveyKind"><option value="signal">Señal conocida</option><option value="station">Estación · punto de detención</option><option value="pk">Poste PK</option><option value="tunnel_in">Entrada de túnel</option><option value="tunnel_out">Salida de túnel</option><option value="other">Otra referencia</option></select><select id="surveyRef"></select><div class="surveyButtons"><button id="surveyMark" class="primary">MARCAR REFERENCIA</button><button id="surveyNewSignal">+ SEÑAL NUEVA</button></div><div id="surveyEdit" hidden><strong id="surveyEditTitle"></strong><label>NOMBRE</label><input id="surveyMarkName" placeholder="Nombre de la referencia"><label>CÓDIGO</label><input id="surveyMarkCode" placeholder="Ej. SMLI 03"><label>PK (OPCIONAL)</label><input id="surveyMarkPk" placeholder="00/00"><label>OBSERVACIÓN</label><input id="surveyMarkNote" placeholder="Ej. sector, paso o detención"><button id="surveySaveMark">GUARDAR DATOS</button></div><button id="surveyUndo">ANULAR ÚLTIMA MARCA</button><small>Marcas manuales: solo acompañante autorizado, sin distraer al conductor.</small></div>
+ <div class="surveyCard"><details><summary>MARCAS DEL LEVANTAMIENTO</summary><div id="surveyMarkList"></div></details></div><div class="surveyCard"><button id="surveyFinish" class="danger">FINALIZAR</button><button id="surveyExport">EXPORTAR REGISTRO JSON</button></div>
+ <div class="surveyCard"><strong>HISTORIAL DE LEVANTAMIENTOS</strong><div id="surveyHistory"></div><button id="surveyExportAll">EXPORTAR TODOS</button></div>
+ </div></section>
+
 <div id="app">
   <div id="modePicker">
     <div class="modeCard">
@@ -1160,7 +1190,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V7.97</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.1</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
@@ -1169,7 +1199,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
         </div>
         <div class="bulletinSetupBox"><div class="bulletinSetupTitle">BOLETÍN DE VÍA</div><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026 01:29</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>CARGAR BOLETÍN PDF</button></div>
         <button id="imuSessionStartBtn" class="primary" style="width:100%;margin-top:11px;padding:15px">CONTINUAR</button>
-        <div id="imuSessionMsg" class="imuCal"></div>
+        <div id="imuSessionMsg" class="imuCal"></div><button id="surveyOpen" type="button">LEVANTAMIENTO GPS</button>
       </div>
       <div id="imuSessionStatus" class="imuSessionStatus"><span id="imuSessionProgress">SERVICIO 1 DE 1</span><span id="imuSessionEmailLabel"></span></div>
       <div id="voiceBar"><div class="voiceBarText"><div class="voiceBarTitle">AVISOS DE VOZ</div><div id="voiceBarSub" class="voiceBarSub">Sin avisos configurados.</div></div><button id="voiceOpenBtn" class="voiceBarBtn">EDITAR AVISOS</button></div>
@@ -1222,7 +1252,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
               <div class="navSpeedReading"><strong id="navSpeedValue">--</strong><span>km/h</span></div>
               <div class="navPkChip" id="navPkChip"><span id="navPkValue">PK —</span><small id="navPkMode" hidden></small></div>
             </div>
-            <div id="navSegmentStrip" aria-label="Resumen de avisos y prevenciones del tramo actual" hidden>
+            <div id="navSegmentStrip" aria-label="Referencias móviles de la vía; posición del tren fija" hidden>
               
               <div class="navStripRoute">
                 <span id="navStripTo" class="navStripStation navStripStationEnd">—</span>
@@ -1282,7 +1312,8 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
       <div id="imuSessionReport" class="imuSessionReport">
         <div class="reportTitle">INFORME DE SERVICIO</div><div id="imuReportSub" class="reportSub"></div>
         <div id="imuReportContent"></div>
-        <div id="imuSendState" class="sendState"></div>
+        <div id="imuSendState" class="sendState" role="status" aria-live="polite"></div>
+        <div class="imuActions"><button id="imuResendReportBtn" type="button">REENVIAR INFORME</button><button id="imuDownloadReportBtn" type="button">DESCARGAR INFORME</button></div>
         <div id="validationReportCard" class="validationReportCard">
           <div class="validationReportTitle">REGISTRO DE PRUEBA DISPONIBLE</div>
           <div id="validationReportText" class="validationReportText">Las marcas manuales y la señal IMU quedaron guardadas temporalmente en esta sesión.</div>
@@ -1876,7 +1907,7 @@ const PDF_BULLETIN_META_KEY='registro.ferroviario.boletinPDF.v1';
 const VOICE_GLOBAL_KEY='velocidadATP.voiceGlobal.v2';
 const VOICE_PRESETS=['Prevención','Nueva prevención','Personas en la vía','Hombres trabajando','Cruce desprotegido','Barreras en falla','Barrera peatonal en falla','Marcha restringida','Marcha de emergencia','Personalizado'];
 const COMMON_IMU_DESTINATIONS=['Puerto','El Belloto','Sargento Aldea','Limache'];
-const REPORT_ENDPOINT='PEGAR_AQUI_URL_WEB_APP_APPS_SCRIPT';
+const REPORT_ENDPOINT='https://script.google.com/macros/s/AKfycbyYrqQp50tsSYS8oxfZfm7Wx7bQoeclIk2X3a3I6UaL9z5KgyGnzGQApIZ9I9XOFdntzQ/exec';
 
 
 let stream=null,loopTimer=null,running=false,wakeLock=null,audioCtx=null;
@@ -4169,16 +4200,16 @@ function navSignalAbbreviation(name){
  const tail=raw.replace(/^Señal\s+(?:de\s+)?maniobra\s+/i,'').replace(/^Señal\s+/i,'').trim();
  const m=tail.match(/^(El Belloto|Belloto|El Salto|Barón|Limache)\s+(\d{1,2})$/i);
  if(!m)return null;
- const area=/belloto/i.test(m[1])?'EB':/salto/i.test(m[1])?'ES':/bar[oó]n/i.test(m[1])?'B':'L';
+ const area=/belloto/i.test(m[1])?'EB':/salto/i.test(m[1])?'ES':/bar[oó]n/i.test(m[1])?'BA':'LI';
  return 'S'+(maneuver?'M':'')+area+' '+m[2].padStart(2,'0');
 }
 const NAV_RAIL_SIGNALS=PK_CORRIDOR_REFERENCES.map((r,i)=>({
  pk:String(r[0]).replace('+','/'),name:r[1],via:r[2]==='1'?'via1':r[2]==='2'?'via2':null,
  code:navSignalAbbreviation(r[1]),flag:String(r[5]||''),index:i
 })).filter(x=>x.code&&x.via&&x.flag!=='PK APROXIMADO'&&x.flag!=='FUERA DEL RECORRIDO');
-// V7.91: SML 02, coordenadas suministradas por el usuario. El PK histórico
+// V7.91: SMLI 02, coordenadas suministradas por el usuario. El PK histórico
 // 43/13 contradice el recorrido; no se usa para ubicarla ni disparar avisos.
-NAV_RAIL_SIGNALS.push({pk:null,name:'Señal de maniobra Limache 02',via:'via1',code:'SML 02',
+NAV_RAIL_SIGNALS.push({pk:null,name:'Señal de maniobra Limache 02',via:'via1',code:navSignalAbbreviation('Señal de maniobra Limache 02'),
   flag:'COORDENADAS; PK PENDIENTE',index:'SML02-GEO',geo:{lat:-32.984663499714856,lon:-71.28528184125459}});
 function navSignalVisualPoint(signal){
  if(!signal.geo)return navVisualPoint(signal.pk,signal.via);
@@ -4564,157 +4595,71 @@ const navMiniRoute={
 // El puntero pertenece a la etiqueta (CSS); no utiliza un SVG escalado.
 function navMiniArrangeMarkers(){
  const ui=navMiniRoute;
- if(!ui.root||ui.root.hidden||!ui.dots)return;
- const height=ui.dots.clientHeight;
- if(height<40||!ui.markers.length)return;
- ui.layoutHeight=height;
- ui.dots.querySelector('.navStripLeaders')?.remove();
- for(const m of ui.markers){
-   const anchor=Math.max(0,Math.min(height,m.anchorP*height));
-   const y=anchor.toFixed(2)+'px';
-   m.el.style.left='50%';
-   m.el.style.top=y;
-   if(m.labelEl)m.labelEl.style.top=y;
- }
+ if(ui.lastArgs)navMiniRouteRender(...ui.lastArgs);
 }
-addEventListener('resize',()=>{if(navMiniRoute.markers.length)navMiniArrangeMarkers();});
-
+addEventListener('resize',navMiniArrangeMarkers);
+// La escala se amplía en tramos largos para mostrar la siguiente estación y
+// parte del tramo posterior. No participa en el cálculo del PK ni en el detector.
 function navMiniRouteRender(trip,position,from,to){
- const ui=navMiniRoute;
- if(!ui.root)return;
- const via=position.via;
- const start=stationRailChainageM(from,via),end=stationRailChainageM(to,via);
- if(trip.locationPending||from==='—'||to==='—'||from===to||
-    !Number.isFinite(start)||!Number.isFinite(end)||Math.abs(end-start)<10){
-   ui.root.hidden=true;ui.segmentKey=null;ui.signature=null;ui.progress=null;
-   ui.dots.replaceChildren();ui.root.querySelector('.navStripRanges')?.remove();ui.markers=[];return;
+ const ui=navMiniRoute;if(!ui.root)return;
+ ui.lastArgs=[trip,position,from,to];
+ const via=position.via,sign=trip.direction==='puerto'?-1:1;
+ const route=trip.route||[];
+ const stations=route.map(name=>({name,p:stationRailChainageM(name,via)})).filter(x=>Number.isFinite(x.p));
+ let current=position.chainage;
+ if(trip.state==='FINISHED'&&stations.length)current=stations.at(-1).p;
+ const unreliable=position.mode!=='GPS'&&(position.mode!=='EST.'||!Number.isFinite(position.uncertaintyM)||position.uncertaintyM>NAV_DR_MAX_VISUAL_ERROR_M);
+ const key=String(trip.id||trip.serviceNumber||'')+'|'+via+'|'+route.join('|');
+ if(trip.locationPending||!stations.length||!Number.isFinite(current)||(unreliable&&trip.state!=='FINISHED')){
+   ui.root.hidden=true;ui.you.hidden=true;ui.signature=null;ui.segmentKey=null;ui.drawnCurrent=null;ui.drawnSpan=null;return;
  }
  ui.root.hidden=false;
- const key=via+'|'+from+'|'+to;
- const currentSegmentKey=canonicalVoiceSegmentKey(from,to);
  const alerts=voiceAlerts().filter(a=>voiceEligible(a,trip));
- const signature=key+'|'+alerts.map(a=>[a.id,a.pkStart,a.pkEnd,a.triggerPk,a.segmentKey,a.speed,a.enabled].join(':')).join(';')+'|'+(trip.doubleCutBellotoArmed?'belloto1':'belloto0');
- if(ui.segmentKey!==key||ui.signature!==signature){
-   const segmentChanged=ui.segmentKey!==key;
-   ui.segmentKey=key;ui.signature=signature;ui.markers=[];
-   ui.from.textContent=from;ui.to.textContent=to;
-   ui.dots.replaceChildren();
+ const signature=key+'|'+JSON.stringify(alerts.map(a=>[a.id,a.pkStart,a.pkEnd,a.triggerPk,a.segmentKey,a.speed,a.enabled,a.customText,a.preset,a.dictatedNotice]))+'|'+!!trip.doubleCutBellotoArmed;
+ if(ui.signature!==signature){
+   if(ui.segmentKey!==key){ui.drawnCurrent=null;ui.drawnSpan=null;}
+   ui.segmentKey=key;ui.signature=signature;ui.markers=[];ui.ranges=[];ui.dots.replaceChildren();
    ui.root.querySelector('.navStripRanges')?.remove();
-   if(segmentChanged)ui.progress=null;
-   const length=end-start;
-   const entries=[];
-   for(const alert of alerts){
-     const isPrevention=!alert.dictatedNotice&&(!!alert.bulletin || !!(alert.useSpeed&&alert.usePk&&alert.pkStart&&alert.pkEnd));
-     if(isPrevention){
-       const p0=navVisualPoint(alert.pkStart,via),p1=navVisualPoint(alert.pkEnd,via);
-       if(!Number.isFinite(p0)||!Number.isFinite(p1))continue;
-       const a=(p0-start)/length,b=(p1-start)/length;
-       if(Math.max(a,b)<0||Math.min(a,b)>1)continue;
-       const entry=Math.max(0,Math.min(1,Math.min(a,b)));
-       const exit=Math.max(0,Math.min(1,Math.max(a,b)));
-       entries.push({kind:'prevention',alert,entry,exit,text:String(alert.speed||'!').slice(0,2),title:`Prevención ${alert.speed||'—'} km/h · PK ${pkForScreen(alert.pkStart)} → ${pkForScreen(alert.pkEnd)}`});
-       continue;
+   const ranges=document.createElement('span');ranges.className='navStripRanges';ui.dots.parentElement.prepend(ranges);
+   const entries=stations.map(x=>({kind:'station',p:x.p,text:x.name,title:x.name}));
+   const first=stations[0].p,last=stations.at(-1).p,low=Math.min(first,last)-150,high=Math.max(first,last)+150;
+   const inRoute=p=>Number.isFinite(p)&&p>=low&&p<=high;
+   for(const signal of NAV_RAIL_SIGNALS){if(signal.via!==via)continue;const p=navSignalVisualPoint(signal);if(inRoute(p))entries.push({kind:'signal',p,text:signal.code,title:signal.code});}
+   for(const a of alerts){
+     const prevention=!a.dictatedNotice&&(!!a.bulletin||!!(a.useSpeed&&a.usePk&&a.pkStart&&a.pkEnd));
+     if(prevention){const p0=navVisualPoint(a.pkStart,via),p1=navVisualPoint(a.pkEnd,via);if(!Number.isFinite(p0)||!Number.isFinite(p1)||Math.max(p0,p1)<low||Math.min(p0,p1)>high)continue;
+       const p=sign*(Math.min(p0*sign,p1*sign)),q=sign*(Math.max(p0*sign,p1*sign));
+       entries.push({kind:'prevention',p,q,text:String(a.speed||'!'),title:`Prevención ${a.speed||'—'} · ${pkForScreen(a.pkStart)} → ${pkForScreen(a.pkEnd)}`});
+       const zone=document.createElement('span');zone.className='navStripRange';ranges.append(zone);ui.ranges.push({el:zone,p,q});continue;
      }
-     let entry=NaN;
-     if(alert.triggerMode==='pk'&&alert.triggerPk){
-       const point=navVisualPoint(alert.triggerPk,via);
-       if(!Number.isFinite(point))continue;
-       const frac=(point-start)/length;
-       // Los PK cercanos a la estación pueden diferir ligeramente de su anclaje geométrico.
-       // Conceder una tolerancia de borde solo para situarlos en el resumen visual.
-       const borderTolerance=Math.min(.12,120/Math.abs(length));
-       if(frac<-borderTolerance||frac>1+borderTolerance)continue;
-       entry=Math.max(0,Math.min(1,frac));
-     }else{
-       if(currentSegmentKey!==String(alert.segmentKey||''))continue;
-       entry=.06;
-     }
-     const label=navAlertShortText(alert)||'Aviso';
-     entries.push({kind:'notice',alert,entry,exit:entry,text:'!',title:label});
+     let p=NaN;if(a.triggerMode==='pk'&&a.triggerPk)p=navVisualPoint(a.triggerPk,via);else for(let i=0;i<stations.length-1;i++){if(canonicalVoiceSegmentKey(stations[i].name,stations[i+1].name)===String(a.segmentKey||'')){p=stations[i].p+(stations[i+1].p-stations[i].p)*.06;break;}}
+     if(inRoute(p))entries.push({kind:'notice',p,text:a.dictatedNotice?'DICTADO':'AVISO',title:navAlertShortText(a)||'Aviso'});
    }
-   // Referencias en el mismo tramo de la línea vertical, sin PK ni textos largos.
-   for(const signal of NAV_RAIL_SIGNALS){
-     if(signal.via!==via)continue;
-     const point=navSignalVisualPoint(signal);
-     if(!Number.isFinite(point))continue;
-     const frac=(point-start)/length;
-     if(frac<0||frac>1)continue;
-     entries.push({kind:'signal',alert:{id:'S-'+signal.index},entry:frac,exit:frac,
-       text:signal.code,title:signal.code});
-   }
-   if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip)&&currentSegmentKey===canonicalVoiceSegmentKey('El Sol','El Belloto')){
-     entries.push({kind:'notice',alert:{id:'BELLOTO_CUT'},entry:.88,exit:.88,text:'!',title:'Corte doble · Belloto'});
-   }
-   // Destacar en la propia línea los intervalos de prevención del tramo.
-   // Las posiciones ya están normalizadas: estación de salida abajo, destino arriba.
-   const ranges=document.createElement('span');ranges.className='navStripRanges';
+   if(trip.doubleCutBellotoArmed&&bellotoCutAvailable(trip))for(let i=0;i<stations.length-1;i++){if(canonicalVoiceSegmentKey(stations[i].name,stations[i+1].name)===canonicalVoiceSegmentKey('El Sol','El Belloto')){entries.push({kind:'notice',p:stations[i].p+(stations[i+1].p-stations[i].p)*.88,text:'AVISO',title:'Corte doble · Belloto'});break;}}
    for(const e of entries){
-     if(e.kind!=='prevention'||!(e.exit>e.entry))continue;
-     const zone=document.createElement('span');zone.className='navStripRange';
-     zone.style.top=((1-e.exit)*100).toFixed(3)+'%';
-     zone.style.height=((e.exit-e.entry)*100).toFixed(3)+'%';
-     ranges.append(zone);
-   }
-   ui.dots.parentElement.prepend(ranges);
-   entries.sort((a,b)=>a.entry-b.entry||String(a.alert?.id||'').localeCompare(String(b.alert?.id||'')));
-   for(const e of entries){
-     const marker=document.createElement('span');
-     const kindClass=e.kind==='prevention'?'prevention':e.kind==='signal'?'rail-signal':'notice';
-     marker.className='navStripMarker '+kindClass+(e.alert?.dictatedNotice?' dictated-notice':'');
-     const trueP=1-e.entry;
-     marker.style.left='1px';
-     marker.style.top=(trueP*100).toFixed(2)+'%';
-     marker.title=e.title;
-     marker.setAttribute('aria-label',e.title);
+     const kind=e.kind==='signal'?'rail-signal':e.kind;
+     const marker=document.createElement('span');marker.className='navStripMarker '+kind;marker.title=e.title;
      const shape=document.createElement('span');shape.className='navStripShape';
-     if(e.kind==='prevention'){
-       // Microtriángulo hueco: la velocidad se lee al costado como texto.
-       const ns='http://www.w3.org/2000/svg';
-       const svg=document.createElementNS(ns,'svg');
-       svg.setAttribute('class','navStripMiniTri');svg.setAttribute('viewBox','0 0 100 94');
-       svg.setAttribute('aria-hidden','true');
-       const path=document.createElementNS(ns,'path');
-       path.setAttribute('d','M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z');
-       svg.append(path);shape.append(svg);
-     }else if(e.kind==='signal'){
-       shape.append(navRailSignalIcon());
-     }else{
-       shape.textContent=e.alert?.dictatedNotice?'D':'!';
-     }
-     marker.append(shape);
-     ui.dots.append(marker);
-     const label=document.createElement('span');
-     label.className='navStripMiniLabel '+kindClass;
-     label.textContent=e.kind==='prevention'?String(e.text||'!'):e.kind==='signal'?e.text:(e.alert?.dictatedNotice?'DICTADO':'AVISO');
-     label.title=e.title;
-     ui.dots.append(label);
-     ui.markers.push({el:marker,labelEl:label,entry:e.entry,exit:e.exit,kind:e.kind,anchorP:trueP});
+     if(e.kind==='prevention'){shape.innerHTML='<svg class="navStripMiniTri" viewBox="0 0 100 94" aria-hidden="true"><path d="M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z"/></svg>';}
+     else{shape.className='navStripPoint';}
+     marker.append(shape);const label=document.createElement('span');label.className='navStripMiniLabel '+kind;label.textContent=e.text;label.title=e.title;
+     ui.dots.append(marker,label);ui.markers.push({...e,el:marker,labelEl:label});
    }
-   ui.layoutHeight=null;
-   navMiniArrangeMarkers();
  }
- // La longitud de la línea cambia si gira el teléfono o varía el alto del visor.
- if(ui.layoutHeight!==ui.dots.clientHeight&&ui.markers.length)navMiniArrangeMarkers();
- const estimatedUnsafe=position.mode==='EST.'&&position.uncertaintyM>NAV_DR_MAX_VISUAL_ERROR_M;
- const raw=!estimatedUnsafe&&Number.isFinite(position.chainage)?Math.max(0,Math.min(1,(position.chainage-start)/(end-start))):
-   Number.isFinite(position.fraction)?Math.max(0,Math.min(1,position.fraction)):null;
- if(raw===null){ui.you.hidden=true;}else{
-   // En GPS, aceptar corrección hacia atrás cuando la extrapolación se adelantó;
-   // los pequeños titubeos de GPS se ignoran. Fuera de GPS no retroceder artificialmente.
-   const p=position.mode==='GPS'?(ui.progress!==null&&Math.abs(raw-ui.progress)<.003?ui.progress:raw):
-      (ui.progress===null?raw:Math.max(ui.progress,raw));
-   ui.progress=p;
-   ui.you.hidden=false;
-   ui.you.style.top=((1-p)*100).toFixed(2)+'%';
+ const h=ui.dots.clientHeight;if(h<40)return;
+ const ahead=stations.map(x=>(x.p-current)*sign).filter(d=>d>15).sort((a,b)=>a-b);
+ const next=ahead[0]||0,following=ahead[1];
+ const span=Math.max(1200,next+Math.min(800,Math.max(200,(following??next+800)-next)));
+ if(!Number.isFinite(ui.drawnCurrent)||Math.abs(ui.drawnCurrent-current)>400)ui.drawnCurrent=current;else ui.drawnCurrent+=(current-ui.drawnCurrent)*.4;
+ if(!Number.isFinite(ui.drawnSpan))ui.drawnSpan=span;else ui.drawnSpan+=(span-ui.drawnSpan)*.28;
+ const anchor=h*2/3,pxPerM=(anchor-10)/Math.max(1,ui.drawnSpan);
+ const y=p=>anchor-(p-ui.drawnCurrent)*sign*pxPerM;
+ ui.you.hidden=false;ui.you.classList.toggle('is-estimated',position.mode!=='GPS');
+ for(const m of ui.markers){const pos=y(m.p),visible=pos>=7&&pos<=h-7;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible)continue;
+   const top=pos.toFixed(2)+'px';m.el.style.top=top;m.labelEl.style.top=top;
+   const active=m.kind==='prevention'&&(current-m.p)*sign>=0&&(m.q-current)*sign>0;m.el.classList.toggle('is-active',active);m.labelEl.classList.toggle('is-active',active);
  }
- const current=!estimatedUnsafe&&Number.isFinite(position.chainage)?(position.chainage-start)/(end-start):NaN;
- for(const m of ui.markers){
-   const active=m.kind==='signal'?false:m.kind==='prevention'
-     ?(Number.isFinite(current)&&current>=m.entry&&current<m.exit)
-     :(Number.isFinite(current)&&Math.abs(current-m.entry)<=0.045);
-   m.el.classList.toggle('is-active',active);
-   m.labelEl?.classList.toggle('is-active',active);
- }
+ for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
 }
 
 
@@ -6417,7 +6362,9 @@ function incidentReset(){incidentRuntime=null;}
 function incidentLocation(t,now){
  const via=gpsCurrentVia(t),snap=pkGlobalSnapshot(now);
  const from=t.route?.[t.pos],to=t.route?.[t.pos+1];
- const location={via,segment:from&&to?`${from} → ${to}`:'Tramo sin ubicar',pk:null,signal:null,signalDistanceM:null,accuracyM:null};
+ const location={via,segment:from&&to?`${from} → ${to}`:'Tramo sin ubicar',pk:null,signal:null,signalDistanceM:null,accuracyM:null,lat:null,lon:null};
+ const fix=gpsLast;
+ if(fix&&Number.isFinite(fix.ts)&&now>=fix.ts&&now-fix.ts<=3000&&Number.isFinite(fix.accuracy)&&fix.accuracy<=55&&Number.isFinite(fix.lat)&&Number.isFinite(fix.lon)){location.lat=fix.lat;location.lon=fix.lon;location.accuracyM=Math.round(fix.accuracy);}
  // No atribuir una señal a un PK extrapolado por tiempo dentro de una parada.
  if(!snap?.reliable||!Number.isFinite(snap.chainageM)||now-snap.timestamp>3000)return location;
  location.pk=snap.label;location.accuracyM=Math.round(snap.accuracy);
@@ -7107,7 +7054,8 @@ function aggregateStations(){
 function buildSessionReport(){
  const t=imuSession?.services?.[0];if(!t)return null;
  const m=serviceMetrics(t),checkpoints=navScheduleCheckpoints(t),plannedEnd=navScheduledStationAt(t,t.finalStation);
- const metrics=[['Tiempo total',fmtDuration(m.totalMs)],['Tiempo en tramos',fmtDuration(m.movingMs)],['Detención total',fmtDuration(m.dwellMs)],['Consentimiento total',fmtDuration(m.consentMs)],['Llegada programada',navScheduleClock(plannedEnd)],['Llegada real',t.arrivalConfirmed?navScheduleClock(t.endAt,true):'—']];
+ const totalTda=t.arrivalConfirmed&&Number.isFinite(t.endAt)&&Number.isFinite(plannedEnd)?t.endAt-plannedEnd:null;
+ const metrics=[['TDA total',navTdaText(totalTda)],['Tiempo total',fmtDuration(m.totalMs)],['Tiempo en tramos',fmtDuration(m.movingMs)],['Detención total',fmtDuration(m.dwellMs)],['Consentimiento total',fmtDuration(m.consentMs)],['Llegada programada',navScheduleClock(plannedEnd)],['Llegada real',t.arrivalConfirmed?navScheduleClock(t.endAt,true):'—']];
  const table=(headers,rows)=>`<table class="reportTable" style="border-collapse:collapse;width:100%;font-size:12px"><thead><tr>${headers.map(h=>`<th style="text-align:left;padding:6px;border-bottom:1px solid #888">${escHtml(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td style="padding:6px;border-bottom:1px solid #888">${escHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const stations=(t.route||[]).filter(st=>navScheduledStationAt(t,st)!==null).map(st=>{
    const mark=checkpoints.get(st),stop=(t.events||[]).find(e=>e.type==='ESTACION'&&e.label===st);
@@ -7115,19 +7063,19 @@ function buildSessionReport(){
    return [st,navScheduleClock(navScheduledStationAt(t,st)),mark?navScheduleClock(mark.at,true):'—',navTdaText(navStationDelay(t,st)),navScheduleClock(dep,true),stop&&st!==t.finalStation?fmtDuration(stop.durationMs):'—',stop&&st!==t.finalStation?fmtDuration(stop.consentMs||0):'—'];
  });
  const incidents=(t.events||[]).filter(e=>incidentTypes.has(e.type)).sort((a,b)=>a.startAt-b.startAt);
- const incidentRows=incidents.map(e=>[navScheduleClock(e.startAt,true),e.label,fmtTenths(e.durationMs),e.confidence||'—',e.incomplete?'Sin reanudación observada':'Cerrado']);
+ const incidentRows=incidents.map(e=>{const l=e.location||{};return [navScheduleClock(e.startAt,true),e.label,fmtTenths(e.durationMs),l.pk||'—',Number.isFinite(l.lat)?l.lat.toFixed(6):'—',Number.isFinite(l.lon)?l.lon.toFixed(6):'—',l.signal||'—',Number.isFinite(l.signalDistanceM)?String(l.signalDistanceM)+' m':'—',e.confidence||'—',e.incomplete?'Sin reanudación observada':'Cerrado'];});
  metrics.push(['Posibles ATPtazos',String(incidentCount(t))],['Detenciones operacionales / próximas a señal',String(incidents.length-incidentCount(t))],['Tiempo de incidencias dentro de tramos',fmtTenths(incidents.reduce((a,e)=>a+e.durationMs,0))]);
  const events=(t.events||[]).filter(e=>!incidentTypes.has(e.type)).map(e=>[e.type,e.label,navScheduleClock(e.endAt,true),fmtDuration(e.durationMs)]);
  const status=t.arrivalConfirmed?'COMPLETADO':'REGISTRO FINALIZADO';
- const body=`<div style="font-size:14px;font-weight:900;margin:8px 0">${escHtml(t.startStation||'—')} → ${escHtml(t.finalStation||'—')} · ${status}</div>`+table(['VARIABLE','VALOR'],metrics)+`<h4>ESTACIONES · TDA</h4>`+table(['ESTACIÓN','PROG.','SAL./LLEG.','TDA','SALIDA','DET.','CONS.'],stations)+`<h4>INCIDENCIAS</h4>`+table(['HORA','EVENTO / UBICACIÓN','DURACIÓN','CONFIANZA','CIERRE'],incidentRows)+`<h4>EVENTOS</h4>`+table(['TIPO','EVENTO','HORA','TIEMPO'],events);
- const text=[`Servicio ${t.serviceNumber} · ${t.startStation||'—'} → ${t.finalStation}`,status,...metrics.map(r=>r.join(': ')),'ESTACIONES · PROGRAMADA / REAL / TDA / SALIDA / DET. / CONS.',...stations.map(r=>r.join(' | ')),'INCIDENCIAS',...incidentRows.map(r=>r.join(' | ')),'EVENTOS',...events.map(r=>r.join(' | '))].join('\n');
+ const body=`<div style="font-size:14px;font-weight:900;margin:8px 0">${escHtml(t.startStation||'—')} → ${escHtml(t.finalStation||'—')} · ${status}</div>`+table(['VARIABLE','VALOR'],metrics)+`<h4>ESTACIONES · TDA</h4>`+table(['ESTACIÓN','PROG.','SAL./LLEG.','TDA','SALIDA','DET.','CONS.'],stations)+`<h4>INCIDENCIAS</h4>`+table(['HORA','EVENTO / UBICACIÓN','DURACIÓN','PK','LATITUD','LONGITUD','SEÑAL PRÓXIMA','DISTANCIA','CONFIANZA','CIERRE'],incidentRows)+`<h4>EVENTOS</h4>`+table(['TIPO','EVENTO','HORA','TIEMPO'],events);
+ const text=[`Servicio ${t.serviceNumber} · ${t.startStation||'—'} → ${t.finalStation}`,status,...metrics.map(r=>r.join(': ')),'ESTACIONES · PROGRAMADA / REAL / TDA / SALIDA / DET. / CONS.',...stations.map(r=>r.join(' | ')),'INCIDENCIAS · HORA / EVENTO / DURACIÓN / PK / LATITUD / LONGITUD / SEÑAL / DISTANCIA / CONFIANZA / CIERRE',...incidentRows.map(r=>r.join(' | ')),'EVENTOS',...events.map(r=>r.join(' | '))].join('\n');
  return {t,m,body,text};
 }
 function renderSessionReport(){
  const r=buildSessionReport();if(!r)return;
  imuLiveEl.classList.remove('show');imuSetupEl.style.display='none';imuSessionReport.classList.add('show');
  imuReportSub.textContent=`SERVICIO ${r.t.serviceNumber}`;imuReportContent.innerHTML=r.body;
- imuSendState.textContent=imuSession.sentAt?'Informe solicitado por correo.':'Informe pendiente de envío.';imuSendState.className='sendState';
+ renderReportSendStatus();
  updateValidationReportExport();
 }
 function buildEmailPayload(){
@@ -7136,15 +7084,46 @@ function buildEmailPayload(){
  const subject=`Informe servicio ${r.t.serviceNumber} · ${date}`;
  return {email:imuSession.email,subject,html:`<div style="font-family:Arial,sans-serif;color:#111;max-width:920px;margin:auto"><h2>${escHtml(subject)}</h2>${r.body}</div>`,text:r.text,sessionId:imuSession.id};
 }
-function sendSessionReport(){
-  if(!imuSession||imuSession.services.length!==1||imuSession.sentAt)return;
-  if(!REPORT_ENDPOINT||REPORT_ENDPOINT.includes('PEGAR_AQUI')){imuSendState.textContent='Falta configurar la URL del Apps Script de envío.';imuSendState.className='sendState bad';return;}
-  const payload=buildEmailPayload();if(!payload)return;
-  imuSendState.textContent='Enviando informe…';imuSendState.className='sendState';
-  const form=document.createElement('form');form.method='POST';form.action=REPORT_ENDPOINT;form.target='reportFrame';form.style.display='none';
-  const input=document.createElement('input');input.type='hidden';input.name='payload';input.value=JSON.stringify(payload);form.appendChild(input);document.body.appendChild(form);form.submit();form.remove();
-  imuSession.sentAt=Date.now();saveImuSession();setTimeout(()=>{imuSendState.textContent=`Envío solicitado a ${imuSession.email}.`;imuSendState.className='sendState';},800);
+// V8: conservar el contrato POST (campo payload) del Apps Script.
+// No confundir solicitud HTTP con confirmación del servidor ni con entrega en bandeja.
+let reportSending=false;
+function renderReportSendStatus(){
+ const st=imuSession?.reportSendStatus;
+ const labels={confirmed:'Envío confirmado por el servidor.',pending:'Informe pendiente de envío.',offline:'Sin conexión. Pendiente de envío.',sending:'Enviando informe…',unconfirmed:'Envío sin confirmar. Puedes descargar o reenviar.',error:'El servidor no confirmó el envío. Puedes descargar o reenviar.'};
+ imuSendState.textContent=labels[st]||(imuSession?.sentAt?'Envío anterior sin confirmación verificable.':'Informe pendiente de envío.');
+ imuSendState.className='sendState'+(st==='confirmed'?' ok':st==='error'||st==='unconfirmed'||st==='offline'?' bad':'');
+ document.getElementById('imuResendReportBtn').disabled=reportSending;
 }
+function reportAcknowledged(raw){
+ const value=String(raw||'').trim();
+ if(/^ok$/i.test(value))return true;
+ try{const j=JSON.parse(value);if(!j||typeof j!=='object'||j.error||j.ok===false||j.success===false)return false;return j.ok===true||j.success===true||['ok','success','sent'].includes(String(j.status||'').toLowerCase());}catch(e){return false;}
+}
+async function sendSessionReport(force=false){
+ const session=imuSession;
+ if(!session||session.services.length!==1||reportSending)return;
+ if(!force&&(session.sentAt||['confirmed','unconfirmed','error','sending'].includes(session.reportSendStatus)))return;
+ const payload=buildEmailPayload();if(!payload)return;
+ if(navigator.onLine===false){session.reportSendStatus='offline';saveImuSession();renderReportSendStatus();return;}
+ const update=(status)=>{session.reportSendStatus=status;if(imuSession===session){saveImuSession();renderReportSendStatus();}};
+ reportSending=true;session.reportAttemptAt=Date.now();update('sending');
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+ try{
+   const response=await fetch(REPORT_ENDPOINT,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)}),redirect:'follow',signal:controller.signal});
+   if(!response.ok){update('error');return;}
+   const raw=await response.text();
+   if(reportAcknowledged(raw)){session.sentAt=Date.now();update('confirmed');}
+   else update('unconfirmed');
+ }catch(e){update('unconfirmed');} // CORS o timeout: el servidor pudo haber enviado el correo.
+ finally{clearTimeout(timeout);reportSending=false;if(imuSession===session)renderReportSendStatus();}
+}
+function downloadSessionReport(){
+ const r=buildSessionReport();if(!r)return;
+ const html='<!doctype html><html lang="es"><meta charset="utf-8"><title>Informe de servicio</title><body style="font-family:Arial,sans-serif;color:#111"><h2>Servicio '+escHtml(r.t.serviceNumber)+'</h2>'+r.body+'</body></html>';
+ const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Informe_'+String(r.t.serviceNumber||'servicio').replace(/[^a-zA-Z0-9_-]/g,'_')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+addEventListener('online',()=>{if(imuSession?.reportSendStatus==='offline')sendSessionReport();});
 function finishImuTrip(auto=false,endAtOverride=null,preserveVoiceTimers=false){
   if(!imuOnlyTrip)return;const now=Date.now(),endAt=Number.isFinite(endAtOverride)?endAtOverride:now;
   if(!auto&&imuOnlyTrip.state==='MOVING'&&incidentRuntime?.candidate)incidentClose(imuOnlyTrip,incidentRuntime,Math.min(endAt,incidentRuntime.last),true);
@@ -7176,7 +7155,7 @@ function restoreImuSession(){
     const saved=JSON.parse(localStorage.getItem(IMU_SESSION_KEY)||'null');
     if(!saved||!saved.email||!Array.isArray(saved.services)||!saved.plannedCount)return;
     if(saved.services.length>1)return; saved.plannedCount=1;imuSession=saved;for(const previous of saved.services)navLearnFromTrip(previous);imuEmail.value=saved.email;imuServiceCount.value=saved.plannedCount;imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');renderImuSessionStatus();renderVoiceBar();voiceResetForm();
-    if(saved.services.length>=saved.plannedCount){imuSetupEl.style.display='none';renderSessionReport();if(saved.sentAt){imuSendState.textContent=`Envío solicitado a ${saved.email}.`;imuSendState.className='sendState ok';}else setTimeout(sendSessionReport,700);}
+    if(saved.services.length>=saved.plannedCount){imuSetupEl.style.display='none';if(saved.reportSendStatus==='sending')saved.reportSendStatus='unconfirmed';renderSessionReport();if(!saved.sentAt&&(!saved.reportSendStatus||['pending','offline'].includes(saved.reportSendStatus)))setTimeout(sendSessionReport,700);}
     else{imuSetupEl.style.display='block';fillImuDestination();applyNextDestinationSuggestion();}
   }catch(e){}
 }
@@ -7339,7 +7318,17 @@ validationExportBtn.addEventListener('click',exportValidationRun);
 validationReportExportBtn.addEventListener('click',exportValidationRun);
 imuNextServiceBtn.addEventListener('click',nextImuService);
 imuFinishBtn.addEventListener('click',()=>finishImuTrip(false));
-imuNewSessionBtn.addEventListener('click',resetImuSession);
+document.getElementById('imuResendReportBtn').addEventListener('click',()=>{
+ if(!imuSession||reportSending)return;
+ if((imuSession.sentAt||['unconfirmed','error'].includes(imuSession.reportSendStatus))&&!confirm('Un intento anterior pudo haber enviado el correo. ¿Reenviar igualmente?'))return;
+ sendSessionReport(true);
+});
+document.getElementById('imuDownloadReportBtn').addEventListener('click',downloadSessionReport);
+imuNewSessionBtn.addEventListener('click',()=>{
+ if(reportSending){return;}
+ if(imuSession?.services?.length&&imuSession.reportSendStatus!=='confirmed'&&!confirm('El correo no está confirmado. Descarga el informe antes de iniciar otro registro si necesitas conservarlo. ¿Continuar?'))return;
+ resetImuSession();
+});
 voiceOpenBtn.addEventListener('click',()=>openVoiceModal(false));
 imuQuickVoiceBtn.addEventListener('click',openQuickVoiceModal);
 imuBellotoCutBtn.addEventListener('click',armBellotoDoubleCut);
@@ -8160,6 +8149,68 @@ document.getElementById('dictationUndoBtn').addEventListener('click',()=>{
  dictationSession.lastSavedId=null;dictationUi.toast.hidden=true;
  if(imuOnlyTrip)try{navRender(Date.now());}catch(e){}
 });
+
+// V7.98: levantamiento independiente. Datos originales, sin calibrar ni editar el motor.
+(()=>{
+ const $=id=>document.getElementById(id), panel=$('surveyPanel'), btn=$('surveyOpen');
+ let run=null,watch=null,lock=null,dbPromise=null,saveTimer=null,saveChain=Promise.resolve(),storageOK=true,latest=null,markEditing=null,starting=false,reasonMark=null,imuListener=false,imuPermissionState="—",lastImuAt=null;
+ const status=(s)=>{$('surveyStatus').textContent=s;};
+ const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+ const db=()=>dbPromise||(dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('registro_levantamiento_v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('runs',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);}));
+ async function tx(mode,fn){const d=await db();return new Promise((resolve,reject)=>{const t=d.transaction('runs',mode);const req=fn(t.objectStore('runs'));t.oncomplete=()=>resolve(req.result);t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error);});}
+ function persist(){if(!run)return Promise.resolve();const target=run;saveChain=saveChain.catch(()=>{}).then(()=>tx('readwrite',s=>s.put(target))).then(()=>{storageOK=true;}).catch(()=>{storageOK=false;status('Almacenamiento no disponible · exporta antes de cerrar.');});return saveChain;}
+ function setOptions(el,items){el.replaceChildren();for(const item of items){const opt=document.createElement('option');opt.value=String(item.value);opt.textContent=item.label;el.append(opt);}}
+ function fillRefs(){const via=run?.status==='recording'?run.via:$('surveyVia').value;const kind=$('surveyKind').value;const direction=via==='via1'?1:-1;let items=[];
+  if(kind==='signal'){items=NAV_RAIL_SIGNALS.filter(s=>s.via===via).map(s=>({value:s.index,label:s.code+' · '+s.name+(s.pk?' · '+s.pk:''),pk:s.pk}));items.sort((a,b)=>direction*((parseFloat(String(a.pk).replace('/','.'))||0)-(parseFloat(String(b.pk).replace('/','.'))||0)));}
+  else if(kind==='station')items=(via==='via1'?STATIONS_PUERTO_LIMACHE:[...STATIONS_PUERTO_LIMACHE].reverse()).map(s=>({value:s,label:s}));
+  else if(kind==='pk')items=PK_CORRIDOR_REFERENCES.filter(r=>r[2]===via.slice(-1)).map(r=>({value:String(r[0]).replace('+','/'),label:String(r[0]).replace('+','/')+' · '+r[1]}));
+  setOptions($('surveyRef'),[{value:'',label:'Seleccionar referencia…'},...items]);$('surveyRef').disabled=!items.length;}
+ function sync(){const active=!!run&&run.status==='recording';$('surveyVia').disabled=active||starting;$('surveyPhone').disabled=active||starting;$('surveyStart').disabled=active||starting;$('surveyFinish').disabled=!active;$('surveyMark').disabled=!active;$('surveyNewSignal').disabled=!active;$('surveyUndo').disabled=!active||!run.marks.some(m=>!m.deletedAt);$('surveyExport').disabled=!run;$('surveyClose').disabled=active||starting;$('surveyStop').disabled=!active;$('surveyMove').disabled=!active;$('surveyImuStatus').textContent=`IMU ${imuPermissionState} · ${run?.imuSamples?.length||0} muestras`;$('surveyCount').textContent=run?.samples.length||0;$('surveyMarks').textContent=run?.marks.filter(m=>!m.deletedAt).length||0;$('surveyQuality').textContent=latest?`${latest.accuracy?.toFixed(1)??'—'} m`:'—';$('surveyAge').textContent=latest?`${Math.max(0,(Date.now()-latest.timestamp)/1000).toFixed(1)} s`:'—';$('surveyElapsed').textContent=run?fmtDuration((run.endedAt||Date.now())-run.startedAt):'00:00';}
+ function log(type,extra={}){if(run?.status==='recording')run.events.push({type,at:Date.now(),...extra});}
+ async function requestLock(){if(run?.status==='recording'&&document.visibilityState==='visible'&&navigator.wakeLock)try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen');}catch{}}
+ function captureImu(e){
+ if(run?.status!=='recording')return;
+ const t=Date.now(), mono=performance.now(),v=x=>Number.isFinite(x)?x:null,a=e.acceleration,g=e.accelerationIncludingGravity,r=e.rotationRate;
+ run.imuSamples.push([t,mono,v(e.interval),v(a?.x),v(a?.y),v(a?.z),v(g?.x),v(g?.y),v(g?.z),v(r?.alpha),v(r?.beta),v(r?.gamma)]);
+ if(lastImuAt!==null&&mono-lastImuAt>2000)log('imu_gap',{durationMs:mono-lastImuAt});lastImuAt=mono;
+ imuPermissionState='ACTIVO';
+ }
+ async function requestSurveyIMU(){try{if(typeof DeviceMotionEvent==='undefined')return 'NO DISPONIBLE';if(typeof DeviceMotionEvent.requestPermission==='function'&&await DeviceMotionEvent.requestPermission()!=='granted')return 'SIN PERMISO';return 'ESPERANDO MUESTRAS';}catch{return 'SIN PERMISO';}}
+ function clear(){if(imuListener){window.removeEventListener('devicemotion',captureImu);imuListener=false;}if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;}clearInterval(saveTimer);saveTimer=null;if(lock){lock.release().catch(()=>{});lock=null;}}
+ function onPosition(p){if(run?.status!=='recording')return;const c=p.coords;const s={seq:run.samples.length+1,timestamp:Number(p.timestamp),receivedAt:Date.now(),lat:c.latitude,lon:c.longitude,accuracy:c.accuracy,altitude:c.altitude,altitudeAccuracy:c.altitudeAccuracy,speedMps:c.speed,heading:c.heading};if(!Number.isFinite(s.timestamp)||!Number.isFinite(s.lat)||!Number.isFinite(s.lon))return;s.repeatedTimestamp=!!latest&&latest.timestamp===s.timestamp;run.samples.push(s);latest=s;status(storageOK?'GPS · registrando':'GPS activo · almacenamiento no disponible');sync();}
+ function onError(e){log('gps_error',{code:e.code,message:e.message});status(e.code===1?'Permiso GPS rechazado':e.code===2?'GPS sin posición':'GPS sin respuesta');if(e.code===1)finish('permission_denied');}
+ async function start(){if(starting||run?.status==='recording'||(imuOnlyTrip&&imuOnlyTrip.state!=='FINISHED')||running)return;if(!navigator.geolocation){status('GPS no disponible');return;}starting=true;sync();imuPermissionState=await requestSurveyIMU();try{await db();}catch{storageOK=false;}run={schema:'rail-survey-2',appVersion:'7.100',id:id(),via:$('surveyVia').value,direction:$('surveyVia').value==='via1'?'Puerto → Limache':'Limache → Puerto',phonePosition:$('surveyPhone').value.trim(),startedAt:Date.now(),endedAt:null,status:'recording',samples:[],marks:[],events:[],imuSamples:[],imuColumns:["timestamp","monotonicMs","intervalMs","ax","ay","az","gxWithGravity","gyWithGravity","gzWithGravity","rotationAlpha","rotationBeta","rotationGamma"],imuUnits:{acceleration:"m/s²",rotation:"deg/s"},imuPermission:imuPermissionState,captureOptions:{enableHighAccuracy:true,maximumAge:0,timeout:15000}};latest=null;markEditing=null;reasonMark=null;lastImuAt=null;$('surveyReason').hidden=true;$('surveyLastMotion').textContent='—';$('surveyEdit').hidden=true;renderMarks();fillRefs();if(imuPermissionState==='ESPERANDO MUESTRAS'){window.addEventListener('devicemotion',captureImu,{passive:true});imuListener=true;}starting=false;status('Esperando GPS…');sync();persist();try{watch=navigator.geolocation.watchPosition(onPosition,onError,run.captureOptions);}catch(e){log('gps_error',{message:String(e)});await finish('gps_error');return;}saveTimer=setInterval(()=>{persist();sync();},15000);requestLock();}
+ async function finish(reason='completed'){if(run?.status!=='recording')return;run.endedAt=Date.now();run.status=reason;run.imuPermissionFinal=imuPermissionState;clear();$('surveyReason').hidden=true;sync();await persist();status(storageOK?'Registro guardado · exporta el JSON':'No se guardó localmente · exporta el JSON ahora');refreshHistory();}
+ function markLocation(at){return {lastSampleSeq:latest?.seq??null,lastSampleAgeMs:latest?at-latest.timestamp:null,gps:latest?{lat:latest.lat,lon:latest.lon,accuracy:latest.accuracy,timestamp:latest.timestamp,speedMps:latest.speedMps}:null,gpsFresh:!!latest&&at-latest.timestamp>=0&&at-latest.timestamp<=3000,imuSampleSeq:run.imuSamples.length};}
+ const reasons={station:'Andén',atp:'ATP',red_signal:'Señal roja',operational:'Operacional',other:'Otra',unknown:'No identificado'};
+ function markMotion(kind){if(run?.status!=='recording')return;const at=Date.now();const mark={id:id(),kind,markedAt:at,via:run.via,...markLocation(at),deletedAt:null};
+   if(kind==='real_stop')mark.reason=null;
+   run.marks.push(mark);$('surveyLastMotion').textContent=(kind==='real_stop'?'Detención':'Movimiento')+' · '+new Date(at).toLocaleTimeString('es-CL');
+   if(kind==='real_stop')openReason(mark);renderMarks();sync();persist();
+ }
+ function openReason(mark){reasonMark=mark;$('surveyReason').hidden=false;$('surveyReasonTitle').textContent='MOTIVO · '+new Date(mark.markedAt).toLocaleTimeString('es-CL');updateReasonUI();}
+ function updateReasonUI(){if(!reasonMark)return;const r=reasonMark.reason;for(const b of $('surveyReasonButtons').querySelectorAll('button'))b.classList.toggle('selected',b.dataset.reason===r);
+   const ref=$('surveyCauseRef'),show=r==='station'||r==='red_signal';ref.hidden=!show;$('surveyCauseRefLabel').hidden=!show;
+   if(show){const opts=r==='station'?STATIONS_PUERTO_LIMACHE.map(n=>({value:n,label:n})):NAV_RAIL_SIGNALS.filter(x=>x.via===run.via).map(x=>({value:String(x.index),label:x.code+' · '+x.name}));setOptions(ref,[{value:'',label:'Sin identificar'},...opts]);ref.value=reasonMark.causeRef||'';}
+ }
+ function setReason(r){if(!reasonMark)return;reasonMark.reason=r;reasonMark.reasonAt=Date.now();reasonMark.causeRef=null;reasonMark.causeRefLabel=null;updateReasonUI();renderMarks();persist();}
+ function renderMarks(){const host=$('surveyMarkList');host.replaceChildren();if(!run)return;for(const m of run.marks.filter(x=>!x.deletedAt).slice().reverse()){
+   const row=document.createElement('div');row.className='surveyHistoryRow';const t=document.createElement('span');t.textContent=new Date(m.markedAt).toLocaleTimeString('es-CL')+' · '+(m.kind==='real_stop'?'Detención · '+(reasons[m.reason]||'Sin clasificar')+(m.causeRefLabel?' · '+m.causeRefLabel:''):m.kind==='real_move'?'Movimiento':m.code||m.name||m.pk||m.kind);row.append(t);
+   if(m.kind==='real_stop'){const b=document.createElement('button');b.textContent='Motivo';b.disabled=run.status!=='recording';b.onclick=()=>{openReason(m);$('surveyReason').scrollIntoView({block:'nearest'});};row.append(b);}host.append(row);
+ }}
+ $('surveyStop').onclick=()=>markMotion('real_stop');$('surveyMove').onclick=()=>markMotion('real_move');
+ for(const b of $('surveyReasonButtons').querySelectorAll('button'))b.onclick=()=>setReason(b.dataset.reason);
+ $('surveyCauseRef').onchange=()=>{if(!reasonMark)return;reasonMark.causeRef=$('surveyCauseRef').value||null;reasonMark.causeRefLabel=reasonMark.causeRef?$('surveyCauseRef').selectedOptions[0]?.textContent:null;renderMarks();persist();};
+ $('surveyReasonDone').onclick=()=>{if(reasonMark&&!reasonMark.reason)setReason('unknown');reasonMark=null;$('surveyReason').hidden=true;};
+ function addMark(newSignal=false){if(run?.status!=='recording')return;const at=Date.now(),kind=newSignal?'new_signal':$('surveyKind').value,ref=newSignal?'':$('surveyRef').value;if(!newSignal&&['signal','station'].includes(kind)&&!ref){status('Selecciona la referencia antes de marcar');return;}const known=kind==='signal'?NAV_RAIL_SIGNALS.find(s=>String(s.index)===ref&&s.via===run.via):null;const mark={id:id(),kind,markedAt:at,via:run.via,referenceId:ref||null,name:known?.name||(kind==='station'?ref:null),code:known?.code||null,pk:known?.pk||(kind==='pk'?ref||null:null),...markLocation(at),deletedAt:null};run.marks.push(mark);renderMarks();markEditing=mark;$('surveyEdit').hidden=false;$('surveyMarkName').value=mark.name||'';$('surveyMarkCode').value=mark.code||'';$('surveyMarkPk').value=mark.pk||'';$('surveyMarkNote').value='';$('surveyEditTitle').textContent=newSignal?'SEÑAL NUEVA · MARCA GUARDADA':'MARCA GUARDADA';status(latest&&at-latest.timestamp<=3000?'Marca registrada':'Marca registrada · GPS ausente o antiguo');sync();persist();}
+ function editMark(){if(!markEditing)return;markEditing.name=$('surveyMarkName').value.trim()||null;markEditing.code=$('surveyMarkCode').value.trim()||null;markEditing.pk=$('surveyMarkPk').value.trim()||null;markEditing.note=$('surveyMarkNote').value.trim();markEditing.editedAt=Date.now();markEditing=null;renderMarks();$('surveyEdit').hidden=true;persist();}
+ function undo(){const m=run?.marks.filter(x=>!x.deletedAt).at(-1);if(!m)return;m.deletedAt=Date.now();if(reasonMark===m){reasonMark=null;$('surveyReason').hidden=true;}renderMarks();if(markEditing===m){markEditing=null;$('surveyEdit').hidden=true;}sync();persist();status('Última marca anulada');}
+ function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+ function exportRun(r){download(r,`Levantamiento_${r.via}_${new Date(r.startedAt).toISOString().replace(/[:.]/g,'-')}.json`);}
+ async function refreshHistory(){const host=$('surveyHistory');host.replaceChildren();try{const rows=await tx('readonly',s=>s.getAll());rows.sort((a,b)=>b.startedAt-a.startedAt);for(const r of rows){const item=document.createElement('div');item.className='surveyHistoryRow';const t=document.createElement('span');t.textContent=`Vía ${r.via.slice(-1)} · ${new Date(r.startedAt).toLocaleString('es-CL')} · ${r.samples.length} muestras · ${r.status==='recording'&&r.id!==run?.id?'interrumpido':r.status==='completed'?'finalizado':r.status}`;const b=document.createElement('button');b.type='button';b.textContent='JSON';b.onclick=()=>exportRun(r.id===run?.id?run:r);item.append(t,b);host.append(item);} $('surveyExportAll').disabled=!rows.length;}catch{host.textContent='Historial no disponible';$('surveyExportAll').disabled=true;}}
+ btn.onclick=()=>{if((imuOnlyTrip&&imuOnlyTrip.state!=='FINISHED')||running)return;panel.hidden=false;fillRefs();sync();renderMarks();refreshHistory();};$('surveyClose').onclick=()=>{if(run?.status!=='recording'&&!starting)panel.hidden=true;};$('surveyVia').onchange=fillRefs;$('surveyKind').onchange=fillRefs;$('surveyStart').onclick=start;$('surveyFinish').onclick=()=>{if(confirm('¿Finalizar levantamiento?')){editMark();finish();}};$('surveyMark').onclick=()=>{editMark();addMark(false);};$('surveyNewSignal').onclick=()=>{editMark();addMark(true);};$('surveySaveMark').onclick=editMark;$('surveyUndo').onclick=undo;$('surveyExport').onclick=()=>{editMark();if(run)exportRun(run);};$('surveyExportAll').onclick=async()=>{try{await saveChain;const rows=await tx('readonly',s=>s.getAll());if(run){const i=rows.findIndex(x=>x.id===run.id);if(i>=0)rows[i]=run;else rows.push(run);}download({schema:'rail-survey-bundle-2',runs:rows},'Levantamientos_ferroviarios.json');}catch{status('No se pudo exportar el historial');}};
+ document.addEventListener('visibilitychange',()=>{if(run?.status!=='recording')return;log('visibility',{state:document.visibilityState});persist();if(document.visibilityState==='visible')requestLock();});window.addEventListener('pagehide',()=>{if(run?.status==='recording'){log('pagehide');persist();}});
+})();
 
 </script>
 </body>
