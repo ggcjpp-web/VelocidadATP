@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.4 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.5 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1199,12 +1199,13 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.4</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.5</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
           <div class="imuField wide"><label>MAIL PARA EL INFORME</label><input id="imuEmail" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.cl"></div>
           <input id="imuServiceCount" type="hidden" value="1">
+          <button id="imuTestMailBtn" type="button" class="ghostBtn">PROBAR CORREO</button><div id="imuTestMailState" class="sendState" aria-live="polite"></div>
         </div>
         <div class="bulletinSetupBox"><div class="bulletinSetupTitle">BOLETÍN DE VÍA</div><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026 01:29</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>CARGAR BOLETÍN PDF</button></div>
         <button id="imuSessionStartBtn" class="primary" style="width:100%;margin-top:11px;padding:15px">CONTINUAR</button>
@@ -7137,38 +7138,80 @@ function buildEmailPayload(){
  const subject=`Informe servicio ${r.t.serviceNumber} · ${date}`;
  return {email:imuSession.email,subject,html:`<div style="font-family:Arial,sans-serif;color:#111;max-width:920px;margin:auto"><h2>${escHtml(subject)}</h2>${r.body}</div>`,text:r.text,sessionId:imuSession.id};
 }
-// V8: conservar el contrato POST (campo payload) del Apps Script.
-// No confundir solicitud HTTP con confirmación del servidor ni con entrega en bandeja.
+// V8.5: POST simple y recibo separado de solo lectura; no interpretar una respuesta opaca como envío.
 let reportSending=false;
+let reportTestSending=false;
 function renderReportSendStatus(){
  const st=imuSession?.reportSendStatus;
- const labels={confirmed:'Envío confirmado por el servidor.',pending:'Informe pendiente de envío.',offline:'Sin conexión. Pendiente de envío.',sending:'Enviando informe…',unconfirmed:'Envío sin confirmar. Puedes descargar o reenviar.',error:'El servidor no confirmó el envío. Puedes descargar o reenviar.'};
- imuSendState.textContent=labels[st]||(imuSession?.sentAt?'Envío anterior sin confirmación verificable.':'Informe pendiente de envío.');
+ const labels={confirmed:'Envío aceptado por Google.',pending:'Informe pendiente de envío.',offline:'Sin conexión. Pendiente de envío.',sending:'Enviando informe…',unconfirmed:'Envío sin confirmar. Verifica la versión del Script y sus ejecuciones.',error:'No se pudo enviar el informe.'};
+ const detail=imuSession?.reportSendDetail||'';
+ imuSendState.textContent=(labels[st]||(imuSession?.sentAt?'Envío anterior sin confirmación verificable.':'Informe pendiente de envío.'))+(detail?' '+detail:'');
  imuSendState.className='sendState'+(st==='confirmed'?' ok':st==='error'||st==='unconfirmed'||st==='offline'?' bad':'');
  document.getElementById('imuResendReportBtn').disabled=reportSending;
 }
-function reportAcknowledged(raw){
- const value=String(raw||'').trim();
- if(/^ok$/i.test(value))return true;
- try{const j=JSON.parse(value);if(!j||typeof j!=='object'||j.error||j.ok===false||j.success===false)return false;return j.ok===true||j.success===true||['ok','success','sent'].includes(String(j.status||'').toLowerCase());}catch(e){return false;}
+function reportRandomToken(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function reportReadReceipt(attempt){
+ // JSONP público solo para recibo de estado con token aleatorio, sin datos del informe.
+ return new Promise(resolve=>{
+   const name='rfMailAck_'+reportRandomToken(), script=document.createElement('script');
+   let done=false,timer;
+   const finish=value=>{if(done)return;done=true;clearTimeout(timer);script.remove();delete window[name];resolve(value);};
+   window[name]=value=>finish(value&&typeof value==='object'?value:null);
+   const url=new URL(REPORT_ENDPOINT);
+   url.searchParams.set('mode','receipt');url.searchParams.set('attempt',attempt);url.searchParams.set('callback',name);
+   script.src=url.href;script.async=true;script.onerror=()=>finish(null);
+   script.onload=()=>finish(null);
+   timer=setTimeout(()=>finish(null),5500);document.head.append(script);
+ });
+}
+async function reportTransport(payload){
+ if(navigator.onLine===false)return {state:'offline',detail:''};
+ const attempt=reportRandomToken(),controller=new AbortController();
+ const postTimeout=setTimeout(()=>controller.abort(),30000);
+ let postError=false;
+ // Se envía una sola solicitud POST por intento; los GET siguientes jamás envían correo.
+ const request=fetch(REPORT_ENDPOINT,{method:'POST',mode:'no-cors',credentials:'omit',body:new URLSearchParams({payload:JSON.stringify(payload),attempt}),redirect:'follow',signal:controller.signal})
+   .catch(()=>{postError=true;}).finally(()=>clearTimeout(postTimeout));
+ const deadline=Date.now()+45000;
+ try{
+   while(Date.now()<deadline){
+     await new Promise(r=>setTimeout(r,1300));
+     const ack=await reportReadReceipt(attempt);
+     if(ack?.ok===true&&['sent','duplicate'].includes(ack.status))return {state:'confirmed',detail:ack.status==='duplicate'?'Este informe ya había sido enviado.':''};
+     if(ack?.status==='error')return {state:'error',detail:String(ack.message||ack.code||'Error del servidor.').slice(0,240)};
+   }
+   return {state:'unconfirmed',detail:postError?'Sin respuesta de Google. Revisa la conexión y la implementación.':'No se recibió el recibo. Comprueba que el Script de correo V2 esté publicado.'};
+ }finally{clearTimeout(postTimeout);controller.abort();}
 }
 async function sendSessionReport(force=false){
  const session=imuSession;
  if(!session||session.services.length!==1||reportSending)return;
  if(!force&&(session.sentAt||['confirmed','unconfirmed','error','sending'].includes(session.reportSendStatus)))return;
  const payload=buildEmailPayload();if(!payload)return;
- if(navigator.onLine===false){session.reportSendStatus='offline';saveImuSession();renderReportSendStatus();return;}
- const update=(status)=>{session.reportSendStatus=status;if(imuSession===session){saveImuSession();renderReportSendStatus();}};
+ const update=(status,detail='')=>{session.reportSendStatus=status;session.reportSendDetail=detail;if(imuSession===session){saveImuSession();renderReportSendStatus();}};
+ if(navigator.onLine===false){update('offline');return;}
  reportSending=true;session.reportAttemptAt=Date.now();update('sending');
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
  try{
-   const response=await fetch(REPORT_ENDPOINT,{method:'POST',body:new URLSearchParams({payload:JSON.stringify(payload)}),redirect:'follow',signal:controller.signal});
-   if(!response.ok){update('error');return;}
-   const raw=await response.text();
-   if(reportAcknowledged(raw)){session.sentAt=Date.now();update('confirmed');}
-   else update('unconfirmed');
- }catch(e){update('unconfirmed');} // CORS o timeout: el servidor pudo haber enviado el correo.
- finally{clearTimeout(timeout);reportSending=false;if(imuSession===session)renderReportSendStatus();}
+   const result=await reportTransport(payload);
+   if(result.state==='confirmed')session.sentAt=Date.now();
+   update(result.state,result.detail);
+ }catch(e){update('unconfirmed','No fue posible verificar la solicitud.');}
+ finally{reportSending=false;if(imuSession===session)renderReportSendStatus();}
+}
+async function testReportMail(){
+ if(reportTestSending)return;
+ const email=(imuEmail.value||'').trim(),el=document.getElementById('imuTestMailState'),btn=document.getElementById('imuTestMailBtn');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
+ reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
+ try{
+   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.5',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
+   const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
+   el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
+   el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
+ }catch(e){el.textContent='No se pudo verificar la prueba.';el.className='sendState bad';}
+ finally{reportTestSending=false;btn.disabled=false;}
 }
 function downloadSessionReport(){
  const r=buildSessionReport();if(!r)return;
@@ -7361,6 +7404,7 @@ visionModeBtn.addEventListener('click',()=>chooseMode('vision'));
 imuModeBtn.addEventListener('click',()=>chooseMode('imu'));
 imuBackBtn.addEventListener('click',()=>{if(!imuOnlyTrip)resetMode();});
 imuSessionStartBtn.addEventListener('click',startImuSession);
+document.getElementById('imuTestMailBtn').addEventListener('click',testReportMail);
 imuArmBtn.addEventListener('click',armImuTrip);
 imuDestination.addEventListener('change',syncImuDestinationUi);
 imuDestinationOther.addEventListener('change',syncImuDestinationUi);
