@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.3 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.4 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1199,7 +1199,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.3</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.4</span></div><div class="topActions"><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
         <div class="imuSessionGrid">
@@ -4607,7 +4607,15 @@ function navMiniArrangeMarkers(){
  if(ui.lastArgs)navMiniRouteRender(...ui.lastArgs);
 }
 addEventListener('resize',navMiniArrangeMarkers);
-// V8.3: ventana fija de 4 km, 3 km hacia delante y 1 km hacia atrás.
+// V8.4: escala adaptable a la longitud del tramo activo (650–4000 m).
+// El siguiente andén ocupa aproximadamente el 70% de la altura al salir,
+// salvo tramos muy largos o muy cortos. La posición del tren sigue fija.
+function navStripTargetSpan(fromP,toP,previousSpan){
+ if(Number.isFinite(fromP)&&Number.isFinite(toP)&&Math.abs(toP-fromP)>10){
+   return clamp(Math.abs(toP-fromP)/.70,650,4000);
+ }
+ return Number.isFinite(previousSpan)?previousSpan:4000;
+}
 // La escala es visual y no participa en el cálculo del PK ni en el detector.
 function navMiniRouteRender(trip,position,from,to){
  const ui=navMiniRoute;if(!ui.root)return;
@@ -4620,13 +4628,13 @@ function navMiniRouteRender(trip,position,from,to){
  const unreliable=position.mode!=='GPS'&&(position.mode!=='EST.'||!Number.isFinite(position.uncertaintyM)||position.uncertaintyM>NAV_DR_MAX_VISUAL_ERROR_M);
  const key=String(trip.id||trip.serviceNumber||'')+'|'+via+'|'+route.join('|');
  if(trip.locationPending||!stations.length||!Number.isFinite(current)||(unreliable&&trip.state!=='FINISHED')){
-   ui.root.hidden=true;ui.you.hidden=true;ui.signature=null;ui.segmentKey=null;ui.drawnCurrent=null;return;
+   ui.root.hidden=true;ui.you.hidden=true;ui.signature=null;ui.segmentKey=null;ui.drawnCurrent=null;ui.drawnSpan=null;ui.scaleAt=null;return;
  }
  ui.root.hidden=false;
  const alerts=voiceAlerts().filter(a=>voiceEligible(a,trip));
  const signature=key+'|'+JSON.stringify(alerts.map(a=>[a.id,a.pkStart,a.pkEnd,a.triggerPk,a.segmentKey,a.speed,a.enabled,a.customText,a.preset,a.dictatedNotice]))+'|'+!!trip.doubleCutBellotoArmed;
  if(ui.signature!==signature){
-   if(ui.segmentKey!==key){ui.drawnCurrent=null;}
+   if(ui.segmentKey!==key){ui.drawnCurrent=null;ui.drawnSpan=null;ui.scaleAt=null;}
    ui.segmentKey=key;ui.signature=signature;ui.markers=[];ui.ranges=[];ui.dots.replaceChildren();
    ui.root.querySelector('.navStripRanges')?.remove();
    const ranges=document.createElement('span');ranges.className='navStripRanges';ui.dots.parentElement.prepend(ranges);
@@ -4670,9 +4678,20 @@ function navMiniRouteRender(trip,position,from,to){
    }
  }
  const h=ui.dots.clientHeight;if(h<40)return;
- // Escala constante: toda la altura equivale a 4000 m.
+ // Escala visual adaptable: conserva 75% por delante y 25% por detrás.
+ // El cambio de escala es progresivo al cambiar de tramo, sin alterar PK ni detección.
  if(!Number.isFinite(ui.drawnCurrent)||Math.abs(ui.drawnCurrent-current)>400)ui.drawnCurrent=current;else ui.drawnCurrent+=(current-ui.drawnCurrent)*.4;
- const anchor=h*.75,pxPerM=h/4000;
+ const targetSpan=navStripTargetSpan(stationRailChainageM(from,via),stationRailChainageM(to,via),ui.targetSpan);
+ ui.targetSpan=targetSpan;
+ const scaleNow=performance.now();
+ if(!Number.isFinite(ui.drawnSpan)||!Number.isFinite(ui.scaleAt))ui.drawnSpan=targetSpan;
+ else {
+   const dt=clamp(scaleNow-ui.scaleAt,0,1000);
+   ui.drawnSpan+=(targetSpan-ui.drawnSpan)*(1-Math.exp(-dt/650));
+   if(Math.abs(targetSpan-ui.drawnSpan)<1)ui.drawnSpan=targetSpan;
+ }
+ ui.scaleAt=scaleNow;
+ const anchor=h*.75,pxPerM=h/ui.drawnSpan;
  const y=p=>anchor-(p-ui.drawnCurrent)*sign*pxPerM;
  ui.you.hidden=false;ui.you.classList.toggle('is-estimated',position.mode!=='GPS');
  const visiblePk=[];
