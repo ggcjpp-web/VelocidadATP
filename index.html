@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.12 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.13 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1192,6 +1192,15 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navStripStatus{position:absolute;bottom:-7px;left:0;max-width:100%;font-size:8px;line-height:1;letter-spacing:.015em;color:#a9c5c5;white-space:nowrap;text-shadow:0 1px 3px #071719}
 #navStripStatus[hidden]{display:none!important}
 
+
+/* V8.13 · Tipografía ampliada y estaciones a la izquierda del esquema. */
+#navSegmentStrip .navStripLine{left:clamp(37px,12cqw,49px)!important}
+#navSegmentStrip .navStripMiniLabel{left:12px!important;font-size:clamp(14px,4.65cqw,20px)!important;line-height:1.05!important}
+#navSegmentStrip .navStripMiniLabel.station{left:auto!important;right:9px!important;text-align:right;font-size:clamp(17px,5.4cqw,23px)!important;line-height:1!important}
+#navSegmentStrip .navStripMiniLabel::before{display:none!important}
+#navSegmentStrip .navStripTextLead{position:absolute;right:100%;top:50%;height:1px;background:var(--strip-leader-color,#8ea8ae);transform-origin:100% 50%;pointer-events:none}
+#navSegmentStrip .navStripMiniLabel.station .navStripTextLead{right:auto;left:100%;transform-origin:0 50%}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1224,7 +1233,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.12</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.13</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración del visor">
         <div class="laserSettingsHead">CONFIGURACIÓN DEL VISOR</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del puntero</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -4918,7 +4927,8 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
    ui.segmentKey=key;ui.signature=signature;ui.markers=[];ui.ranges=[];ui.dots.replaceChildren();
    ui.root.querySelector('.navStripRanges')?.remove();
    const ranges=document.createElement('span');ranges.className='navStripRanges';ui.dots.parentElement.prepend(ranges);
-   const entries=stations.map(x=>({kind:'station',p:x.p,text:x.name,title:x.name}));
+   const stationCodes={'Limache':'LI','Peñablanca':'PE','Sargento Aldea':'SA','Villa Alemana':'VA','La Concepción':'CO','Las Américas':'AM','El Belloto':'EB','El Sol':'SO','Quilpué':'QU','Valencia':'VL','El Salto':'ES','Chorrillos':'CH','Hospital':'HO','Viña del Mar':'VM','Miramar':'MI','Recreo':'RE','Portales':'PO','Barón':'BA','Francia':'FR','Bellavista':'BE','Puerto':'PU'};
+   const entries=stations.map(x=>({kind:'station',p:x.p,text:stationCodes[x.name]||x.name,title:x.name}));
    const first=stations[0].p,last=stations.at(-1).p,low=Math.min(first,last)-150,high=Math.max(first,last)+150;
    const inRoute=p=>Number.isFinite(p)&&p>=low&&p<=high;
    // Solo el último poste observado de cada kilómetro, independiente del sentido.
@@ -4954,7 +4964,8 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
      if(e.kind==='prevention'){shape.innerHTML='<svg class="navStripMiniTri" viewBox="0 0 100 94" aria-hidden="true"><path d="M45.5 8.5 Q50 0 54.5 8.5 L95.6 78.2 Q100 87.5 89.5 87.5 L10.5 87.5 Q0 87.5 4.4 78.2 Z"/></svg>';}
      else{shape.className='navStripPoint';}
      marker.append(shape);const label=document.createElement('span');label.className='navStripMiniLabel '+kind;label.textContent=e.text;label.title=e.title;
-     ui.dots.append(marker,label);ui.markers.push({...e,el:marker,labelEl:label});
+     const lead=document.createElement('span');lead.className='navStripTextLead';label.append(lead);
+     ui.dots.append(marker,label);ui.markers.push({...e,el:marker,labelEl:label,lead});
    }
  }
  const h=ui.dots.clientHeight;if(h<40)return;
@@ -4973,24 +4984,35 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
  const anchor=h*(4000/4500),pxPerM=h/ui.drawnSpan;
  const y=p=>anchor-(p-ui.drawnCurrent)*sign*pxPerM;
  ui.you.hidden=!confirmed;ui.you.classList.toggle('is-estimated',!visualGps);ui.you.title=hold?'Última posición visual estimada':visualGps?'Posición visual sincronizada con GPS':'Posición visual estimada';ui.you.setAttribute('aria-label',ui.you.title);
- const visiblePk=[];
+ const visibleLeft=[],visibleRight=[];
  for(const m of ui.markers){const pos=y(m.p),visible=pos>=0&&pos<=h;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible){m.el.classList.remove('is-active');m.labelEl.classList.remove('is-active');continue;}
    const top=pos.toFixed(2)+'px';m.el.style.top=top;m.labelEl.style.top=top;
-   if(m.kind==='pk-boundary'){visiblePk.push({m,pos});continue;}
+   (m.kind==='pk-boundary'||m.kind==='station'?visibleLeft:visibleRight).push({m,pos});
+   if(m.kind==='pk-boundary')continue;
    const active=m.kind==='prevention'&&confirmed&&!hold&&position?.via===via&&Number.isFinite(rawCurrent)&&((position.mode==='GPS'&&gpsGood)||(position.mode==='EST.'&&now-(ui.sceneAt??0)<=350&&position.uncertaintyM<=NAV_DR_MAX_VISUAL_ERROR_M))&&(rawCurrent-m.p)*sign>=0&&(m.q-rawCurrent)*sign>0;m.el.classList.toggle('is-active',active);m.labelEl.classList.toggle('is-active',active);
  }
- // Separar solamente los microtextos que se superponen; las marcas permanecen
- // en sus coordenadas originales. El conector llega a la marca real.
- visiblePk.sort((a,b)=>a.pos-b.pos||((b.m.p-a.m.p)*sign));
- const pad=6,gap=Math.min(11,Math.max(1,(h-2*pad)/Math.max(1,visiblePk.length-1)));
- const labels=visiblePk.map(x=>clamp(x.pos,pad,h-pad));
- for(let i=1;i<labels.length;i++)labels[i]=Math.max(labels[i],labels[i-1]+gap);
- if(labels.length&&labels.at(-1)>h-pad){labels[labels.length-1]=h-pad;for(let i=labels.length-2;i>=0;i--)labels[i]=Math.min(labels[i],labels[i+1]-gap);}
- for(let i=0;i<visiblePk.length;i++){
-   const {m,pos}=visiblePk[i],labelY=labels[i],dy=pos-labelY,dx=10.5;
-   m.labelEl.style.top=labelY.toFixed(2)+'px';
-   m.lead.style.width=Math.hypot(dx,dy).toFixed(2)+'px';m.lead.style.transform=`translateY(-50%) rotate(${Math.atan2(dy,dx)}rad)`;
+ // Separación por columna: los símbolos conservan su PK y cada conector
+ // sigue apuntando a la posición real, incluso si su texto requiere desplazamiento.
+ function arrangeLabels(items,leftSide){
+   items.sort((a,b)=>a.pos-b.pos||((b.m.p-a.m.p)*sign));
+   if(!items.length)return;
+   const half=items.map(({m})=>Math.max(3,m.labelEl.offsetHeight/2));
+   const need=half.reduce((sum,v)=>sum+2*v,0),gap=Math.max(0,Math.min(2,(h-need)/Math.max(1,items.length-1)));
+   const ys=items.map(({pos},i)=>clamp(pos,half[i],Math.max(half[i],h-half[i])));
+   for(let i=1;i<ys.length;i++)ys[i]=Math.max(ys[i],ys[i-1]+half[i-1]+half[i]+gap);
+   if(ys.at(-1)>h-half.at(-1)){
+     ys[ys.length-1]=h-half.at(-1);
+     for(let i=ys.length-2;i>=0;i--)ys[i]=Math.min(ys[i],ys[i+1]-half[i+1]-half[i]-gap);
+   }
+   // En una concentración extrema se conserva la marca; ningún dato se elimina.
+   for(let i=0;i<items.length;i++){
+     const {m,pos}=items[i],labelY=clamp(ys[i],half[i],Math.max(half[i],h-half[i])),dy=pos-labelY,dx=10.5;
+     m.labelEl.style.top=labelY.toFixed(2)+'px';
+     m.lead.style.width=Math.hypot(dx,dy).toFixed(2)+'px';
+     m.lead.style.transform=`translateY(-50%) rotate(${Math.atan2(leftSide?dy:-dy,dx)}rad)`;
+   }
  }
+ arrangeLabels(visibleLeft,true);arrangeLabels(visibleRight,false);
  for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
 }
 
@@ -7498,7 +7520,7 @@ async function testReportMail(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
  reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
  try{
-   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.12',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
+   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.13',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
    const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
    el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
    el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
