@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.15 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.16 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1170,8 +1170,8 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 #navDisplaySettings #navLaserHex{width:105px;box-sizing:border-box;font:600 14px monospace;padding:8px;text-transform:uppercase;text-align:center;background:#101b1e;border:1px solid #496467;border-radius:8px;color:#e1f5f2}
 #navDisplaySettings .laserSettingsActions{display:flex;gap:8px;margin-top:14px}#navDisplaySettings .laserSettingsActions button{flex:1;font-size:12px;min-height:42px}
 #navSegmentStrip .navStripMarker .navStripPoint{width:5px;height:5px;display:block;border-radius:50%;background:#97aab0;box-shadow:none}
-#navSegmentStrip .navStripMarker.station .navStripPoint{width:8px;height:8px;background:#73e7c0;border-radius:2px}
-#navSegmentStrip .navStripMiniLabel.station{color:#7ff0c8;font-weight:950!important;font-size:clamp(13px,3.9cqw,17px)!important;--strip-leader-color:#73e7c0}
+#navSegmentStrip .navStripMarker.station .navStripPoint{width:8px;height:8px;background:#6c8494;border-radius:2px}
+#navSegmentStrip .navStripMiniLabel.station{color:#879eae;font-weight:800!important;font-size:clamp(13px,3.9cqw,17px)!important;--strip-leader-color:#6c8494}
 #navSegmentStrip .navStripMiniLabel{left:18px!important}
 #navSegmentStrip .navStripMiniLabel::before{width:18px!important}
 #navSegmentStrip .navStripMarker[hidden],#navSegmentStrip .navStripMiniLabel[hidden],#navSegmentStrip .navStripRange[hidden]{display:none!important}
@@ -1233,7 +1233,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.15</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.16</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración del visor">
         <div class="laserSettingsHead">CONFIGURACIÓN DEL VISOR</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del puntero</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -7520,7 +7520,7 @@ async function testReportMail(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
  reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
  try{
-   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.15',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
+   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.16',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
    const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
    el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
    el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
