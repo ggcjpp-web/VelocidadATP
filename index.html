@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.17 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.19 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1233,7 +1233,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.17</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand">REGISTRO <span>V8.19</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración del visor">
         <div class="laserSettingsHead">CONFIGURACIÓN DEL VISOR</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del puntero</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1760,17 +1760,26 @@ function estimatedConsentMs(dwellMs){return Math.max(0,(Number(dwellMs)||0)-CONS
 const STATION_DEPARTURE_GPS_HOLD_MS=650;
 const STATION_DEPARTURE_IMU_WITH_GPS_MS=850;
 const STATION_DEPARTURE_IMU_ONLY_MS=1700;
-// V7.40: coherencia temporal. Un recorrido de menos de 80 s no se puede
-// adjudicar a la siguiente estación, aunque el GPS desaparezca en el túnel.
-// Se valida contra la HORA FÍSICA RETROSPECTIVA de llegada, no la confirmación
-// 8 s posterior, para evitar que el retardo del detector falsifique el tiempo.
-const IMU_MIN_SEGMENT_MS=80000;
-function imuTravelTimeGuard(segmentDepartureAt,proposedStationArrivalAt){
+// V8.19: protección temporal de registro por tramo, simétrica en ambos sentidos.
+// Se compara la hora física de llegada con la de salida; no incluye confirmación.
+// No sustituye ATP, señalización ni procedimientos de conducción.
+const IMU_MIN_SEGMENT_MS=80000; // Respaldo si el tramo no está identificado.
+const IMU_SEGMENT_PROTECTION_SECONDS=Object.freeze([85,60,80,105,140,100,70,70,70,95,300,155,90,105,65,75,60,50,75,300]);
+function imuSegmentProtectionMs(from,to){
+  const a=STATIONS_PUERTO_LIMACHE.indexOf(from),b=STATIONS_PUERTO_LIMACHE.indexOf(to);
+  if(a<0||b<0||Math.abs(a-b)!==1)return IMU_MIN_SEGMENT_MS;
+  return IMU_SEGMENT_PROTECTION_SECONDS[Math.min(a,b)]*1000;
+}
+function imuTripProtectionMs(trip){
+  return imuSegmentProtectionMs(trip?.route?.[trip.pos],trip?.route?.[trip.pos+1]);
+}
+function imuTravelTimeGuard(segmentDepartureAt,proposedStationArrivalAt,trip){
+  const minimumMs=imuTripProtectionMs(trip);
   if(!Number.isFinite(segmentDepartureAt)||!Number.isFinite(proposedStationArrivalAt))
-    return {ok:false,elapsedMs:null,minimumMs:IMU_MIN_SEGMENT_MS,reason:'tramo_sin_tiempos_validos'};
+    return {ok:false,elapsedMs:null,minimumMs,reason:'tramo_sin_tiempos_validos'};
   const elapsedMs=proposedStationArrivalAt-segmentDepartureAt;
-  return {ok:elapsedMs>=IMU_MIN_SEGMENT_MS,elapsedMs,minimumMs:IMU_MIN_SEGMENT_MS,
-    reason:elapsedMs<0?'llegada_antes_de_salida':elapsedMs<IMU_MIN_SEGMENT_MS?'tramo_menor_a_80s':'tramo_valido'};
+  return {ok:elapsedMs>=minimumMs,elapsedMs,minimumMs,
+    reason:elapsedMs<0?'llegada_antes_de_salida':elapsedMs<minimumMs?'tramo_menor_a_'+(minimumMs/1000)+'s':'tramo_valido'};
 }
 const IMU_EARLY_STOP_MS=40000;
 const IMU_VECTOR_WINDOW_MS=620;
@@ -5393,7 +5402,7 @@ function startValidationRun(){
   imuValidationCurrent={
     enabled:true,
     schemaVersion:'1.18',
-    appVersion:'V7.44',
+    appVersion:'V8.19',
     startedAt:now,
     startedPerf:performance.now(),
     endedAt:null,
@@ -5496,7 +5505,7 @@ function validationContextReject(reason,effectiveAt,ctx,plateau=null){
     plateauP75:validationRound(plateau?.gP75),
     segmentElapsedMs:Number.isFinite(imuOnlyTrip?.segmentStartAt)&&Number.isFinite(effectiveAt)
       ?Math.round(effectiveAt-imuOnlyTrip.segmentStartAt):null,
-    minSegmentMs:IMU_MIN_SEGMENT_MS,
+    minSegmentMs:imuTripProtectionMs(imuOnlyTrip),
     snapshot:validationSnapshot(now)
   });
 }
@@ -5577,13 +5586,14 @@ function exportValidationRun(){
       schemaVersion:v.schemaVersion,appVersion:v.appVersion,
       serviceNumber:v.serviceNumber,destination:v.destination,initialMode:v.initialMode||'auto',selectedInitialStation:v.selectedInitialStation||null,vehicleProfile:v.vehicleProfile||vehicleProfileFromDestination(v.destination),
       detectorProfile:{...vehicleDetectorParams(v.vehicleProfile||vehicleProfileFromDestination(v.destination))},
+      segmentProtectionSeconds:STATIONS_PUERTO_LIMACHE.slice(0,-1).map((from,i)=>({from,to:STATIONS_PUERTO_LIMACHE[i+1],seconds:IMU_SEGMENT_PROTECTION_SECONDS[i]})),incidentMinMs:INCIDENT_MIN_MS,incidentStationMs:INCIDENT_STATION_MS,
       stationReferenceVersion:STATION_TRACK_VERSION,pkPositionVersion:PK_UNIFIED_GEOMETRY_VERSION,stationReferenceVia:v.vehicleProfile==='MC'?'via2':'via1',
       startedAt:v.startedAt,startedAtIso:new Date(v.startedAt).toISOString(),
       endedAt:v.endedAt,endedAtIso:v.endedAt?new Date(v.endedAt).toISOString():null,
       durationMs:v.endedAt?Math.max(0,v.endedAt-v.startedAt):Date.now()-v.startedAt,
       note:'Las marcas MANUAL representan la realidad indicada por el usuario. Las transiciones AUTOMATICAS son lo que decidió la app. GPS es contexto espacial, no una marca manual.',
       accelerationInfo:{units:'m/s2',gravityFilter:'pasa-altos independiente: accelerationIncludingGravity menos media exponencial (tau=2 segundos)',
-        note:'V7.44: umbrales físicos IMU y mínimo de 80 s. El GPS fiable descarta falsa detención y rearma después del rechazo; al superar una estación perdida, resincroniza de forma estable con marca SIN DATOS y sin tiempos inventados. Referencias de PK y avisos sin cambios.', 
+        note:'V8.19: umbrales físicos IMU y mínimo por tramo, simétrico en ambos sentidos. El GPS fiable descarta falsa detención y rearma después del rechazo; al superar una estación perdida, resincroniza de forma estable con marca SIN DATOS y sin tiempos inventados. Referencias de PK y avisos sin cambios.', 
         nativeRawRows:v.nativeSamples,gravityAvailableRows:v.gravitySamples,rawSamplingMinIntervalMs:VALIDATION_RAW_MIN_INTERVAL_MS},
       sensorProfile:{...nativeDeviceProfileNow()}
     },
@@ -6672,7 +6682,7 @@ function maybeResyncMissedExpectedStation(gps,now=Date.now()){
   if(expectedIndex<1||expectedIndex>=trip.route.length-1)return false;
   if(!Number.isInteger(gps.segmentIndex)||!Number.isFinite(gps.t))return false;
   const active=!rec;
-  if(active&&(!Number.isFinite(trip.segmentStartAt)||now-trip.segmentStartAt<IMU_MIN_SEGMENT_MS))return false;
+  if(active&&(!Number.isFinite(trip.segmentStartAt)||now-trip.segmentStartAt<imuTripProtectionMs(trip)))return false;
   const maxAcc=active?ACTIVE_SYNC_MAX_ACCURACY_M:RECOVERY_MAX_GPS_ACCURACY_M;
   const maxOff=active?ACTIVE_SYNC_MAX_OFF_ROUTE_M:Math.max(110,gps.accuracy*2);
   if(!Number.isFinite(gps.accuracy)||gps.accuracy>maxAcc||
@@ -6735,7 +6745,7 @@ function recordStationGpsAdvisory(expected,arrival,ctx){
 
 // V7.97: detector paralelo, únicamente de registro. No escribe pos, estado,
 // tiempos de tramo, TDA ni referencias de calibración del detector de andenes.
-const INCIDENT_MIN_MS=2000, INCIDENT_STATION_MS=8000, INCIDENT_RESUME_MS=700;
+const INCIDENT_MIN_MS=2500, INCIDENT_STATION_MS=8000, INCIDENT_RESUME_MS=700;
 const INCIDENT_SIGNAL_M=500, INCIDENT_GAP_MS=1500;
 let incidentRuntime=null;
 const incidentTypes=new Set(['POSIBLE_ATPTAZO','DETENCION_OPERACIONAL','DETENCION_PROXIMA_SENAL']);
@@ -7020,7 +7030,7 @@ function imuOnlyTick(){
     // Una detención física ya confirmada pero fuera del contexto de la estación esperada
     // no puede volver a generar otra estación sobre la misma meseta.
     // Protección independiente de GPS: si se detectó reposo incompatible con el
-    // tiempo de recorrido, no renombrar esa MISMA meseta cuando pasen 80 s.
+    // tiempo de recorrido, no renombrar esa MISMA meseta cuando transcurra el mínimo del tramo.
     // Debe reaparecer movimiento físico sostenido antes de buscar otra llegada.
     if((imuOnlyTrip.earlyTravelStopBlocked||imuOnlyTrip.contextStopBlocked)&&
        physStopSince===null&&gpsClearlyStillMoving(now)){
@@ -7175,25 +7185,25 @@ function imuOnlyTick(){
             const routeCtx=gravityExpectedStationContext(gps,now);
             // V7.40: el tiempo mínimo se aplica ANTES de permitir fallback
             // sin GPS. El IMU ha encontrado reposo, pero no puede etiquetarlo
-            // como la siguiente estación si el recorrido duró menos de 80 s.
+            // como la siguiente estación si el recorrido duró menos que el mínimo del tramo.
             // Rechazar y congelar esta candidata: no aceptarla luego solo
-            // porque transcurrieron los 80 s mientras el tren siguió quieto.
+            // porque transcurrió el mínimo mientras el tren siguió quieto.
             // Red de seguridad previa al bloqueo temporal: el GPS fiable aún
             // demuestra circulación, por lo que esta candidata no es una parada.
             if(gpsClearlyStillMoving(now)){
-              validationGpsFalseStop('GPS_RECHAZA_REPOSO_ANTES_DE_80S',now);
+              validationGpsFalseStop('GPS_RECHAZA_REPOSO_ANTES_DE_GUARDA_TEMPORAL',now);
               gravityClearStopCandidate(true,now);
               return;
             }
             // Tras SYNC solo conocemos el inicio del tramo parcial; no exigir
-            // 80 s desde esa resincronización para una llegada REAL confirmada.
+            // el mínimo del tramo desde esa resincronización para una llegada REAL confirmada.
             const recoveredPartial=imuOnlyTrip.partialFirstSegment&&
               Number.isFinite(imuOnlyTrip.syncedAt)&&imuOnlyTrip.syncedIndex===imuOnlyTrip.pos&&
               routeCtx.gpsValid&&routeCtx.canConfirm&&routeCtx.gpsAgrees;
             const travelGuard=recoveredPartial?
               {ok:true,elapsedMs:inferredArrival-imuOnlyTrip.segmentStartAt,
-                minimumMs:IMU_MIN_SEGMENT_MS,reason:'tramo_parcial_tras_resincronizacion'}:
-              imuTravelTimeGuard(imuOnlyTrip.segmentStartAt,inferredArrival);
+                minimumMs:imuTripProtectionMs(imuOnlyTrip),reason:'tramo_parcial_tras_resincronizacion'}:
+              imuTravelTimeGuard(imuOnlyTrip.segmentStartAt,inferredArrival,imuOnlyTrip);
             if(!travelGuard.ok){
               validationContextReject(travelGuard.reason,inferredArrival,routeCtx,finalPlateau);
               imuOnlyTrip.earlyTravelStopBlocked=true;
@@ -7539,7 +7549,7 @@ async function testReportMail(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
  reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
  try{
-   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.17',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
+   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.19',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
    const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
    el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
    el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
@@ -8609,7 +8619,7 @@ document.getElementById('dictationUndoBtn').addEventListener('click',()=>{
  function clear(){if(imuListener){window.removeEventListener('devicemotion',captureImu);imuListener=false;}if(watch!==null){navigator.geolocation.clearWatch(watch);watch=null;}clearInterval(saveTimer);saveTimer=null;if(lock){lock.release().catch(()=>{});lock=null;}}
  function onPosition(p){if(run?.status!=='recording')return;const c=p.coords;const s={seq:run.samples.length+1,timestamp:Number(p.timestamp),receivedAt:Date.now(),lat:c.latitude,lon:c.longitude,accuracy:c.accuracy,altitude:c.altitude,altitudeAccuracy:c.altitudeAccuracy,speedMps:c.speed,heading:c.heading};if(!Number.isFinite(s.timestamp)||!Number.isFinite(s.lat)||!Number.isFinite(s.lon))return;s.repeatedTimestamp=!!latest&&latest.timestamp===s.timestamp;run.samples.push(s);latest=s;status(storageOK?'GPS · registrando':'GPS activo · almacenamiento no disponible');sync();}
  function onError(e){log('gps_error',{code:e.code,message:e.message});status(e.code===1?'Permiso GPS rechazado':e.code===2?'GPS sin posición':'GPS sin respuesta');if(e.code===1)finish('permission_denied');}
- async function start(){if(starting||run?.status==='recording'||(imuOnlyTrip&&imuOnlyTrip.state!=='FINISHED')||running)return;if(!navigator.geolocation){status('GPS no disponible');return;}starting=true;sync();imuPermissionState=await requestSurveyIMU();try{await db();}catch{storageOK=false;}run={schema:'rail-survey-2',appVersion:'8.10',id:id(),via:$('surveyVia').value,direction:$('surveyVia').value==='via1'?'Puerto → Limache':'Limache → Puerto',phonePosition:$('surveyPhone').value.trim(),startedAt:Date.now(),endedAt:null,status:'recording',samples:[],marks:[],events:[],imuSamples:[],imuColumns:["timestamp","monotonicMs","intervalMs","ax","ay","az","gxWithGravity","gyWithGravity","gzWithGravity","rotationAlpha","rotationBeta","rotationGamma"],imuUnits:{acceleration:"m/s²",rotation:"deg/s"},imuPermission:imuPermissionState,captureOptions:{enableHighAccuracy:true,maximumAge:0,timeout:15000}};latest=null;markEditing=null;reasonMark=null;lastImuAt=null;$('surveyReason').hidden=true;$('surveyLastMotion').textContent='—';$('surveyEdit').hidden=true;renderMarks();fillRefs();if(imuPermissionState==='ESPERANDO MUESTRAS'){window.addEventListener('devicemotion',captureImu,{passive:true});imuListener=true;}starting=false;status('Esperando GPS…');sync();persist();try{watch=navigator.geolocation.watchPosition(onPosition,onError,run.captureOptions);}catch(e){log('gps_error',{message:String(e)});await finish('gps_error');return;}saveTimer=setInterval(()=>{persist();sync();},15000);requestLock();}
+ async function start(){if(starting||run?.status==='recording'||(imuOnlyTrip&&imuOnlyTrip.state!=='FINISHED')||running)return;if(!navigator.geolocation){status('GPS no disponible');return;}starting=true;sync();imuPermissionState=await requestSurveyIMU();try{await db();}catch{storageOK=false;}run={schema:'rail-survey-2',appVersion:'8.18',id:id(),via:$('surveyVia').value,direction:$('surveyVia').value==='via1'?'Puerto → Limache':'Limache → Puerto',phonePosition:$('surveyPhone').value.trim(),startedAt:Date.now(),endedAt:null,status:'recording',samples:[],marks:[],events:[],imuSamples:[],imuColumns:["timestamp","monotonicMs","intervalMs","ax","ay","az","gxWithGravity","gyWithGravity","gzWithGravity","rotationAlpha","rotationBeta","rotationGamma"],imuUnits:{acceleration:"m/s²",rotation:"deg/s"},imuPermission:imuPermissionState,captureOptions:{enableHighAccuracy:true,maximumAge:0,timeout:15000}};latest=null;markEditing=null;reasonMark=null;lastImuAt=null;$('surveyReason').hidden=true;$('surveyLastMotion').textContent='—';$('surveyEdit').hidden=true;renderMarks();fillRefs();if(imuPermissionState==='ESPERANDO MUESTRAS'){window.addEventListener('devicemotion',captureImu,{passive:true});imuListener=true;}starting=false;status('Esperando GPS…');sync();persist();try{watch=navigator.geolocation.watchPosition(onPosition,onError,run.captureOptions);}catch(e){log('gps_error',{message:String(e)});await finish('gps_error');return;}saveTimer=setInterval(()=>{persist();sync();},15000);requestLock();}
  async function finish(reason='completed'){if(run?.status!=='recording')return;run.endedAt=Date.now();run.status=reason;run.imuPermissionFinal=imuPermissionState;clear();$('surveyReason').hidden=true;sync();await persist();status(storageOK?'Registro guardado · exporta el JSON':'No se guardó localmente · exporta el JSON ahora');refreshHistory();}
  function markLocation(at){return {lastSampleSeq:latest?.seq??null,lastSampleAgeMs:latest?at-latest.timestamp:null,gps:latest?{lat:latest.lat,lon:latest.lon,accuracy:latest.accuracy,timestamp:latest.timestamp,speedMps:latest.speedMps}:null,gpsFresh:!!latest&&at-latest.timestamp>=0&&at-latest.timestamp<=3000,imuSampleSeq:run.imuSamples.length};}
  const reasons={station:'Andén',atp:'ATP',red_signal:'Señal roja',operational:'Operacional',other:'Otra',unknown:'No identificado'};
