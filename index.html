@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.27 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.28 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -525,7 +525,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 .navWorldMarker.is-active .navWorldTriangle::before{opacity:0}
 .navWorldMarker.is-active .navWorldTriangle strong,.navWorldMarker.is-active .navWorldTriangle small{color:#101b1c}
 .navWorldMarker.is-active .navWorldLabel{border-color:#ffdc4e;color:#fff5c1;background:rgba(28,21,4,.95)}
-#navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:' · EST.';font-size:8px;color:#e8bd72}
+#navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:'';display:none}
 .navWorldMarker.is-message .navWorldTriangle strong{font-size:34px}
 .navWorldMarker.is-message .navWorldTriangle small{display:none}
 @media(max-width:390px){
@@ -1133,6 +1133,8 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
  transform:translateY(-50%);background:var(--strip-leader-color);pointer-events:none;
 }
 #navSegmentStrip .navStripMiniLabel.prevention{--strip-leader-color:#ffd53a}
+#navSegmentStrip .navStripMarker.prevention{width:0!important;max-width:0!important;height:0!important;opacity:0!important;overflow:visible!important}
+#navSegmentStrip .navStripMarker.prevention .navStripShape{display:none!important}
 #navSegmentStrip .navStripMiniLabel.notice{--strip-leader-color:#8dd9df}
 #navSegmentStrip .navStripLeaders{display:none!important}
 
@@ -1282,8 +1284,8 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navSegmentStrip .navStripMiniLabel.notice{display:none!important}
 #navWorldAlerts{top:80%!important;bottom:1%!important;z-index:13!important}
 #navWorldAlerts .navWorldLabel{font-size:13px!important;white-space:normal!important;overflow-wrap:anywhere;max-height:44px!important}
-#navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:' · EST.'!important;font-size:9px}
-#navWorldPreventions .navWorldMarker.is-estimated .navWorldLabel::after{content:' · EST.';font-size:9px;color:#ffe29a}
+#navWorldAlerts .navWorldMarker.is-estimated .navWorldLabel::after{content:''!important;display:none!important}
+#navWorldPreventions .navWorldMarker.is-estimated .navWorldLabel::after{content:'';display:none}
 #voiceModal[data-manager="prevention"] #voiceLocationLabel{display:none!important}
 
 </style>
@@ -1318,7 +1320,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.27</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.28</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
