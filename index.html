@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.24 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.25 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1204,7 +1204,7 @@ body.mode-imu:has(#imuLive.show) #imuSessionStatus{display:none!important}
 
 #atpManualCapture{margin-right:auto;min-height:34px;padding:6px 9px;font-size:11px;font-weight:800;background:#3d2b30;border:1px solid #8c6569;color:#f0d9d9;border-radius:8px;white-space:nowrap}#atpManualCapture:disabled{opacity:.65}
 
-/* V8.24 · Vista de viaje a pantalla disponible; solo presentación. */
+/* V8.25 · Vista de viaje a pantalla disponible; solo presentación. */
 body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(3px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;background:#0a171b}
 #imuMode:has(#imuLive.show) .imuShell{display:flex;flex-direction:column;height:100%;min-height:0;width:100%;max-width:none;margin:0}
 #imuMode:has(#imuLive.show) .imuTop{position:relative;top:auto;flex:0 0 auto;min-height:0;padding:0 2px 3px;margin:0;background:transparent;gap:5px}
@@ -1251,6 +1251,25 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navToolsPanel #advancedTools{margin-top:10px}
 @media(max-height:540px){#imuLive #navCard .navHeadline{min-height:20px}#imuLive #navIncidentCounter{padding:0 2px}#imuLive #atpManualCapture{min-height:30px}#imuLive .navControls button{min-height:36px}#imuLive .navTimerBox{padding:3px 3px!important}#imuLive #navMainTimer{font-size:clamp(28px,7.5dvh,45px)}#imuLive .navTimersRight strong{font-size:16px}#imuLive #navTertiaryLabel{margin-top:2px!important}#imuLive #navWorldPreventions .navWorldMarker{scale:.75;transform-origin:center center}}
 
+
+/* V8.25 · Preferencias centralizadas, sin duplicar controles de voz. */
+#navDisplaySettings{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;width:min(360px,calc(100% - 24px));padding:13px;}
+#navDisplaySettings .laserSettingsHead{margin-bottom:9px;font-size:14px}
+#navDisplaySettings .laserSettingsRow{padding:7px 8px;min-height:35px}
+#navDisplaySettings .settingsColorDetails{padding:7px 4px;border-bottom:1px solid #294349;font-size:12px;color:#b9cbcd}
+#navDisplaySettings summary{cursor:pointer;padding:4px 0}
+#navDisplaySettings #navLaserReset{min-height:34px;font-size:11px;padding:5px 8px}
+#navDisplaySettings .settingsVoice{margin:5px 0;padding:0 4px;background:transparent;border-radius:0}
+#navDisplaySettings .voiceToggle{min-height:35px;padding:4px 2px;box-sizing:border-box;font-size:13px}
+#navDisplaySettings .voiceToggle input{flex:0 0 20px;width:20px;height:20px;padding:0;margin:0;accent-color:#4aa9a0}
+#navDisplaySettings .voiceModeRow{padding:5px 2px;min-height:35px;font-size:13px}
+#navDisplaySettings .voiceModeButtons button{min-width:58px;min-height:34px;padding:5px 8px;font-size:11px}
+#navDisplaySettings .voiceExtras{padding:2px 0}
+#navDisplaySettings .settingsSectionTitle{font-size:11px;font-weight:850;color:#91acaf;letter-spacing:.045em;margin:8px 0 3px}
+#navDisplaySettings .settingsStripGrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;background:#172629;padding:4px 7px;border-radius:8px}
+#navDisplaySettings .settingsStripGrid .voiceToggle{border:0;min-width:0;font-size:12px}
+#navDisplaySettings .laserSettingsActions{margin-top:9px;position:sticky;bottom:0;background:#101b1e;padding-top:3px}
+
 </style>
 </head>
 <body class="mode-imu">
@@ -1283,17 +1302,36 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.24</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración del visor" title="Configuración del visor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
-      <dialog id="navDisplaySettings" aria-label="Configuración del visor">
-        <div class="laserSettingsHead">CONFIGURACIÓN DEL VISOR</div>
-        <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del puntero</span><input id="navLaserColor" type="color" value="#ff3030"></label>
-        <div class="laserColorControls">
+      <div class="imuTop"><div class="imuBrand"><span>V8.25</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">AVISOS</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <dialog id="navDisplaySettings" aria-label="Configuración">
+        <div class="laserSettingsHead">CONFIGURACIÓN</div>
+        <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
+        <details class="settingsColorDetails"><summary>Ajuste de color</summary><div class="laserColorControls">
           <label class="laserSliderRow" for="navLaserHue">Tono <output id="navLaserHueValue">0°</output><input id="navLaserHue" type="range" min="0" max="360" step="1" value="0"></label>
           <label class="laserSliderRow" for="navLaserSaturation">Saturación <output id="navLaserSaturationValue">100%</output><input id="navLaserSaturation" type="range" min="0" max="100" step="1" value="100"></label>
           <label class="laserSliderRow" for="navLaserLightness">Luminosidad <output id="navLaserLightnessValue">59%</output><input id="navLaserLightness" type="range" min="0" max="100" step="1" value="59"></label>
           <label class="laserHexRow" for="navLaserHex">Código HEX <input id="navLaserHex" type="text" value="#ff3030" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Color hexadecimal"></label>
+        <button id="navLaserReset" type="button">ROJO ORIGINAL</button></div></details>
+        <div class="voiceCompactControls settingsVoice">
+              <label class="voiceToggle"><span>Indicaciones de voz</span><input id="voiceMasterEnabled" type="checkbox" checked></label>
+              <div class="voiceModeRow"><span>Duración</span><div class="voiceModeButtons"><button type="button" data-voice-style="short" class="selected">CORTO</button><button type="button" data-voice-style="long">LARGO</button></div></div>
+              <details class="voiceExtras"><summary>Más opciones de voz</summary>
+                <div class="voicePrefs">
+                  <label class="voiceToggle"><span>Anunciar estaciones</span><input id="voiceAnnounceStations" type="checkbox"></label>
+                  <label class="voiceToggle"><span>Recordar luces</span><input id="voiceRemindLights" type="checkbox"></label>
+                  <label class="voiceToggle"><span>Recordar puertas</span><input id="voiceRemindDoors" type="checkbox"></label>
+                  <label class="voiceToggle"><span>Avisos por PK (GPS estimado)</span><input id="voicePkEnabled" type="checkbox"></label>
+                </div>
+              </details>
+            </div>
+        <div class="settingsSectionTitle">LÍNEA VERTICAL</div>
+        <div class="settingsStripGrid">
+          <label class="voiceToggle"><span>PK</span><input type="checkbox" data-strip-pref="pk-boundary" checked></label>
+          <label class="voiceToggle"><span>Estaciones</span><input type="checkbox" data-strip-pref="station" checked></label>
+          <label class="voiceToggle"><span>Señales</span><input type="checkbox" data-strip-pref="signal" checked></label>
+          <label class="voiceToggle"><span>Prevenciones</span><input type="checkbox" data-strip-pref="prevention" checked></label>
         </div>
-        <div class="laserSettingsActions"><button id="navLaserReset" type="button">ROJO ORIGINAL</button><button id="navSettingsClose" type="button" class="primary">LISTO</button></div>
+        <div class="laserSettingsActions"><button id="navSettingsClose" type="button" class="primary">LISTO</button></div>
       </dialog>
       <div id="imuSessionSetup" class="imuSessionCard">
         <div style="font-size:20px;font-weight:950;margin-bottom:10px">REGISTRO DE SERVICIO</div>
@@ -1432,18 +1470,6 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <div class="voiceCard">
           <div class="voiceHead"><div class="voiceTitle">AVISOS</div><button id="voiceCloseBtn" class="voiceClose">CERRAR</button></div>
           <div id="voiceOverview">
-            <div class="voiceCompactControls">
-              <label class="voiceToggle"><span>Indicaciones de voz</span><input id="voiceMasterEnabled" type="checkbox" checked></label>
-              <div class="voiceModeRow"><span>Duración</span><div class="voiceModeButtons"><button type="button" data-voice-style="short" class="selected">CORTO</button><button type="button" data-voice-style="long">LARGO</button></div></div>
-              <details class="voiceExtras"><summary>Más opciones</summary>
-                <div class="voicePrefs">
-                  <label class="voiceToggle"><span>Anunciar estaciones</span><input id="voiceAnnounceStations" type="checkbox"></label>
-                  <label class="voiceToggle"><span>Recordar luces</span><input id="voiceRemindLights" type="checkbox"></label>
-                  <label class="voiceToggle"><span>Recordar puertas</span><input id="voiceRemindDoors" type="checkbox"></label>
-                  <label class="voiceToggle"><span>Avisos por PK (GPS estimado)</span><input id="voicePkEnabled" type="checkbox"></label>
-                </div>
-              </details>
-            </div>
             <div class="voiceListHeader"><strong id="voiceListCount">MENSAJES</strong><button type="button" data-bulletin-open>BOLETÍN PDF</button><button id="voiceDictationListBtn" type="button">🎙 DICTAR</button><button id="voiceNewBtn" class="primary">＋ NUEVO</button></div>
             <select id="voiceFilter" aria-label="Filtrar avisos"><option value="all">Todas las vías</option><option value="via1">Vía 1</option><option value="via2">Vía 2</option></select>
             <div id="voiceList" class="voiceList"></div>
@@ -4838,12 +4864,36 @@ function navLaserColorApply(value,save=false,keepSliders=false){
  if(save)try{localStorage.setItem(NAV_LASER_COLOR_KEY,color);}catch(e){}
  return color;
 }
+
+// V8.25: filtros exclusivamente visuales; no cambian PK, voz ni detecciones.
+const NAV_STRIP_PREF_KEY='velocidadATP.stripVisibility.v1';
+const navStripPrefs={'pk-boundary':true,station:true,signal:true,prevention:true};
+try{const saved=JSON.parse(localStorage.getItem(NAV_STRIP_PREF_KEY)||'null');if(saved)for(const k of Object.keys(navStripPrefs))if(typeof saved[k]==='boolean')navStripPrefs[k]=saved[k];}catch(e){}
+function navSyncSettingsControls(){
+ if(!voiceSettings)loadVoiceSettings();
+ voiceMasterEnabled.checked=voiceSettings.enabled!==false;
+ voiceAnnounceStations.checked=!!voiceSettings.announceStations;
+ voiceRemindLights.checked=!!voiceSettings.remindLights;
+ voiceRemindDoors.checked=!!voiceSettings.remindDoors;
+ voicePkEnabled.checked=!!voiceSettings.pkAlertsEnabled;
+ document.querySelectorAll('[data-voice-style]').forEach(b=>{const selected=b.dataset.voiceStyle===(voiceSettings.speechStyle||'short');b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));});
+ document.querySelectorAll('[data-strip-pref]').forEach(b=>b.checked=navStripPrefs[b.dataset.stripPref]!==false);
+}
+for(const b of document.querySelectorAll('[data-strip-pref]')){
+ b.checked=navStripPrefs[b.dataset.stripPref]!==false;
+ b.addEventListener('change',()=>{
+   navStripPrefs[b.dataset.stripPref]=b.checked;
+   try{localStorage.setItem(NAV_STRIP_PREF_KEY,JSON.stringify(navStripPrefs));}catch(e){}
+   if(imuOnlyTrip)try{navMiniRouteTick(Date.now());}catch(e){console.warn('Preferencias visuales:',e);}
+ });
+}
+
 (function initNavLaserSettings(){
  const get=id=>document.getElementById(id),btn=get('navDisplaySettingsBtn'),modal=get('navDisplaySettings'),input=get('navLaserColor'),hex=get('navLaserHex');
  let color=NAV_LASER_DEFAULT;try{color=localStorage.getItem(NAV_LASER_COLOR_KEY)||color;}catch(e){}
  navLaserColorApply(color);
  // Accesible en todos los estados del servicio; no interviene en los sensores ni en los temporizadores.
- btn.addEventListener('click',()=>{if(!modal.open)modal.showModal();});
+ btn.addEventListener('click',()=>{navSyncSettingsControls();if(!modal.open)modal.showModal();});
  for(const event of ['input','change'])input.addEventListener(event,()=>navLaserColorApply(input.value,true));
  for(const id of ['navLaserHue','navLaserSaturation','navLaserLightness'])get(id).addEventListener('input',()=>navLaserColorApply(navLaserHslToHex(Number(get('navLaserHue').value),Number(get('navLaserSaturation').value),Number(get('navLaserLightness').value)),true,true));
  const applyHex=()=>{const v=hex.value.trim().replace(/^#/,'');if(/^[0-9a-f]{6}$/i.test(v))navLaserColorApply('#'+v,true);};
@@ -5076,7 +5126,7 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
  const y=p=>anchor-(p-ui.drawnCurrent)*sign*pxPerM;
  ui.you.hidden=!confirmed;ui.you.classList.toggle('is-estimated',!visualGps);ui.you.title=hold?'Última posición visual estimada':visualGps?'Posición visual sincronizada con GPS':'Posición visual estimada';ui.you.setAttribute('aria-label',ui.you.title);
  const visibleLeft=[],visibleRight=[];
- for(const m of ui.markers){const pos=y(m.p),visible=pos>=0&&pos<=h;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible){m.el.classList.remove('is-active');m.labelEl.classList.remove('is-active');continue;}
+ for(const m of ui.markers){const pos=y(m.p),visible=navStripPrefs[m.kind]!==false&&pos>=0&&pos<=h;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible){m.el.classList.remove('is-active');m.labelEl.classList.remove('is-active');continue;}
    const top=pos.toFixed(2)+'px';m.el.style.top=top;m.labelEl.style.top=top;
    (m.kind==='pk-boundary'||m.kind==='station'?visibleLeft:visibleRight).push({m,pos});
    if(m.kind==='pk-boundary')continue;
@@ -5104,7 +5154,7 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
    }
  }
  arrangeLabels(visibleLeft,true);arrangeLabels(visibleRight,false);
- for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
+ for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=!navStripPrefs.prevention||b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
 }
 
 
@@ -7623,7 +7673,7 @@ async function testReportMail(){
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
  reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
  try{
-   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.24',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
+   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.25',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
    const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
    el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
    el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
@@ -7872,7 +7922,7 @@ voiceMasterEnabled.addEventListener('change',()=>{
 document.querySelectorAll('[data-voice-style]').forEach(b=>b.addEventListener('click',()=>{
   voiceSettings.speechStyle=b.dataset.voiceStyle;
   saveVoiceSettings();
-  document.querySelectorAll('[data-voice-style]').forEach(x=>x.classList.toggle('selected',x===b));
+  document.querySelectorAll('[data-voice-style]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});
   renderVoiceBar();updateVoicePreview();
 }));
 voiceFilter.addEventListener('change',renderVoiceList);
@@ -8622,9 +8672,8 @@ function dictationSave(){
    usePk:true,pkStart:p1,pkEnd:p2,delayMs:0,repeatCount:1,enabled:true};
  voiceAlerts().push(a);
  voiceSettings.pkAlertsEnabled=true;
- voiceSettings.enabled=true;
  if(voicePkEnabled)voicePkEnabled.checked=true;
- if(voiceMasterEnabled)voiceMasterEnabled.checked=true;
+ if(voiceMasterEnabled)voiceMasterEnabled.checked=voiceSettings.enabled!==false;
  try{localStorage.setItem(VOICE_GLOBAL_KEY,JSON.stringify(voiceSettings));}
  catch(err){
    voiceSettings.alerts=voiceSettings.alerts.filter(item=>item.id!==id);
