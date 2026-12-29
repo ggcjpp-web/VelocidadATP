@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.48 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.49 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1367,7 +1367,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.48</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.49</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -4369,7 +4369,7 @@ const SURVEY_MANUAL_NEW_SIGNALS=[
  {index:'SURVEY-V1-SES06',code:'SES 06',name:'Señal El Salto 06',via:'via1',pk:'14/06'},
  {index:'SURVEY-V2-SES03',code:'SES 03',name:'Señal El Salto 03',via:'via2',pk:'14/16'},
  {index:'PENDING-TUNNEL-1623',code:'SES 05',name:'Señal El Salto 05',via:'via2',pk:'16/23'},
- {index:'MANUAL-V1-SMES06',code:'SMES 06',name:'Señal de maniobra El Salto 06',via:'via1',pk:'14/16'},
+ {index:'MANUAL-V2-SMEB07',code:'SMEB 07',name:'Señal de maniobra El Belloto 07',via:'via2',pk:'22/12'},
  {index:'SURVEY-V2-SMBA15',code:'SMBA 15',name:'Señal de maniobra Barón 15',via:'via2',pk:'03/12'}
 ];
 const surveyVisualCache=new Map();
@@ -4438,7 +4438,7 @@ function surveyVisualSignals(){
 // Las señales sin poste exacto se conservan para el próximo levantamiento,
 // pero no se dibujan en una posición inventada a partir del GPS.
 const SURVEY_PENDING_SIGNALS=[
- {index:'PENDING-SMEB07',code:'SMEB 07',name:'Señal de maniobra El Belloto 07 · antes de Quilpué (ubicación pendiente)',via:null,pk:null}
+
 ];
 function surveyReferenceSignals(via){return [...surveyVisualSignals().filter(s=>s.via===via),...SURVEY_PENDING_SIGNALS.filter(s=>!s.via||s.via===via)];}
 function surveyVisualSignalPoint(signal){return surveyVisualPoint(signal.pk,signal.via);}
