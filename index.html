@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.57 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.58 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1397,7 +1397,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.57</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.58</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -9627,40 +9627,50 @@ const otherBtn=document.getElementById('navMiniMapOtherSignals'),reverseBtn=docu
 let showOther=false,showReverse=false;
 const g=canvas.getContext('2d');
 const PREF_ENABLED='registro.navMiniMap.enabled.v1',PREF_MODE='registro.navMiniMap.mode.v1',PREF_ZOOM='registro.navMiniMap.zoom.v1';
-const ZOOMS=[500,1000,2000,5000,Infinity];
+const ZOOMS=[500,1000,2000,5000,8000,Infinity];
+const mapGeometryCache=new Map();
 let enabled=false,orientation='forward',zoomIndex=1,lastKey='';
 try{enabled=localStorage.getItem(PREF_ENABLED)==='1';}catch(e){}
 try{const m=localStorage.getItem(PREF_MODE);if(m==='north'||m==='forward')orientation=m;}catch(e){}
-try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z;}catch(e){}
+try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z===4&&localStorage.getItem(PREF_ZOOM+'.v858')!=='1'?5:z;}catch(e){}
 function labelZoom(m){if(m===Infinity)return 'Línea';return m>=1000?(String((m/1000)).replace('.0','')+' km'):(m+' m');}
 function syncControls(){for(const [b,on] of [[otherBtn,showOther],[reverseBtn,showReverse]]){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
-function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));}catch(e){}}
+function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));localStorage.setItem(PREF_ZOOM+'.v858','1');}catch(e){}}
 function deactivate(){host.hidden=true;root.classList.remove('map-view');lastKey='';}
 function activate(){if(catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}host.hidden=false;root.classList.add('map-view');}
 function resize(){const r=host.getBoundingClientRect();const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));const w=Math.max(10,Math.round(r.width*dpr)),h=Math.max(10,Math.round(r.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}}
 function xyFromLatLon(origin,p){const scale=111195,cos=Math.cos(origin.lat*Math.PI/180);return {x:(p.lon-origin.lon)*scale*cos,y:(p.lat-origin.lat)*scale};}
 function rotate(pt,a){const c=Math.cos(a),s=Math.sin(a);return {x:pt.x*c-pt.y*s,y:pt.x*s+pt.y*c};}
-function currentState(trip){const ctx=navMiniRoute?.context,clock=navMiniRoute?.stripClock;if(!trip||!ctx||ctx.id!==String(trip.id||trip.serviceNumber||'')||!Number.isFinite(clock?.p))return null;const via=ctx.via||trip.via||directionToVia(trip.direction),sign=ctx.sign||1;const edges=window.navIllustratedGeometry(via);if(!edges?.length)return null;const current=clock.p,full=ZOOMS[zoomIndex]===Infinity;const total=full?edges.at(-1).endChainageM-edges[0].startChainageM:ZOOMS[zoomIndex],behind=total*.25,ahead=total*.75;const allStations=STATIONS_PUERTO_LIMACHE.map(n=>({name:n,chain:stationRailChainageM(n,via)})).filter(s=>Number.isFinite(s.chain));const routeLo=allStations.length?Math.min(...allStations.map(s=>s.chain)):current-total;const routeHi=allStations.length?Math.max(...allStations.map(s=>s.chain)):current+total;let from=full?(sign>0?routeLo:routeHi):current-sign*behind,to=full?(sign>0?routeHi:routeLo):current+sign*ahead;const lo=Math.min(routeLo,routeHi),hi=Math.max(routeLo,routeHi);from=Math.max(lo,Math.min(hi,from));to=Math.max(lo,Math.min(hi,to));if(sign>0&&to<from)[from,to]=[to,from];if(sign<0&&from<to)[from,to]=[to,from];const samples=[];
-// La vista de línea conserva todos los vértices del levantamiento, no una recta entre estaciones.
-if(full){for(const e of edges){if(e.endChainageM<lo||e.startChainageM>hi)continue;const a=Math.max(lo,e.startChainageM),b=Math.min(hi,e.endChainageM);for(const chain of [a,b]){const pt=window.navIllustratedPoint(edges,chain);if(pt)samples.push({...pt,chain});}}if(sign<0)samples.reverse();}
-else{const steps=Math.max(36,Math.min(140,Math.round(total/18)));for(let i=0;i<=steps;i++){const chain=from+(to-from)*i/steps;const pt=window.navIllustratedPoint(edges,chain);if(pt)samples.push({...pt,chain});}}
-if(samples.length<2)return null;const curPt=window.navIllustratedPoint(edges,current);const forwardPt=window.navIllustratedPoint(edges,Math.max(lo,Math.min(hi,current+sign*Math.max(35,Math.min(90,total*.08)))));const backPt=window.navIllustratedPoint(edges,Math.max(lo,Math.min(hi,current-sign*Math.max(35,Math.min(90,total*.08)))));const lookPt=forwardPt&&curPt&&Math.hypot(forwardPt.lat-curPt.lat,forwardPt.lon-curPt.lon)>1e-8?forwardPt:backPt&&curPt?{lat:2*curPt.lat-backPt.lat,lon:2*curPt.lon-backPt.lon}:null;if(!curPt||!lookPt)return null;const origin={lat:curPt.lat,lon:curPt.lon};const pts=samples.map(p=>({...xyFromLatLon(origin,p),chain:p.chain}));const forward=xyFromLatLon(origin,lookPt);const northPts=pts.map(p=>({x:p.x,y:-p.y,chain:p.chain}));let angle=0;if(orientation==='forward'){const vx=forward.x,vy=-forward.y;if(Math.hypot(vx,vy)>0.1)angle=-Math.PI/2-Math.atan2(vy,vx);}const drawPts=orientation==='forward'?northPts.map(p=>({...rotate(p,angle),chain:p.chain})):northPts;const futureUnitRaw=orientation==='forward'?rotate({x:forward.x,y:-forward.y},angle):{x:forward.x,y:-forward.y};const mag=Math.hypot(futureUnitRaw.x,futureUnitRaw.y)||1;const futureUnit={x:futureUnitRaw.x/mag,y:futureUnitRaw.y/mag};const projectPoint=(pt,extra={})=>{if(!pt)return null;let xy=xyFromLatLon(origin,pt);xy={x:xy.x,y:-xy.y};if(orientation==='forward')xy=rotate(xy,angle);return {...xy,...extra};};
+// V8.58: suavizado exclusivamente gráfico, en una malla fija por distancia.
+// No altera puntos de levantamiento, PK ni proyecciones GPS.
+function mapSmoothGeometry(via,edges,level){
+ const key=via+'|'+level;if(mapGeometryCache.has(key))return mapGeometryCache.get(key);
+ const lo=edges[0].startChainageM,hi=edges.at(-1).endChainageM;
+ const spacing=level<=1000?12:level===2000?20:level===5000?30:level===8000?40:55;
+ const n=Math.max(1,Math.ceil((hi-lo)/spacing)),step=(hi-lo)/n;
+ const raw=Array.from({length:n+1},(_,i)=>window.navIllustratedPoint(edges,lo+i*step));
+ const pts=raw.map((p,i)=>{if(!p||i===0||i===n)return p;let lat=0,lon=0,sum=0;for(let k=-2;k<=2;k++){const q=raw[Math.max(0,Math.min(n,i+k))],weight=[1,4,6,4,1][k+2];if(q){lat+=q.lat*weight;lon+=q.lon*weight;sum+=weight;}}return sum?{lat:lat/sum,lon:lon/sum}:p;});
+ const point=chain=>{if(chain<lo-.01||chain>hi+.01)return null;const f=Math.max(0,Math.min(n,(chain-lo)/step)),i=Math.min(n-1,Math.floor(f)),u=f-i,a=pts[i],b=pts[i+1];return a&&b?{lat:a.lat+(b.lat-a.lat)*u,lon:a.lon+(b.lon-a.lon)*u}:window.navIllustratedPoint(edges,chain);};
+ const chains=(a,b)=>{const min=Math.max(lo,Math.min(a,b)),max=Math.min(hi,Math.max(a,b));if(max<min)return [];const out=[min];for(let i=Math.floor((min-lo)/step)+1;i<n&&lo+i*step<max-1e-6;i++)out.push(lo+i*step);if(max>min)out.push(max);return a>b?out.reverse():out;};
+ const result={point,chains,step};mapGeometryCache.set(key,result);return result;
+}
+function currentState(trip){const ctx=navMiniRoute?.context,clock=navMiniRoute?.stripClock;if(!trip||!ctx||ctx.id!==String(trip.id||trip.serviceNumber||'')||!Number.isFinite(clock?.p))return null;const via=ctx.via||trip.via||directionToVia(trip.direction),sign=ctx.sign||1;const edges=window.navIllustratedGeometry(via);if(!edges?.length)return null;const current=clock.p,full=ZOOMS[zoomIndex]===Infinity;const total=full?edges.at(-1).endChainageM-edges[0].startChainageM:ZOOMS[zoomIndex],behind=total*.25,ahead=total*.75;const allStations=STATIONS_PUERTO_LIMACHE.map(n=>({name:n,chain:stationRailChainageM(n,via)})).filter(s=>Number.isFinite(s.chain));const routeLo=allStations.length?Math.min(...allStations.map(s=>s.chain)):current-total;const routeHi=allStations.length?Math.max(...allStations.map(s=>s.chain)):current+total;let from=full?(sign>0?routeLo:routeHi):current-sign*behind,to=full?(sign>0?routeHi:routeLo):current+sign*ahead;const lo=Math.min(routeLo,routeHi),hi=Math.max(routeLo,routeHi);from=Math.max(lo,Math.min(hi,from));to=Math.max(lo,Math.min(hi,to));if(sign>0&&to<from)[from,to]=[to,from];if(sign<0&&from<to)[from,to]=[to,from];const level=ZOOMS[zoomIndex],detail=level<=1000,medium=level===2000,single=!detail&&!medium;
+const smooth=mapSmoothGeometry(via,edges,level),point=smooth.point;
+const samples=smooth.chains(from,to).map(chain=>{const p=point(chain);return p?{...p,chain}:null;}).filter(Boolean);
+if(samples.length<2)return null;const curPt=point(current);const tangent=Math.max(55,smooth.step*2),forwardPt=point(Math.max(lo,Math.min(hi,current+sign*tangent))),backPt=point(Math.max(lo,Math.min(hi,current-sign*tangent)));const lookPt=forwardPt&&backPt&&curPt?{lat:curPt.lat+forwardPt.lat-backPt.lat,lon:curPt.lon+forwardPt.lon-backPt.lon}:forwardPt||null;if(!curPt||!lookPt)return null;const origin={lat:curPt.lat,lon:curPt.lon};const pts=samples.map(p=>({...xyFromLatLon(origin,p),chain:p.chain}));const forward=xyFromLatLon(origin,lookPt);const northPts=pts.map(p=>({x:p.x,y:-p.y,chain:p.chain}));let angle=0;if(orientation==='forward'){const vx=forward.x,vy=-forward.y;if(Math.hypot(vx,vy)>0.1)angle=-Math.PI/2-Math.atan2(vy,vx);}const drawPts=orientation==='forward'?northPts.map(p=>({...rotate(p,angle),chain:p.chain})):northPts;const futureUnitRaw=orientation==='forward'?rotate({x:forward.x,y:-forward.y},angle):{x:forward.x,y:-forward.y};const mag=Math.hypot(futureUnitRaw.x,futureUnitRaw.y)||1;const futureUnit={x:futureUnitRaw.x/mag,y:futureUnitRaw.y/mag};const projectPoint=(pt,extra={})=>{if(!pt)return null;let xy=xyFromLatLon(origin,pt);xy={x:xy.x,y:-xy.y};if(orientation==='forward')xy=rotate(xy,angle);return {...xy,...extra};};
 const rangeLo=Math.min(from,to),rangeHi=Math.max(from,to);
 // Exaggerated separation in screen pixels. This is a diagram, not a survey of the track spacing.
 const lane=via==='via1'?-1:1,otherVia=via==='via1'?'via2':'via1';
 function atLane(chain,lane,extra={}){
- const point=window.navIllustratedPoint(edges,chain);if(!point)return null;
- const l=projectPoint(window.navIllustratedPoint(edges,Math.max(lo,chain-20))||point),r=projectPoint(window.navIllustratedPoint(edges,Math.min(hi,chain+20))||point);
+ const pt=point(chain);if(!pt)return null;
+ const tangent=Math.max(35,smooth.step*2),l=projectPoint(point(Math.max(lo,chain-tangent))||pt),r=projectPoint(point(Math.min(hi,chain+tangent))||pt);
  const dx=r.x-l.x,dy=r.y-l.y,d=Math.hypot(dx,dy)||1;
- return projectPoint(point,{chain,lane,nx:dy/d,ny:-dx/d,...extra});
+ return projectPoint(pt,{chain,lane,nx:dy/d,ny:-dx/d,...extra});
 }
-const mainPath=samples.map(p=>atLane(p.chain,lane)).filter(Boolean),otherPath=samples.map(p=>atLane(p.chain,-lane)).filter(Boolean);
+const mainPath=samples.map(p=>atLane(p.chain,lane)).filter(Boolean),otherPath=single?[]:samples.map(p=>atLane(p.chain,-lane)).filter(Boolean);
 const nearbyStations=allStations.filter(s=>s.chain>=rangeLo&&s.chain<=rangeHi).map(s=>atLane(s.chain,lane,{name:s.name,kind:'station'})).filter(Boolean);
 // Recortar cada zona al tramo visible, manteniendo todos los vértices y los PK originales.
-function rangePath(lo,hi){const a=Math.max(lo,rangeLo),b=Math.min(hi,rangeHi),path=[];if(b<=a)return path;
- for(const e of edges){const l=Math.max(a,e.startChainageM),r=Math.min(b,e.endChainageM);if(r<=l)continue;
-  for(const chain of [l,r]){const p=atLane(chain,lane);if(p)path.push(p);}
- }return path;}
+function rangePath(lo,hi){const a=Math.max(lo,rangeLo),b=Math.min(hi,rangeHi);if(b<=a)return [];return smooth.chains(a,b).map(chain=>atLane(chain,lane)).filter(Boolean);}
 const nearbyPreventions=[];
 for(const a of voiceAlerts()){
  if(!isRailPrevention(a)||!voiceEligible(a,trip))continue;
@@ -9675,8 +9685,8 @@ for(const a of voiceAlerts()){
 }
 // Recortar cada ramificación al mismo rango longitudinal, sin hacerla parte de la ruta seleccionada.
 const branches=[];
-for(const branch of navSaDisplayPaths(via)){
- if(branch.kind==='parallel')continue;
+for(const branch of single?[]:navSaDisplayPaths(via)){
+ if(branch.kind==='parallel'||(medium&&branch.kind==='crossover'))continue;
  const path=[];for(let i=1;i<branch.points.length;i++){
  const a=branch.points[i-1],b=branch.points[i],delta=b.chain-a.chain;
  let l=0,r=1;if(Math.abs(delta)<.0001){if(a.chain<rangeLo||a.chain>rangeHi)continue;}else{const u=(rangeLo-a.chain)/delta,v=(rangeHi-a.chain)/delta;l=Math.max(0,Math.min(u,v));r=Math.min(1,Math.max(u,v));if(l>r)continue;}
@@ -9696,43 +9706,38 @@ for(const [v,d] of categories){for(const sig of navDirectionalSignals(v,d)){
  const xy=atLane(p,v==='via1'?-1:1,{code:sig.code});if(xy)signals.push(xy);
 }}
 const lubrication=[];for(const z of window.lubRanges?.(via)||[]){const path=rangePath(z.lo,z.hi);if(path.length>1)lubrication.push(path);}
-return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
+return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,level,detail,medium,single,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
 function draw(state){resize();const ctx=g,w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const dpr=Math.min(2,window.devicePixelRatio||1);ctx.fillStyle='rgba(5,14,20,.03)';ctx.fillRect(0,0,w,h);const pad=18*dpr;const points=state.drawPts.concat([state.current],state.stations,state.preventions,state.branches.flatMap(b=>b.path));const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const roomW=Math.max(1,w-2*pad),roomH=Math.max(1,h-2*pad);let scale,anchorY,anchorX,cx=0,cy=0;
 if(state.full){const margin=26*dpr,top=22*dpr,bottom=56*dpr;const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);cx=(minX+maxX)/2;cy=(minY+maxY)/2;scale=Math.min(Math.max(1,w-2*margin)/Math.max(1,maxX-minX),Math.max(1,h-top-bottom)/Math.max(1,maxY-minY));anchorX=w/2;anchorY=(h+top-bottom)/2;}
-else{scale=Math.min(roomW/Math.max(state.total*.52,Math.max(...xs)-Math.min(...xs),1),roomH/Math.max(state.total*.96,Math.max(...ys)-Math.min(...ys),1));anchorY=h*.60;anchorX=w*.52;}
-const laneGap=(state.full?5:8)*dpr;const toScreen=p=>({x:anchorX+(p.x-cx)*scale+(p.lane||0)*(p.nx||0)*laneGap,y:anchorY+(p.y-cy)*scale+(p.lane||0)*(p.ny||0)*laneGap});
+else{const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),top=22*dpr,bottom=48*dpr,margin=24*dpr;scale=Math.min(Math.max(1,w-2*margin)/Math.max(state.total*.50,maxX-minX,1),Math.max(1,h-top-bottom)/Math.max(state.total*.85,maxY-minY,1));const fit=(desired,min,max)=>min<=max?Math.max(min,Math.min(max,desired)):(min+max)/2;anchorX=fit(w*.5-state.futureUnit.x*w*.18,margin-minX*scale,w-margin-maxX*scale);anchorY=fit(h*.52-state.futureUnit.y*h*.20,top-minY*scale,h-bottom-maxY*scale);}
+const laneGap=(state.single?0:state.medium?3:state.level===1000?6:8)*dpr;const toScreen=p=>({x:anchorX+(p.x-cx)*scale+(p.lane||0)*(p.nx||0)*laneGap,y:anchorY+(p.y-cy)*scale+(p.lane||0)*(p.ny||0)*laneGap});
 ctx.lineCap='round';ctx.lineJoin='round';
-ctx.beginPath();state.otherPath.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#647f86';ctx.lineWidth=2.2*dpr;ctx.stroke();
+ctx.beginPath();state.otherPath.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#647f86';ctx.lineWidth=(state.medium?1.4:2)*dpr;ctx.stroke();
 // Infraestructura de fondo: ramal y vía contigua en gris azulado, enlaces sin levantar en discontinuo.
-for(const b of state.branches){ctx.beginPath();b.path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle=b.kind==='siding'?'#a6b8bb':b.kind==='crossover'?'#a39378':'#647f86';ctx.lineWidth=(b.kind==='siding'?2.8:1.7)*dpr;ctx.setLineDash(b.kind==='link'||b.kind==='crossover'?[3*dpr,3*dpr]:[]);ctx.stroke();ctx.setLineDash([]);}
-ctx.strokeStyle='rgba(74,118,126,.22)';ctx.lineWidth=Math.max(5,Math.min(9,w*.0105));ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
-ctx.strokeStyle='rgba(134,242,234,.92)';ctx.lineWidth=Math.max(2.4,Math.min(5,w*.0064));ctx.shadowColor='rgba(134,242,234,.20)';ctx.shadowBlur=10*dpr;ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();ctx.shadowBlur=0;
+for(const b of state.branches){ctx.beginPath();b.path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#788c91';ctx.lineWidth=(state.medium?1.2:b.kind==='siding'?2.2:1.6)*dpr;ctx.setLineDash(b.kind==='link'||b.kind==='crossover'?[3*dpr,3*dpr]:[]);ctx.stroke();ctx.setLineDash([]);}
+ctx.strokeStyle='rgba(74,118,126,.22)';ctx.lineWidth=(state.single?4:state.medium?3:4.5)*dpr;ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
+ctx.strokeStyle='rgba(134,242,234,.92)';ctx.lineWidth=(state.single?2.2:state.medium?1.8:2.4)*dpr;ctx.shadowColor='rgba(134,242,234,.20)';ctx.shadowBlur=10*dpr;ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();ctx.shadowBlur=0;
 for(const path of state.lubrication){ctx.beginPath();path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#626b71';ctx.lineWidth=6*dpr;ctx.stroke();ctx.strokeStyle='#424950';ctx.lineWidth=4*dpr;ctx.stroke();}
 // La restricción se pinta sobre su extensión, sin triángulos ni símbolos de inicio.
 for(const pr of state.preventions){ctx.beginPath();pr.path.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#ffda50';ctx.lineWidth=4*dpr;ctx.stroke();}
 const abbrev={Limache:'LI','Peñablanca':'PE','Sargento Aldea':'SA','Villa Alemana':'VA','La Concepción':'CO','Las Américas':'AM','El Belloto':'EB','El Sol':'SO',Quilpué:'QU',Valencia:'VL','El Salto':'ES',Chorrillos:'CH',Hospital:'HO','Viña del Mar':'VM',Miramar:'MI',Recreo:'RE',Portales:'PO','Barón':'BA',Francia:'FR',Bellavista:'BE',Puerto:'PU'};
-const occupied=[],fontSize=(state.full?12:14)*dpr;
+const occupied=[],fontSize=(state.full?9:state.single?10:state.medium?10.5:11.5)*dpr;
 ctx.textBaseline='middle';ctx.textAlign='left';ctx.font='750 '+fontSize+'px system-ui';
-// Etiquetas desplazables con un conector fino si no caben junto al punto.
-function mapLabel(q,lines,color){
- const lineH=fontSize*1.15,ww=Math.max(...lines.map(t=>ctx.measureText(t).width))+6*dpr,hh=lines.length*lineH+4*dpr;
- const margin=3*dpr,step=lineH+3*dpr;let best=null;
- for(let j=0;j<=8;j++){for(const side of [1,-1]){for(const dy of j?[j*step,-j*step]:[0]){
-  const x=Math.max(margin,Math.min(w-ww-margin,q.x+(side>0?9*dpr:-ww-9*dpr))),y=Math.max(margin,Math.min(h-hh-margin,q.y-hh/2+dy));
-  const r={x,y,w:ww,h:hh};const overlap=occupied.reduce((sum,b)=>sum+Math.max(0,Math.min(x+ww,b.x+b.w)-Math.max(x,b.x))*Math.max(0,Math.min(y+hh,b.y+b.h)-Math.max(y,b.y)),0);
-  const cost=overlap*1000+Math.hypot(x+ww/2-q.x,y+hh/2-q.y);if(!best||cost<best.cost)best={...r,cost};
- }}}
- if(!best)return;occupied.push(best);const {x,y}=best;
- if(Math.abs(y+hh/2-q.y)>lineH){ctx.strokeStyle=color;ctx.globalAlpha=.55;ctx.lineWidth=.8*dpr;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(x+(q.x<x?0:ww),y+hh/2);ctx.stroke();ctx.globalAlpha=1;}
- ctx.lineWidth=3*dpr;ctx.strokeStyle='#09171c';ctx.fillStyle=color;
- lines.forEach((t,i)=>{const yy=y+2*dpr+lineH*(i+.5);ctx.strokeText(t,x+3*dpr,yy);ctx.fillText(t,x+3*dpr,yy);});
+// Anclaje fijo: las letras permanecen horizontales, sin cambiar de lado al girar.
+function mapLabel(q,lines,color,side=1,optional=false){
+ const lineH=fontSize*1.1,ww=Math.max(...lines.map(t=>ctx.measureText(t).width))+4*dpr,hh=lines.length*lineH+2*dpr,margin=3*dpr;
+ const x=Math.max(margin,Math.min(w-ww-margin,q.x+(side>0?7*dpr:-ww-7*dpr))),y=Math.max(margin,Math.min(h-hh-margin,q.y-hh/2));
+ const hit=occupied.some(b=>x<b.x+b.w&&x+ww>b.x&&y<b.y+b.h&&y+hh>b.y);
+ if(optional&&hit)return;
+ occupied.push({x,y,w:ww,h:hh});ctx.lineWidth=2.4*dpr;ctx.strokeStyle='#09171c';ctx.fillStyle=color;
+ lines.forEach((t,i)=>{const yy=y+dpr+lineH*(i+.5);ctx.strokeText(t,x+2*dpr,yy);ctx.fillText(t,x+2*dpr,yy);});
 }
 if(state.confirmed){const q=toScreen(state.current);occupied.push({x:q.x-12*dpr,y:q.y-12*dpr,w:24*dpr,h:24*dpr});}
 for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.speed)],'#ffe279');}
-for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde');}
+for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde',-1);}
 
 // Señales: referencias neutras, no muestran aspectos ni autorizaciones.
-for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();if(!state.full)mapLabel(q,[sig.code],'#a9b8bb');}
+for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();if(state.detail)mapLabel(q,[sig.code],'#a9b8bb',1,true);}
 if(state.confirmed){const c=toScreen(state.current),fu=state.futureUnit;const color=getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color').trim()||'#ff3030';
 ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(fu.y,fu.x)+Math.PI/2);ctx.scale(dpr,dpr);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#09171c';ctx.fillStyle=color;ctx.stroke();ctx.fill();ctx.restore();}
 const leftW=w*.40;const gradL=ctx.createLinearGradient(0,0,leftW,0);gradL.addColorStop(0,'rgba(6,18,24,.92)');gradL.addColorStop(.62,'rgba(6,18,24,.48)');gradL.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradL;ctx.fillRect(0,0,leftW,h);const boxW=w*.42,boxH=h*.34;const gradTR=ctx.createLinearGradient(w-boxW,0,w-boxW*0.42,boxH);gradTR.addColorStop(0,'rgba(6,18,24,.88)');gradTR.addColorStop(.75,'rgba(6,18,24,.34)');gradTR.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradTR;ctx.fillRect(w-boxW,0,boxW,boxH);}
