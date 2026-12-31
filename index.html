@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.58 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.59 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1225,6 +1225,8 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #imuLive #navTrack .navSpeedChip{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;padding:3px 5px!important;top:3px!important;right:2px!important;height:39%;justify-content:space-evenly}
 #imuLive #navTrack .navSpeedChip .navPkChip{border:0!important;border-top:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;padding:3px 0!important}
 #imuLive #navTrack .navSpeedReading{margin:0!important}
+/* V8.59: acercar el PK al velocímetro sin desplazar los dígitos de velocidad. */
+#imuLive #navTrack .navSpeedChip .navPkChip{transform:translateY(calc(-1 * clamp(5px,2cqh,12px)))}
 #imuLive #navSpeedValue{font-size:clamp(35px,min(17cqw,17cqh),106px)!important}
 #imuLive #navTrack .navPkChip #navPkValue{font-size:clamp(20px,min(8cqw,8cqh),42px)!important}
 #imuLive #navTrack .navSpeedReading span{font-size:clamp(12px,min(5cqw,5cqh),27px)!important}
@@ -1334,6 +1336,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navMiniMapHud{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
 #navMiniMapHud .navMiniSignalPill{position:absolute;bottom:calc(100% + 5px);right:0;gap:3px}
 #navMiniMapHud .navMiniSignalPill button{font-size:11px;min-width:30px;height:26px}
+#navMiniMapHud .navMiniSignalPill[hidden]{display:none!important}
 #navMiniMapScale{min-width:40px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
 #navTrack.map-view #navMiniMapScene{display:block}
 #navTrack.map-view #navPerspectiveCanvas,#navTrack.map-view .navRail,#navTrack.map-view .navSleeperField,#navTrack.map-view .navDepthGlow,#navTrack.map-view #navCatScene,#navTrack.map-view #navDepthTarget{visibility:hidden}
@@ -1397,7 +1400,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.58</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.59</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1477,7 +1480,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <section id="navCard" aria-label="Navegación del servicio">
           <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div><div id="navIncidentCounter" aria-label="Posibles ATPtazos"><button id="atpManualCapture" type="button">GUARDAR ATPtazo</button><span>Posibles ATPtazos: <strong id="navAtpCount">0</strong></span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
-            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapHud"><div class="navMiniPill navMiniSignalPill" role="group" aria-label="Señales opcionales"><button type="button" id="navMiniMapOtherSignals" aria-label="Señales de la otra vía" title="Señales de la otra vía" aria-pressed="false">V↔</button><button type="button" id="navMiniMapReverseSignals" aria-label="Señales de sentido contrario" title="Señales de sentido contrario" aria-pressed="false">↶</button></div><div class="navMiniPill" role="group" aria-label="Orientación del minimapa"><button type="button" id="navMiniMapOrientForward" class="active" aria-label="Rumbo arriba">↑</button><button type="button" id="navMiniMapOrientNorth" aria-label="Norte fijo">N</button></div><div class="navMiniPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button></div></div></div>
+            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapHud"><div class="navMiniPill navMiniSignalPill" id="navMiniMapSignalControls" hidden role="group" aria-label="Señales opcionales"><button type="button" id="navMiniMapOtherSignals" aria-label="Señales de la otra vía" title="Señales de la otra vía, en el sentido del viaje" aria-pressed="false">V↔</button><button type="button" id="navMiniMapReverseSignals" aria-label="Señales de sentido contrario" title="Señales de sentido contrario" aria-pressed="false">↶</button></div><div class="navMiniPill" role="group" aria-label="Orientación del minimapa"><button type="button" id="navMiniMapOrientForward" class="active" aria-label="Rumbo arriba">↑</button><button type="button" id="navMiniMapOrientNorth" aria-label="Norte fijo">N</button></div><div class="navMiniPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button></div></div></div>
             <div class="navDepthGlow" aria-hidden="true"></div>
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
@@ -4481,11 +4484,13 @@ function navSaDisplayPaths(via){
  const east=navSaByCode('SMEB 29').lon,west=navSaByCode('SMEB 21').lon;
  const mid=(navSaByCode('SMEB 28').lon+west)/2;
  // Extremos orientativos tomados del esquema, NO levantamiento de agujas.
+ // Un único acceso al ramal desde V2; V1 llega al mismo nodo mediante un enlace.
+ const eastJunction=edgePoint('via2',east-.00021);
  const raw=[{kind:'parallel',points:NAV_SA_NETWORK.paths[other].map(([lat,lon])=>({lat,lon}))},
  {kind:'siding',name:'Desvío SA',lanes:[3,3],points:[a,b]},
  {kind:'link',lanes:[1,3],points:[edgePoint('via2',west+.00021),a]},
- {kind:'link',lanes:[1,3],points:[edgePoint('via2',east-.00021),b]},
- {kind:'link',lanes:[-1,3],points:[edgePoint('via1',east-.00032),b]},
+ {kind:'link',lanes:[1,3],points:[eastJunction,b]},
+ {kind:'crossover',lanes:[-1,1],points:[edgePoint('via1',east-.00008),eastJunction]},
  {kind:'crossover',lanes:[-1,1],points:[edgePoint('via1',mid-.00035),edgePoint('via2',mid+.00035)]}];
  // Proyección longitudinal usada únicamente para recortar el dibujo al zoom actual.
  const out=raw.map(r=>({...r,points:r.points.filter(Boolean).map(p=>({...p,chain:pkUnifiedProject(p,via,edges)?.chainageM})).filter(p=>Number.isFinite(p.chain))})).filter(r=>r.points.length>=2);
@@ -9623,7 +9628,7 @@ const root=document.getElementById('navTrack'),host=document.getElementById('nav
 const toggle=document.getElementById('navMiniMapEnabled'),catToggle=document.getElementById('navCatEnabled');
 const btnForward=document.getElementById('navMiniMapOrientForward'),btnNorth=document.getElementById('navMiniMapOrientNorth');
 const btnIn=document.getElementById('navMiniMapZoomIn'),btnOut=document.getElementById('navMiniMapZoomOut'),scaleEl=document.getElementById('navMiniMapScale');
-const otherBtn=document.getElementById('navMiniMapOtherSignals'),reverseBtn=document.getElementById('navMiniMapReverseSignals');
+const otherBtn=document.getElementById('navMiniMapOtherSignals'),reverseBtn=document.getElementById('navMiniMapReverseSignals'),signalControls=document.getElementById('navMiniMapSignalControls');
 let showOther=false,showReverse=false;
 const g=canvas.getContext('2d');
 const PREF_ENABLED='registro.navMiniMap.enabled.v1',PREF_MODE='registro.navMiniMap.mode.v1',PREF_ZOOM='registro.navMiniMap.zoom.v1';
@@ -9634,7 +9639,8 @@ try{enabled=localStorage.getItem(PREF_ENABLED)==='1';}catch(e){}
 try{const m=localStorage.getItem(PREF_MODE);if(m==='north'||m==='forward')orientation=m;}catch(e){}
 try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z===4&&localStorage.getItem(PREF_ZOOM+'.v858')!=='1'?5:z;}catch(e){}
 function labelZoom(m){if(m===Infinity)return 'Línea';return m>=1000?(String((m/1000)).replace('.0','')+' km'):(m+' m');}
-function syncControls(){for(const [b,on] of [[otherBtn,showOther],[reverseBtn,showReverse]]){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
+function signalZoomAllowed(level){return level<=5000;}
+function syncControls(){signalControls.hidden=!signalZoomAllowed(ZOOMS[zoomIndex]);for(const [b,on] of [[otherBtn,showOther],[reverseBtn,showReverse]]){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
 function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));localStorage.setItem(PREF_ZOOM+'.v858','1');}catch(e){}}
 function deactivate(){host.hidden=true;root.classList.remove('map-view');lastKey='';}
 function activate(){if(catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}host.hidden=false;root.classList.add('map-view');}
@@ -9686,7 +9692,7 @@ for(const a of voiceAlerts()){
 // Recortar cada ramificación al mismo rango longitudinal, sin hacerla parte de la ruta seleccionada.
 const branches=[];
 for(const branch of single?[]:navSaDisplayPaths(via)){
- if(branch.kind==='parallel'||(medium&&branch.kind==='crossover'))continue;
+ if(branch.kind==='parallel')continue;
  const path=[];for(let i=1;i<branch.points.length;i++){
  const a=branch.points[i-1],b=branch.points[i],delta=b.chain-a.chain;
  let l=0,r=1;if(Math.abs(delta)<.0001){if(a.chain<rangeLo||a.chain>rangeHi)continue;}else{const u=(rangeLo-a.chain)/delta,v=(rangeHi-a.chain)/delta;l=Math.max(0,Math.min(u,v));r=Math.min(1,Math.max(u,v));if(l>r)continue;}
@@ -9697,13 +9703,13 @@ for(const branch of single?[]:navSaDisplayPaths(via)){
 const signals=[];
 // Only optional reference categories, independent of the vertical strip preferences.
 const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'puerto':'limache';
-const categories=[];if(showOther)categories.push([otherVia,direction]);if(showReverse)categories.push([via,reverse]);if(showOther&&showReverse)categories.push([otherVia,reverse]);
+const categories=[];if(signalZoomAllowed(level)){if(showOther)categories.push([otherVia,direction]);if(showReverse)categories.push([via,reverse]);if(showOther&&showReverse)categories.push([otherVia,reverse]);}
 for(const [v,d] of categories){for(const sig of navDirectionalSignals(v,d)){
  const chain=navDisplaySignalChain(sig);if(!Number.isFinite(chain))continue;
  const geo=sig.geo||window.navIllustratedPoint(window.navIllustratedGeometry(v),chain);
  const p=v===via?chain:(geo?pkUnifiedProject(geo,via,edges)?.chainageM:NaN);
  if(!Number.isFinite(p)||p<rangeLo||p>rangeHi)continue;
- const xy=atLane(p,v==='via1'?-1:1,{code:sig.code});if(xy)signals.push(xy);
+ const xy=atLane(p,v==='via1'?-1:1,{code:sig.code,via:v});if(xy)signals.push(xy);
 }}
 const lubrication=[];for(const z of window.lubRanges?.(via)||[]){const path=rangePath(z.lo,z.hi);if(path.length>1)lubrication.push(path);}
 return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,level,detail,medium,single,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
@@ -9726,9 +9732,11 @@ ctx.textBaseline='middle';ctx.textAlign='left';ctx.font='750 '+fontSize+'px syst
 // Anclaje fijo: las letras permanecen horizontales, sin cambiar de lado al girar.
 function mapLabel(q,lines,color,side=1,optional=false){
  const lineH=fontSize*1.1,ww=Math.max(...lines.map(t=>ctx.measureText(t).width))+4*dpr,hh=lines.length*lineH+2*dpr,margin=3*dpr;
- const x=Math.max(margin,Math.min(w-ww-margin,q.x+(side>0?7*dpr:-ww-7*dpr))),y=Math.max(margin,Math.min(h-hh-margin,q.y-hh/2));
- const hit=occupied.some(b=>x<b.x+b.w&&x+ww>b.x&&y<b.y+b.h&&y+hh>b.y);
- if(optional&&hit)return;
+ const x=Math.max(margin,Math.min(w-ww-margin,q.x+(side>0?7*dpr:-ww-7*dpr)));
+ const baseY=Math.max(margin,Math.min(h-hh-margin,q.y-hh/2));let y=baseY;
+ // Las referencias solicitadas conservan su código: buscar un espacio vertical cercano.
+ const hit=yy=>occupied.some(b=>x<b.x+b.w&&x+ww>b.x&&yy<b.y+b.h&&yy+hh>b.y);
+ if(optional&&hit(y)){for(const dy of [hh,-hh,2*hh,-2*hh,3*hh,-3*hh]){const candidate=baseY+dy;if(candidate>=margin&&candidate<=h-hh-margin&&!hit(candidate)){y=candidate;break;}}}
  occupied.push({x,y,w:ww,h:hh});ctx.lineWidth=2.4*dpr;ctx.strokeStyle='#09171c';ctx.fillStyle=color;
  lines.forEach((t,i)=>{const yy=y+dpr+lineH*(i+.5);ctx.strokeText(t,x+2*dpr,yy);ctx.fillText(t,x+2*dpr,yy);});
 }
@@ -9737,7 +9745,7 @@ for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.sp
 for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde',-1);}
 
 // Señales: referencias neutras, no muestran aspectos ni autorizaciones.
-for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();if(state.detail)mapLabel(q,[sig.code],'#a9b8bb',1,true);}
+for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[sig.code],'#a9b8bb',sig.via==='via1'?-1:1,true);}
 if(state.confirmed){const c=toScreen(state.current),fu=state.futureUnit;const color=getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color').trim()||'#ff3030';
 ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(fu.y,fu.x)+Math.PI/2);ctx.scale(dpr,dpr);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#09171c';ctx.fillStyle=color;ctx.stroke();ctx.fill();ctx.restore();}
 const leftW=w*.40;const gradL=ctx.createLinearGradient(0,0,leftW,0);gradL.addColorStop(0,'rgba(6,18,24,.92)');gradL.addColorStop(.62,'rgba(6,18,24,.48)');gradL.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradL;ctx.fillRect(0,0,leftW,h);const boxW=w*.42,boxH=h*.34;const gradTR=ctx.createLinearGradient(w-boxW,0,w-boxW*0.42,boxH);gradTR.addColorStop(0,'rgba(6,18,24,.88)');gradTR.addColorStop(.75,'rgba(6,18,24,.34)');gradTR.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradTR;ctx.fillRect(w-boxW,0,boxW,boxH);}
