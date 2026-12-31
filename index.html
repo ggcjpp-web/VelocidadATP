@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.56 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.57 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1331,6 +1331,9 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navMiniMapHud .navMiniPill{display:flex;align-items:center;gap:5px;padding:4px;border-radius:10px;background:rgba(7,19,26,.58);border:1px solid rgba(121,178,183,.18);box-shadow:0 6px 14px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
 #navMiniMapHud button{min-width:30px;height:30px;border-radius:8px;border:1px solid rgba(121,178,183,.18);background:rgba(16,32,38,.76);color:#d9f0ef;font:900 13px/1 system-ui;display:grid;place-items:center;padding:0;cursor:pointer}
 #navMiniMapHud button.active{background:rgba(23,51,58,.88);border-color:rgba(121,227,220,.42);color:#ffffff;box-shadow:0 0 0 1px rgba(121,227,220,.12) inset}
+#navMiniMapHud{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
+#navMiniMapHud .navMiniSignalPill{position:absolute;bottom:calc(100% + 5px);right:0;gap:3px}
+#navMiniMapHud .navMiniSignalPill button{font-size:11px;min-width:30px;height:26px}
 #navMiniMapScale{min-width:40px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
 #navTrack.map-view #navMiniMapScene{display:block}
 #navTrack.map-view #navPerspectiveCanvas,#navTrack.map-view .navRail,#navTrack.map-view .navSleeperField,#navTrack.map-view .navDepthGlow,#navTrack.map-view #navCatScene,#navTrack.map-view #navDepthTarget{visibility:hidden}
@@ -1394,7 +1397,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.56</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.57</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1474,7 +1477,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <section id="navCard" aria-label="Navegación del servicio">
           <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div><div id="navIncidentCounter" aria-label="Posibles ATPtazos"><button id="atpManualCapture" type="button">GUARDAR ATPtazo</button><span>Posibles ATPtazos: <strong id="navAtpCount">0</strong></span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
-            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapHud"><div class="navMiniPill" role="group" aria-label="Orientación del minimapa"><button type="button" id="navMiniMapOrientForward" class="active" aria-label="Rumbo arriba">↑</button><button type="button" id="navMiniMapOrientNorth" aria-label="Norte fijo">N</button></div><div class="navMiniPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button></div></div></div>
+            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapHud"><div class="navMiniPill navMiniSignalPill" role="group" aria-label="Señales opcionales"><button type="button" id="navMiniMapOtherSignals" aria-label="Señales de la otra vía" title="Señales de la otra vía" aria-pressed="false">V↔</button><button type="button" id="navMiniMapReverseSignals" aria-label="Señales de sentido contrario" title="Señales de sentido contrario" aria-pressed="false">↶</button></div><div class="navMiniPill" role="group" aria-label="Orientación del minimapa"><button type="button" id="navMiniMapOrientForward" class="active" aria-label="Rumbo arriba">↑</button><button type="button" id="navMiniMapOrientNorth" aria-label="Norte fijo">N</button></div><div class="navMiniPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button></div></div></div>
             <div class="navDepthGlow" aria-hidden="true"></div>
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
@@ -4479,11 +4482,11 @@ function navSaDisplayPaths(via){
  const mid=(navSaByCode('SMEB 28').lon+west)/2;
  // Extremos orientativos tomados del esquema, NO levantamiento de agujas.
  const raw=[{kind:'parallel',points:NAV_SA_NETWORK.paths[other].map(([lat,lon])=>({lat,lon}))},
- {kind:'siding',name:'Desvío SA',points:[a,b]},
- {kind:'link',points:[edgePoint('via2',west+.00021),a]},
- {kind:'link',points:[edgePoint('via2',east-.00021),b]},
- {kind:'link',points:[edgePoint('via1',east-.00032),b]},
- {kind:'crossover',points:[edgePoint('via1',mid-.00035),edgePoint('via2',mid+.00035)]}];
+ {kind:'siding',name:'Desvío SA',lanes:[3,3],points:[a,b]},
+ {kind:'link',lanes:[1,3],points:[edgePoint('via2',west+.00021),a]},
+ {kind:'link',lanes:[1,3],points:[edgePoint('via2',east-.00021),b]},
+ {kind:'link',lanes:[-1,3],points:[edgePoint('via1',east-.00032),b]},
+ {kind:'crossover',lanes:[-1,1],points:[edgePoint('via1',mid-.00035),edgePoint('via2',mid+.00035)]}];
  // Proyección longitudinal usada únicamente para recortar el dibujo al zoom actual.
  const out=raw.map(r=>({...r,points:r.points.filter(Boolean).map(p=>({...p,chain:pkUnifiedProject(p,via,edges)?.chainageM})).filter(p=>Number.isFinite(p.chain))})).filter(r=>r.points.length>=2);
  navSaCache.set(via,out);return out;
@@ -9620,6 +9623,8 @@ const root=document.getElementById('navTrack'),host=document.getElementById('nav
 const toggle=document.getElementById('navMiniMapEnabled'),catToggle=document.getElementById('navCatEnabled');
 const btnForward=document.getElementById('navMiniMapOrientForward'),btnNorth=document.getElementById('navMiniMapOrientNorth');
 const btnIn=document.getElementById('navMiniMapZoomIn'),btnOut=document.getElementById('navMiniMapZoomOut'),scaleEl=document.getElementById('navMiniMapScale');
+const otherBtn=document.getElementById('navMiniMapOtherSignals'),reverseBtn=document.getElementById('navMiniMapReverseSignals');
+let showOther=false,showReverse=false;
 const g=canvas.getContext('2d');
 const PREF_ENABLED='registro.navMiniMap.enabled.v1',PREF_MODE='registro.navMiniMap.mode.v1',PREF_ZOOM='registro.navMiniMap.zoom.v1';
 const ZOOMS=[500,1000,2000,5000,Infinity];
@@ -9628,7 +9633,7 @@ try{enabled=localStorage.getItem(PREF_ENABLED)==='1';}catch(e){}
 try{const m=localStorage.getItem(PREF_MODE);if(m==='north'||m==='forward')orientation=m;}catch(e){}
 try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z;}catch(e){}
 function labelZoom(m){if(m===Infinity)return 'Línea';return m>=1000?(String((m/1000)).replace('.0','')+' km'):(m+' m');}
-function syncControls(){toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
+function syncControls(){for(const [b,on] of [[otherBtn,showOther],[reverseBtn,showReverse]]){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
 function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));}catch(e){}}
 function deactivate(){host.hidden=true;root.classList.remove('map-view');lastKey='';}
 function activate(){if(catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}host.hidden=false;root.classList.add('map-view');}
@@ -9641,11 +9646,20 @@ if(full){for(const e of edges){if(e.endChainageM<lo||e.startChainageM>hi)continu
 else{const steps=Math.max(36,Math.min(140,Math.round(total/18)));for(let i=0;i<=steps;i++){const chain=from+(to-from)*i/steps;const pt=window.navIllustratedPoint(edges,chain);if(pt)samples.push({...pt,chain});}}
 if(samples.length<2)return null;const curPt=window.navIllustratedPoint(edges,current);const forwardPt=window.navIllustratedPoint(edges,Math.max(lo,Math.min(hi,current+sign*Math.max(35,Math.min(90,total*.08)))));const backPt=window.navIllustratedPoint(edges,Math.max(lo,Math.min(hi,current-sign*Math.max(35,Math.min(90,total*.08)))));const lookPt=forwardPt&&curPt&&Math.hypot(forwardPt.lat-curPt.lat,forwardPt.lon-curPt.lon)>1e-8?forwardPt:backPt&&curPt?{lat:2*curPt.lat-backPt.lat,lon:2*curPt.lon-backPt.lon}:null;if(!curPt||!lookPt)return null;const origin={lat:curPt.lat,lon:curPt.lon};const pts=samples.map(p=>({...xyFromLatLon(origin,p),chain:p.chain}));const forward=xyFromLatLon(origin,lookPt);const northPts=pts.map(p=>({x:p.x,y:-p.y,chain:p.chain}));let angle=0;if(orientation==='forward'){const vx=forward.x,vy=-forward.y;if(Math.hypot(vx,vy)>0.1)angle=-Math.PI/2-Math.atan2(vy,vx);}const drawPts=orientation==='forward'?northPts.map(p=>({...rotate(p,angle),chain:p.chain})):northPts;const futureUnitRaw=orientation==='forward'?rotate({x:forward.x,y:-forward.y},angle):{x:forward.x,y:-forward.y};const mag=Math.hypot(futureUnitRaw.x,futureUnitRaw.y)||1;const futureUnit={x:futureUnitRaw.x/mag,y:futureUnitRaw.y/mag};const projectPoint=(pt,extra={})=>{if(!pt)return null;let xy=xyFromLatLon(origin,pt);xy={x:xy.x,y:-xy.y};if(orientation==='forward')xy=rotate(xy,angle);return {...xy,...extra};};
 const rangeLo=Math.min(from,to),rangeHi=Math.max(from,to);
-const nearbyStations=allStations.filter(s=>s.chain>=rangeLo&&s.chain<=rangeHi).map(s=>projectPoint(window.navIllustratedPoint(edges,s.chain),{name:s.name,kind:'station'})).filter(Boolean);
+// Exaggerated separation in screen pixels. This is a diagram, not a survey of the track spacing.
+const lane=via==='via1'?-1:1,otherVia=via==='via1'?'via2':'via1';
+function atLane(chain,lane,extra={}){
+ const point=window.navIllustratedPoint(edges,chain);if(!point)return null;
+ const l=projectPoint(window.navIllustratedPoint(edges,Math.max(lo,chain-20))||point),r=projectPoint(window.navIllustratedPoint(edges,Math.min(hi,chain+20))||point);
+ const dx=r.x-l.x,dy=r.y-l.y,d=Math.hypot(dx,dy)||1;
+ return projectPoint(point,{chain,lane,nx:dy/d,ny:-dx/d,...extra});
+}
+const mainPath=samples.map(p=>atLane(p.chain,lane)).filter(Boolean),otherPath=samples.map(p=>atLane(p.chain,-lane)).filter(Boolean);
+const nearbyStations=allStations.filter(s=>s.chain>=rangeLo&&s.chain<=rangeHi).map(s=>atLane(s.chain,lane,{name:s.name,kind:'station'})).filter(Boolean);
 // Recortar cada zona al tramo visible, manteniendo todos los vértices y los PK originales.
 function rangePath(lo,hi){const a=Math.max(lo,rangeLo),b=Math.min(hi,rangeHi),path=[];if(b<=a)return path;
  for(const e of edges){const l=Math.max(a,e.startChainageM),r=Math.min(b,e.endChainageM);if(r<=l)continue;
-  for(const chain of [l,r]){const p=projectPoint(window.navIllustratedPoint(edges,chain));if(p)path.push(p);}
+  for(const chain of [l,r]){const p=atLane(chain,lane);if(p)path.push(p);}
  }return path;}
 const nearbyPreventions=[];
 for(const a of voiceAlerts()){
@@ -9656,27 +9670,39 @@ for(const a of voiceAlerts()){
  if((end-start)*sign<=0)continue;
  const path=rangePath(Math.min(start,end),Math.max(start,end));if(path.length<2)continue;
  const mid=(Math.max(Math.min(start,end),rangeLo)+Math.min(Math.max(start,end),rangeHi))/2;
- const item=projectPoint(window.navIllustratedPoint(edges,mid),{kind:'prevention',speed,pkStart:pkForScreen(pkStart),pkEnd:pkForScreen(pkEnd),path});
+ const item=atLane(mid,lane,{kind:'prevention',speed,path});
  if(item)nearbyPreventions.push(item);
 }
 // Recortar cada ramificación al mismo rango longitudinal, sin hacerla parte de la ruta seleccionada.
 const branches=[];
 for(const branch of navSaDisplayPaths(via)){
+ if(branch.kind==='parallel')continue;
  const path=[];for(let i=1;i<branch.points.length;i++){
  const a=branch.points[i-1],b=branch.points[i],delta=b.chain-a.chain;
  let l=0,r=1;if(Math.abs(delta)<.0001){if(a.chain<rangeLo||a.chain>rangeHi)continue;}else{const u=(rangeLo-a.chain)/delta,v=(rangeHi-a.chain)/delta;l=Math.max(0,Math.min(u,v));r=Math.min(1,Math.max(u,v));if(l>r)continue;}
- const at=f=>projectPoint({lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f});path.push(at(l),at(r));
+ const u=atLane(a.chain,branch.lanes[i-1]),v=atLane(b.chain,branch.lanes[i]);if(!u||!v)continue;const at=f=>Object.fromEntries(['x','y','lane','nx','ny'].map(k=>[k,u[k]+(v[k]-u[k])*f]));path.push(at(l),at(r));
  }
  if(path.length>1)branches.push({kind:branch.kind,name:branch.name,path});
 }
-const signals=[];if(navStripPrefs.signal!==false){for(const sig of navDirectionalSignals(via,navDisplayDirection(trip,via))){const p=navDisplaySignalChain(sig);if(!Number.isFinite(p)||p<rangeLo||p>rangeHi)continue;const xy=projectPoint(sig.geo||window.navIllustratedPoint(edges,p),{code:sig.code});if(xy)signals.push(xy);}}
+const signals=[];
+// Only optional reference categories, independent of the vertical strip preferences.
+const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'puerto':'limache';
+const categories=[];if(showOther)categories.push([otherVia,direction]);if(showReverse)categories.push([via,reverse]);if(showOther&&showReverse)categories.push([otherVia,reverse]);
+for(const [v,d] of categories){for(const sig of navDirectionalSignals(v,d)){
+ const chain=navDisplaySignalChain(sig);if(!Number.isFinite(chain))continue;
+ const geo=sig.geo||window.navIllustratedPoint(window.navIllustratedGeometry(v),chain);
+ const p=v===via?chain:(geo?pkUnifiedProject(geo,via,edges)?.chainageM:NaN);
+ if(!Number.isFinite(p)||p<rangeLo||p>rangeHi)continue;
+ const xy=atLane(p,v==='via1'?-1:1,{code:sig.code});if(xy)signals.push(xy);
+}}
 const lubrication=[];for(const z of window.lubRanges?.(via)||[]){const path=rangePath(z.lo,z.hi);if(path.length>1)lubrication.push(path);}
-return {drawPts,current:{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
+return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
 function draw(state){resize();const ctx=g,w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const dpr=Math.min(2,window.devicePixelRatio||1);ctx.fillStyle='rgba(5,14,20,.03)';ctx.fillRect(0,0,w,h);const pad=18*dpr;const points=state.drawPts.concat([state.current],state.stations,state.preventions,state.branches.flatMap(b=>b.path));const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const roomW=Math.max(1,w-2*pad),roomH=Math.max(1,h-2*pad);let scale,anchorY,anchorX,cx=0,cy=0;
 if(state.full){const margin=26*dpr,top=22*dpr,bottom=56*dpr;const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);cx=(minX+maxX)/2;cy=(minY+maxY)/2;scale=Math.min(Math.max(1,w-2*margin)/Math.max(1,maxX-minX),Math.max(1,h-top-bottom)/Math.max(1,maxY-minY));anchorX=w/2;anchorY=(h+top-bottom)/2;}
 else{scale=Math.min(roomW/Math.max(state.total*.52,Math.max(...xs)-Math.min(...xs),1),roomH/Math.max(state.total*.96,Math.max(...ys)-Math.min(...ys),1));anchorY=h*.60;anchorX=w*.52;}
-const toScreen=p=>({x:anchorX+(p.x-cx)*scale,y:anchorY+(p.y-cy)*scale});
+const laneGap=(state.full?5:8)*dpr;const toScreen=p=>({x:anchorX+(p.x-cx)*scale+(p.lane||0)*(p.nx||0)*laneGap,y:anchorY+(p.y-cy)*scale+(p.lane||0)*(p.ny||0)*laneGap});
 ctx.lineCap='round';ctx.lineJoin='round';
+ctx.beginPath();state.otherPath.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#647f86';ctx.lineWidth=2.2*dpr;ctx.stroke();
 // Infraestructura de fondo: ramal y vía contigua en gris azulado, enlaces sin levantar en discontinuo.
 for(const b of state.branches){ctx.beginPath();b.path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle=b.kind==='siding'?'#a6b8bb':b.kind==='crossover'?'#a39378':'#647f86';ctx.lineWidth=(b.kind==='siding'?2.8:1.7)*dpr;ctx.setLineDash(b.kind==='link'||b.kind==='crossover'?[3*dpr,3*dpr]:[]);ctx.stroke();ctx.setLineDash([]);}
 ctx.strokeStyle='rgba(74,118,126,.22)';ctx.lineWidth=Math.max(5,Math.min(9,w*.0105));ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
@@ -9702,18 +9728,19 @@ function mapLabel(q,lines,color){
  lines.forEach((t,i)=>{const yy=y+2*dpr+lineH*(i+.5);ctx.strokeText(t,x+3*dpr,yy);ctx.fillText(t,x+3*dpr,yy);});
 }
 if(state.confirmed){const q=toScreen(state.current);occupied.push({x:q.x-12*dpr,y:q.y-12*dpr,w:24*dpr,h:24*dpr});}
-for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.speed)+' km/h',pr.pkStart+'–'+pr.pkEnd],'#ffe279');}
+for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.speed)],'#ffe279');}
 for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde');}
-for(const b of state.branches){if(b.kind==='siding'&&!state.full){const q=toScreen(b.path[Math.floor(b.path.length/2)]);mapLabel(q,['Desvío SA'],'#a9bdbf');}}
+
 // Señales: referencias neutras, no muestran aspectos ni autorizaciones.
 for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();if(!state.full)mapLabel(q,[sig.code],'#a9b8bb');}
 if(state.confirmed){const c=toScreen(state.current),fu=state.futureUnit;const color=getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color').trim()||'#ff3030';
 ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(fu.y,fu.x)+Math.PI/2);ctx.scale(dpr,dpr);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#09171c';ctx.fillStyle=color;ctx.stroke();ctx.fill();ctx.restore();}
 const leftW=w*.40;const gradL=ctx.createLinearGradient(0,0,leftW,0);gradL.addColorStop(0,'rgba(6,18,24,.92)');gradL.addColorStop(.62,'rgba(6,18,24,.48)');gradL.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradL;ctx.fillRect(0,0,leftW,h);const boxW=w*.42,boxH=h*.34;const gradTR=ctx.createLinearGradient(w-boxW,0,w-boxW*0.42,boxH);gradTR.addColorStop(0,'rgba(6,18,24,.88)');gradTR.addColorStop(.75,'rgba(6,18,24,.34)');gradTR.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradTR;ctx.fillRect(w-boxW,0,boxW,boxH);}
-function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!trip){deactivate();return false;}activate();const state=currentState(trip);if(!state){g.clearRect(0,0,canvas.width,canvas.height);lastKey='';return true;}const key=[trip.id,orientation,zoomIndex,state.confirmed,navMiniRoute.signature,navStripPrefs.signal,Math.round((navMiniRoute?.stripClock?.p||0)*2)/2,host.clientWidth,host.clientHeight,getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color')].join('|');if(key!==lastKey){draw(state);lastKey=key;}return true;}
+function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!trip){deactivate();return false;}activate();const state=currentState(trip);if(!state){g.clearRect(0,0,canvas.width,canvas.height);lastKey='';return true;}const key=[trip.id,orientation,zoomIndex,state.confirmed,navMiniRoute.signature,showOther,showReverse,Math.round((navMiniRoute?.stripClock?.p||0)*2)/2,host.clientWidth,host.clientHeight,getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color')].join('|');if(key!==lastKey){draw(state);lastKey=key;}return true;}
  toggle.checked=enabled;syncControls();
  toggle.addEventListener('change',()=>{enabled=toggle.checked;if(enabled&&catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}save();syncControls();if(!enabled)deactivate();});
  catToggle.addEventListener('change',()=>{if(catToggle.checked&&enabled){enabled=false;save();syncControls();deactivate();}});
+ for(const [b,change] of [[otherBtn,()=>{showOther=!showOther;}],[reverseBtn,()=>{showReverse=!showReverse;}]])b.addEventListener('click',()=>{change();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnForward.addEventListener('click',()=>{orientation='forward';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnNorth.addEventListener('click',()=>{orientation='north';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnIn.addEventListener('click',()=>{zoomIndex=Math.max(0,zoomIndex-1);save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
