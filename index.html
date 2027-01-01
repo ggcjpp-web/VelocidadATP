@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.62 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.63 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1226,7 +1226,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #imuLive #navTrack .navSpeedChip .navPkChip{border:0!important;border-top:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;padding:3px 0!important}
 #imuLive #navTrack .navSpeedReading{margin:0!important}
 /* V8.60: acercar el PK al velocímetro sin desplazar los dígitos de velocidad. */
-#imuLive #navTrack .navSpeedChip .navPkChip{transform:translateY(calc(-1 * clamp(5px,2cqh,12px)))}
+#imuLive #navTrack .navSpeedChip .navPkChip{transform:translateY(calc(-1 * clamp(9px,3cqh,18px)))}
 #imuLive #navSpeedValue{font-size:clamp(35px,min(17cqw,17cqh),106px)!important}
 #imuLive #navTrack .navPkChip #navPkValue{font-size:clamp(20px,min(8cqw,8cqh),42px)!important}
 #imuLive #navTrack .navSpeedReading span{font-size:clamp(12px,min(5cqw,5cqh),27px)!important}
@@ -1335,14 +1335,15 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navMiniMapHud button.active,#navMiniMapNorth.active{background:rgba(23,51,58,.88);border-color:rgba(121,227,220,.42);color:#ffffff;box-shadow:0 0 0 1px rgba(121,227,220,.12) inset}
 #navMiniMapScale{min-width:40px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
 #navMiniMapZoomPill{display:flex;flex-direction:column;align-items:center;gap:4px}
-#navMiniMapSignalHold{width:40px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:5px 0;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-#navMiniMapSignalHold .sigLamp{display:block;box-sizing:border-box;width:13px;height:13px;min-width:13px;min-height:13px;flex:0 0 13px;aspect-ratio:1;border-radius:50%;margin:0 auto;opacity:.42;border:1px solid rgba(255,255,255,.18);pointer-events:none}
-#navMiniMapSignalHold .sigLamp.g{background:#69d2a4}#navMiniMapSignalHold .sigLamp.y{background:#ffd84c}#navMiniMapSignalHold .sigLamp.r{background:#ff6666}
+#navMiniMapHud #navMiniMapSignalHold{width:36px;height:76px;min-width:36px;min-height:76px;display:grid;place-items:center;padding:0;box-sizing:border-box;border-radius:10px;background:rgba(9,23,29,.88);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:none}
+#navMiniMapHud #navMiniMapSignalHold[hidden]{display:none!important}
+#navMiniMapSignalHold svg{display:block;width:25px;height:64px;flex:none;pointer-events:none}
+#navMiniMapSignalHold.active svg{filter:brightness(1.22)}
 #navMiniMapNorthWrap{position:absolute;top:10px;right:10px;pointer-events:auto;z-index:3}
 #navTrack.map-view #navMiniMapScene{display:block}
 #navTrack.map-view #navPerspectiveCanvas,#navTrack.map-view .navRail,#navTrack.map-view .navSleeperField,#navTrack.map-view .navDepthGlow,#navTrack.map-view #navCatScene,#navTrack.map-view #navDepthTarget{visibility:hidden}
 #navTrack.map-view #navWorldSignals{pointer-events:none}
-@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button,#navMiniMapNorth{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}#navMiniMapNorthWrap{top:8px;right:8px}#navMiniMapSignalHold{width:38px;height:78px}} #navMiniMapHud button:disabled,#navMiniMapNorth:disabled{opacity:.35}
+@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button,#navMiniMapNorth{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}#navMiniMapNorthWrap{top:8px;right:8px}#navMiniMapHud #navMiniMapSignalHold{width:34px;height:74px;min-width:34px;min-height:74px}} #navMiniMapHud button:disabled,#navMiniMapNorth:disabled{opacity:.35}
 
 
 /* V8.48: tarjetas de datos observados; nunca cubren la línea vertical ni el velocímetro. */
@@ -1401,7 +1402,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.62</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.63</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1432,6 +1433,8 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
           <label class="voiceToggle"><span>Estaciones</span><input type="checkbox" data-strip-pref="station" checked></label>
           <label class="voiceToggle"><span>Señales</span><input type="checkbox" data-strip-pref="signal"></label>
           <label class="voiceToggle"><span>Prevenciones</span><input type="checkbox" data-strip-pref="prevention"></label>
+          <label class="voiceToggle"><span>Tramos lubricados</span><input type="checkbox" data-strip-pref="lubrication"></label>
+          <label class="voiceToggle"><span>Avisos</span><input type="checkbox" data-strip-pref="notice"></label>
         </div>
         <div class="laserSettingsActions"><button id="navSettingsClose" type="button" class="primary">LISTO</button></div>
       </dialog>
@@ -1481,7 +1484,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <section id="navCard" aria-label="Navegación del servicio">
           <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div><div id="navIncidentCounter" aria-label="Posibles ATPtazos"><button id="atpManualCapture" type="button">GUARDAR ATPtazo</button><span>Posibles ATPtazos: <strong id="navAtpCount">0</strong></span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
-            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapNorthWrap"><button type="button" id="navMiniMapNorth" aria-label="Norte fijo">N</button></div><div id="navMiniMapHud"><button type="button" id="navMiniMapSignalHold" class="navMiniPill" aria-label="Mostrar señales mientras se mantiene presionado" title="Mantener presionado para ver señales"><span class="sigLamp g"></span><span class="sigLamp y"></span><span class="sigLamp r"></span></button><div class="navMiniPill" id="navMiniMapZoomPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button></div></div></div>
+            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapNorthWrap"><button type="button" id="navMiniMapNorth" aria-label="Norte fijo">N</button></div><div id="navMiniMapHud"><button type="button" id="navMiniMapSignalHold" aria-label="Mostrar señales mientras se mantiene presionado" title="Mantener presionado para ver señales" aria-pressed="false"><svg viewBox="0 0 26 66" width="25" height="64" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><rect x="2" y="1" width="22" height="64" rx="7" fill="#0b1519" stroke="#51666a" stroke-width="1.2"/><circle cx="13" cy="13" r="7" fill="#315c45" stroke="#517661" stroke-width=".8"/><circle cx="13" cy="33" r="7" fill="#66592c" stroke="#887744" stroke-width=".8"/><circle cx="13" cy="53" r="7" fill="#623638" stroke="#875556" stroke-width=".8"/></svg></button><div class="navMiniPill" id="navMiniMapZoomPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button></div></div></div>
             <div class="navDepthGlow" aria-hidden="true"></div>
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
@@ -5099,8 +5102,8 @@ function navLaserColorApply(value,save=false,keepSliders=false){
 }
 
 // V8.26: filtros exclusivamente visuales; no cambian PK, voz ni detecciones.
-const NAV_STRIP_PREF_KEY='velocidadATP.stripVisibility.v1';
-const navStripPrefs={'pk-boundary':true,station:true,signal:false,prevention:false};
+const NAV_STRIP_PREF_KEY='velocidadATP.stripVisibility.v2';
+const navStripPrefs={'pk-boundary':true,station:true,signal:false,prevention:false,lubrication:false,notice:false};
 try{const saved=JSON.parse(localStorage.getItem(NAV_STRIP_PREF_KEY)||'null');if(saved)for(const k of Object.keys(navStripPrefs))if(typeof saved[k]==='boolean')navStripPrefs[k]=saved[k];}catch(e){}
 function navSyncSettingsControls(){
  if(!voiceSettings)loadVoiceSettings();
@@ -5360,7 +5363,7 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
  const y=p=>anchor-(p-ui.drawnCurrent)*sign*pxPerM;
  ui.you.hidden=!confirmed;ui.you.classList.toggle('is-estimated',!visualGps);ui.you.title=hold?'Última posición visual estimada':visualGps?'Posición visual sincronizada con GPS':'Posición visual estimada';ui.you.setAttribute('aria-label',ui.you.title);
  const visibleLeft=[],visibleRight=[];
- for(const m of ui.markers){const pos=y(m.p),visible=navStripPrefs[m.kind]!==false&&pos>=0&&pos<=h;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible){m.el.classList.remove('is-active');m.labelEl.classList.remove('is-active');continue;}
+ for(const m of ui.markers){const pos=y(m.p),visible=navStripPrefs[m.kind]===true&&pos>=0&&pos<=h;m.el.hidden=!visible;m.labelEl.hidden=!visible;if(!visible){m.el.classList.remove('is-active');m.labelEl.classList.remove('is-active');continue;}
    const top=pos.toFixed(2)+'px';m.el.style.top=top;m.labelEl.style.top=top;
    if(m.kind!=='notice')(m.kind==='pk-boundary'||m.kind==='station'?visibleLeft:visibleRight).push({m,pos});
    if(m.kind==='pk-boundary')continue;
@@ -5388,7 +5391,7 @@ function navMiniRouteRender(trip,position,from,to,now=Date.now()){
    }
  }
  arrangeLabels(visibleLeft,true);arrangeLabels(visibleRight,false);
- for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=(!r.lubrication&&!navStripPrefs.prevention)||b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
+ for(const r of ui.ranges){const a=Math.max(0,Math.min(y(r.p),y(r.q))),b=Math.min(h,Math.max(y(r.p),y(r.q)));r.el.hidden=!navStripPrefs[r.lubrication?'lubrication':'prevention']||b<=a;if(b>a){r.el.style.top=a+'px';r.el.style.height=(b-a)+'px';}}
 }
 
 
@@ -9634,7 +9637,7 @@ try{const m=localStorage.getItem(PREF_MODE);if(m==='north'||m==='forward')orient
 try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z===4&&localStorage.getItem(PREF_ZOOM+'.v858')!=='1'?5:z;}catch(e){}
 function labelZoom(m){if(m===Infinity)return 'Línea';return m>=1000?(String((m/1000)).replace('.0','')+' km'):(m+' m');}
 function signalZoomAllowed(level){return true;}
-function syncControls(){toggle.checked=enabled;btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnNorth.classList.toggle('active',orientation==='north');btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
+function syncControls(){signalHoldBtn.hidden=ZOOMS[zoomIndex]===Infinity;if(signalHoldBtn.hidden){showSignalsHold=false;signalHoldBtn.classList.remove('active');signalHoldBtn.setAttribute('aria-pressed','false');}toggle.checked=enabled;btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnNorth.classList.toggle('active',orientation==='north');btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
 function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));localStorage.setItem(PREF_ZOOM+'.v858','1');}catch(e){}}
 function deactivate(){host.hidden=true;root.classList.remove('map-view');lastKey='';}
 function activate(){if(catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}host.hidden=false;root.classList.add('map-view');}
@@ -9697,7 +9700,7 @@ const signals=[];
 const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'puerto':'limache';
 {
  const categories=[[via,direction,'main']];
- if(showSignalsHold)categories.push([otherVia,direction,'other'],[via,reverse,'reverse'],[otherVia,reverse,'reverse']);
+ if(showSignalsHold&&!full)categories.push([otherVia,direction,'other'],[via,reverse,'reverse'],[otherVia,reverse,'reverse']);
  for(const [v,d,tone] of categories){for(const sig of navDirectionalSignals(v,d)){
    const chain=navDisplaySignalChain(sig);if(!Number.isFinite(chain))continue;
    const geo=sig.geo||window.navIllustratedPoint(window.navIllustratedGeometry(v),chain);
@@ -9800,7 +9803,7 @@ function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!tri
  toggle.checked=enabled;syncControls();
  toggle.addEventListener('change',()=>{enabled=toggle.checked;if(enabled&&catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}save();syncControls();if(!enabled)deactivate();});
  catToggle.addEventListener('change',()=>{if(catToggle.checked&&enabled){enabled=false;save();syncControls();deactivate();}});
- const setSignalHold=on=>{if(showSignalsHold===on)return;showSignalsHold=on;signalHoldBtn.classList.toggle('active',on);lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());};
+ const setSignalHold=on=>{on=!!on&&!signalHoldBtn.hidden;if(showSignalsHold===on)return;showSignalsHold=on;signalHoldBtn.classList.toggle('active',on);signalHoldBtn.setAttribute('aria-pressed',String(on));lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());};
  signalHoldBtn.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();signalHoldBtn.setPointerCapture?.(e.pointerId);setSignalHold(true);});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])signalHoldBtn.addEventListener(ev,()=>setSignalHold(false));
  signalHoldBtn.addEventListener('contextmenu',e=>e.preventDefault());
