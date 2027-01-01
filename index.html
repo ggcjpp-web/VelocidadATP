@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.61 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.62 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1335,14 +1335,14 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navMiniMapHud button.active,#navMiniMapNorth.active{background:rgba(23,51,58,.88);border-color:rgba(121,227,220,.42);color:#ffffff;box-shadow:0 0 0 1px rgba(121,227,220,.12) inset}
 #navMiniMapScale{min-width:40px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
 #navMiniMapZoomPill{display:flex;flex-direction:column;align-items:center;gap:4px}
-#navMiniMapSignalHold{width:32px;height:70px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
-#navMiniMapSignalHold .sigLamp{width:10px;height:10px;border-radius:50%;margin:0 auto;opacity:.35;border:1px solid rgba(255,255,255,.18)}
+#navMiniMapSignalHold{width:40px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:5px 0;box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#navMiniMapSignalHold .sigLamp{display:block;box-sizing:border-box;width:13px;height:13px;min-width:13px;min-height:13px;flex:0 0 13px;aspect-ratio:1;border-radius:50%;margin:0 auto;opacity:.42;border:1px solid rgba(255,255,255,.18);pointer-events:none}
 #navMiniMapSignalHold .sigLamp.g{background:#69d2a4}#navMiniMapSignalHold .sigLamp.y{background:#ffd84c}#navMiniMapSignalHold .sigLamp.r{background:#ff6666}
 #navMiniMapNorthWrap{position:absolute;top:10px;right:10px;pointer-events:auto;z-index:3}
 #navTrack.map-view #navMiniMapScene{display:block}
 #navTrack.map-view #navPerspectiveCanvas,#navTrack.map-view .navRail,#navTrack.map-view .navSleeperField,#navTrack.map-view .navDepthGlow,#navTrack.map-view #navCatScene,#navTrack.map-view #navDepthTarget{visibility:hidden}
 #navTrack.map-view #navWorldSignals{pointer-events:none}
-@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button,#navMiniMapNorth{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}#navMiniMapNorthWrap{top:8px;right:8px}#navMiniMapSignalHold{width:30px;height:66px}} #navMiniMapHud button:disabled,#navMiniMapNorth:disabled{opacity:.35}
+@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button,#navMiniMapNorth{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}#navMiniMapNorthWrap{top:8px;right:8px}#navMiniMapSignalHold{width:38px;height:78px}} #navMiniMapHud button:disabled,#navMiniMapNorth:disabled{opacity:.35}
 
 
 /* V8.48: tarjetas de datos observados; nunca cubren la línea vertical ni el velocímetro. */
@@ -1401,7 +1401,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.61</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.62</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1440,7 +1440,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <div class="imuSessionGrid">
           <div class="imuField wide"><label>CORREO</label><input id="imuEmail" type="email" inputmode="email" autocomplete="email" placeholder="correo@ejemplo.cl"></div>
           <input id="imuServiceCount" type="hidden" value="1">
-          <button id="imuTestMailBtn" type="button" class="ghostBtn">PROBAR</button><div id="imuTestMailState" class="sendState" aria-live="polite"></div>
+          
         </div>
         <div id="shiftEditor"><div class="shiftEditHead"><label for="shiftDate">FECHA</label><input id="shiftDate" type="date"></div><div class="shiftGrid shiftHeaders"><span>SERV.</span><span>SALIDA</span><span>ORIGEN</span><span>DESTINO</span><span></span></div><div id="shiftRows"></div><button id="shiftAdd" type="button">+ SERVICIO</button><label class="shiftTest"><input id="shiftValidation" type="checkbox"> Modo prueba</label></div>
         <div class="bulletinSetupBox"><div class="bulletinSetupTitle">BOLETÍN</div><div class="bulletinStatus" data-bulletin-status>Boletín incluido · 04/12/2026 01:29</div><button type="button" class="bulletinOpenBtn" data-bulletin-open>PDF</button></div>
@@ -1789,6 +1789,11 @@ const imuSessionStatus=document.getElementById('imuSessionStatus');
 const imuSessionProgress=document.getElementById('imuSessionProgress');
 const imuSessionEmailLabel=document.getElementById('imuSessionEmailLabel');
 const imuEmail=document.getElementById('imuEmail');
+// Preferencia local independiente del registro del turno. Se guarda solo al iniciar/editar un turno válido.
+const IMU_EMAIL_PREF='registro.turno.correo.v1';
+function saveTurnEmail(email){try{localStorage.setItem(IMU_EMAIL_PREF,String(email||'').trim());}catch(e){}}
+function readTurnEmail(){try{return localStorage.getItem(IMU_EMAIL_PREF)||'';}catch(e){return '';}}
+imuEmail.value=readTurnEmail();
 const imuServiceCount=document.getElementById('imuServiceCount');
 const imuSessionStartBtn=document.getElementById('imuSessionStartBtn');
 const imuSessionMsg=document.getElementById('imuSessionMsg');
@@ -5095,7 +5100,7 @@ function navLaserColorApply(value,save=false,keepSliders=false){
 
 // V8.26: filtros exclusivamente visuales; no cambian PK, voz ni detecciones.
 const NAV_STRIP_PREF_KEY='velocidadATP.stripVisibility.v1';
-const navStripPrefs={'pk-boundary':true,station:true,signal:true,prevention:true};
+const navStripPrefs={'pk-boundary':true,station:true,signal:false,prevention:false};
 try{const saved=JSON.parse(localStorage.getItem(NAV_STRIP_PREF_KEY)||'null');if(saved)for(const k of Object.keys(navStripPrefs))if(typeof saved[k]==='boolean')navStripPrefs[k]=saved[k];}catch(e){}
 function navSyncSettingsControls(){
  if(!voiceSettings)loadVoiceSettings();
@@ -7845,7 +7850,7 @@ function buildEmailPayload(){
 }
 // V8.6: POST simple y recibo separado de solo lectura; no interpretar una respuesta opaca como envío.
 let reportSending=false;
-let reportTestSending=false;
+
 function renderReportSendStatus(){
  const st=imuSession?.reportSendStatus;
  const labels={confirmed:'Envío aceptado por Google.',pending:'Informe pendiente de envío.',offline:'Sin conexión. Pendiente de envío.',sending:'Enviando informe…',unconfirmed:'Envío sin confirmar. Verifica la versión del Script y sus ejecuciones.',error:'No se pudo enviar el informe.'};
@@ -7907,19 +7912,6 @@ async function sendSessionReport(force=false){
  }catch(e){update('unconfirmed','No fue posible verificar la solicitud.');}
  finally{reportSending=false;if(imuSession===session)renderReportSendStatus();}
 }
-async function testReportMail(){
- if(reportTestSending)return;
- const email=(imuEmail.value||'').trim(),el=document.getElementById('imuTestMailState'),btn=document.getElementById('imuTestMailBtn');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){el.textContent='Ingresa un correo válido.';el.className='sendState bad';return;}
- reportTestSending=true;btn.disabled=true;el.className='sendState';el.textContent='Enviando prueba…';
- try{
-   const result=await reportTransport({email,subject:'Prueba de correo · Registro Ferroviario V8.26',html:'<p>El envío desde la aplicación está operativo.</p>',text:'El envío desde la aplicación está operativo.',sessionId:'TEST_'+reportRandomToken()});
-   const labels={confirmed:'Prueba aceptada por Google. Revisa tu correo.',offline:'Sin conexión.',unconfirmed:'Prueba sin confirmar.',error:'Error en la prueba.'};
-   el.textContent=(labels[result.state]||'Prueba sin confirmar.')+(result.detail?' '+result.detail:'');
-   el.className='sendState '+(result.state==='confirmed'?'ok':'bad');
- }catch(e){el.textContent='No se pudo verificar la prueba.';el.className='sendState bad';}
- finally{reportTestSending=false;btn.disabled=false;}
-}
 function downloadSessionReport(){
  const r=buildSessionReport();if(!r)return;
  const html='<!doctype html><html lang="es"><meta charset="utf-8"><title>Informe de servicio</title><body style="font-family:Arial,sans-serif;color:#111"><h2>Servicio '+escHtml(r.t.serviceNumber)+'</h2>'+r.body+'</body></html>';
@@ -7952,12 +7944,13 @@ function nextImuService(){
 function resetImuSession(){
   shiftUI.holding.hidden=true;shiftResetEditor();
   validationPanel?.classList.remove('show');validationReportCard?.classList.remove('show');
-  stopGpsSupport();clearVoiceTimers(true);pkVoiceRuntime.clear();pkLastGPSProcessed=null;pkLastGoodPosition=null;pkVoiceDiagnosticStatus.clear();voiceModal.classList.remove('show');stopLiveStationFrame();clearInterval(imuOnlyLoop);imuOnlyLoop=null;imuOnlyTrip=null;previousImuTickAt=null;recoveryNotice('');imuOnlyLastCompleted=null;imuBaseline=null;imuCalStart=null;imuDepartureHintAt=null;imuArrivalHintAt=null;imuCalValues=[];imuCalMode=null;imuScoreHistory=[];imuAutoCalStationKey=null;clearTimeout(imuCalUiTimer);imuCalLive.className='imuCalLive';imuRecalBtn.disabled=false;imuSession=null;saveImuSession();imuLiveEl.classList.remove('show');imuSessionReport.classList.remove('show');imuSetupEl.style.display='none';imuSessionStatus.classList.remove('show');imuSessionSetup.style.display='block';imuFinishBtn.style.display='inline-block';imuFinishBtn.textContent='FINALIZAR';imuRecalBtn.style.display='inline-block';imuEmail.value='';imuServiceCount.value='1';imuServiceNumber.value='';imuOrigin.value='';imuSessionMsg.textContent='';renderVoiceBar();
+  stopGpsSupport();clearVoiceTimers(true);pkVoiceRuntime.clear();pkLastGPSProcessed=null;pkLastGoodPosition=null;pkVoiceDiagnosticStatus.clear();voiceModal.classList.remove('show');stopLiveStationFrame();clearInterval(imuOnlyLoop);imuOnlyLoop=null;imuOnlyTrip=null;previousImuTickAt=null;recoveryNotice('');imuOnlyLastCompleted=null;imuBaseline=null;imuCalStart=null;imuDepartureHintAt=null;imuArrivalHintAt=null;imuCalValues=[];imuCalMode=null;imuScoreHistory=[];imuAutoCalStationKey=null;clearTimeout(imuCalUiTimer);imuCalLive.className='imuCalLive';imuRecalBtn.disabled=false;imuSession=null;saveImuSession();imuLiveEl.classList.remove('show');imuSessionReport.classList.remove('show');imuSetupEl.style.display='none';imuSessionStatus.classList.remove('show');imuSessionSetup.style.display='block';imuFinishBtn.style.display='inline-block';imuFinishBtn.textContent='FINALIZAR';imuRecalBtn.style.display='inline-block';imuEmail.value=readTurnEmail();imuServiceCount.value='1';imuServiceNumber.value='';imuOrigin.value='';imuSessionMsg.textContent='';renderVoiceBar();
 }
 function restoreImuSession(){
   try{
     const saved=JSON.parse(localStorage.getItem(IMU_SESSION_KEY)||'null');
     if(!saved||!Array.isArray(saved.services)||!saved.plannedCount)return;
+    if(localStorage.getItem(IMU_EMAIL_PREF)===null)saveTurnEmail(saved.email||'');
     if(Array.isArray(saved.plan)){imuSession=saved;imuEmail.value=saved.email||'';imuSessionSetup.style.display='none';imuSessionReport.classList.remove('show');if(saved.closedAt){renderSessionReport();if(saved.reportSendStatus==='sending')saved.reportSendStatus='unconfirmed';renderReportSendStatus();if(saved.email&&!saved.sentAt&&(!saved.reportSendStatus||['pending','offline'].includes(saved.reportSendStatus)))setTimeout(sendSessionReport,700);}else{for(const item of saved.plan)if(item.status==='active')item.status='interrupted';saveImuSession();shiftShowHolding();}return;}
     if(saved.services.length>1)return; saved.plannedCount=1;imuSession=saved;for(const previous of saved.services)navLearnFromTrip(previous);imuEmail.value=saved.email;imuServiceCount.value=saved.plannedCount;imuSessionSetup.style.display='none';imuSessionStatus.classList.add('show');renderImuSessionStatus();renderVoiceBar();voiceResetForm();
     if(saved.services.length>=saved.plannedCount){imuSetupEl.style.display='none';if(saved.reportSendStatus==='sending')saved.reportSendStatus='unconfirmed';renderSessionReport();if(!saved.sentAt&&(!saved.reportSendStatus||['pending','offline'].includes(saved.reportSendStatus)))setTimeout(sendSessionReport,700);}
@@ -8113,7 +8106,7 @@ visionModeBtn.addEventListener('click',()=>chooseMode('vision'));
 imuModeBtn.addEventListener('click',()=>chooseMode('imu'));
 imuBackBtn.addEventListener('click',()=>{if(!imuOnlyTrip)resetMode();});
 imuSessionStartBtn.addEventListener('click',startImuSession);
-document.getElementById('imuTestMailBtn').addEventListener('click',testReportMail);
+
 imuArmBtn.addEventListener('click',armImuTrip);
 imuDestination.addEventListener('change',syncImuDestinationUi);
 imuDestinationOther.addEventListener('change',syncImuDestinationUi);
@@ -8487,7 +8480,7 @@ function shiftCommitEditor(){
  const base=new Date(shiftUI.date.value+'T00:00:00');if(!Number.isFinite(base.getTime()))return fail('Fecha no válida.');const rows=[];
  for(const r of shiftDraft){if(!/^\d{3}$/.test(r.number)||!/^\d{2}:\d{2}$/.test(r.hour)||r.origin===r.dest)return fail('Completa número, hora y estaciones distintas de cada servicio.');const [h,m]=r.hour.split(':').map(Number);const d=new Date(base);d.setHours(h,m,0,0);while(previous!==null&&d.getTime()<previous)d.setDate(d.getDate()+1);if(previous===d.getTime())return fail('Dos servicios tienen la misma hora.');previous=d.getTime();rows.push({...r,at:previous,status:r.status==='interrupted'?'interrupted':'pending'});}
  if(shiftEditing){imuSession.plan=[...fixed,...rows].sort((a,b)=>a.at-b.at);imuSession.email=email;imuSession.validation=shiftUI.test.checked;}else{imuSession={id:'SES'+Date.now(),createdAt:Date.now(),shiftDate:shiftUI.date.value,email,plannedCount:rows.length,plan:rows,validation:shiftUI.test.checked,services:[],sentAt:null};}
- imuSession.plannedCount=imuSession.plan.length;shiftEditing=false;imuSessionMsg.textContent='';saveImuSession();renderVoiceBar();voiceResetForm();shiftShowHolding();
+ saveTurnEmail(email);imuSession.plannedCount=imuSession.plan.length;shiftEditing=false;imuSessionMsg.textContent='';saveImuSession();renderVoiceBar();voiceResetForm();shiftShowHolding();
 }
 function shiftShowHolding(){
  if(!imuSession?.plan)return;imuSessionSetup.style.display='none';imuSetupEl.style.display='none';imuLiveEl.classList.remove('show');imuSessionReport.classList.remove('show');shiftUI.holding.hidden=false;shiftUI.msg.textContent=shiftPending()?.status==='interrupted'?'Registro anterior interrumpido. Prepara de nuevo solo desde la estación de origen, u omite el servicio.':'';
@@ -9690,16 +9683,15 @@ for(const a of voiceAlerts()){
  const item=atLane(mid,lane,{kind:'prevention',speed,path});
  if(item)nearbyPreventions.push(item);
 }
-// Recortar cada ramificación al mismo rango longitudinal, sin hacerla parte de la ruta seleccionada.
+// Las coordenadas de levantamiento quedan intactas. Los enlaces se normalizan en pantalla.
+const rawBranches=single?[]:navSaDisplayPaths(via);
+const saSiding=rawBranches.find(b=>b.kind==='siding');
+const saCross=rawBranches.filter(b=>b.kind==='crossover');
+const saNodes=saSiding&&saCross.length>=2?{west:Math.min(...saSiding.points.map(p=>p.chain)),east:Math.max(...saSiding.points.map(p=>p.chain)),mid:saCross[1].points.reduce((v,p)=>v+p.chain,0)/saCross[1].points.length}:null;
 const branches=[];
-for(const branch of single?[]:navSaDisplayPaths(via)){
- if(branch.kind==='parallel')continue;
- const path=[];for(let i=1;i<branch.points.length;i++){
- const a=branch.points[i-1],b=branch.points[i],delta=b.chain-a.chain;
- let l=0,r=1;if(Math.abs(delta)<.0001){if(a.chain<rangeLo||a.chain>rangeHi)continue;}else{const u=(rangeLo-a.chain)/delta,v=(rangeHi-a.chain)/delta;l=Math.max(0,Math.min(u,v));r=Math.min(1,Math.max(u,v));if(l>r)continue;}
- const u=atLane(a.chain,branch.lanes[i-1]),v=atLane(b.chain,branch.lanes[i]);if(!u||!v)continue;const at=f=>Object.fromEntries(['x','y','lane','nx','ny'].map(k=>[k,u[k]+(v[k]-u[k])*f]));path.push(at(l),at(r));
- }
- if(path.length>1)branches.push({kind:branch.kind,name:branch.name,path});
+if(saNodes&&saNodes.east>=rangeLo&&saNodes.west<=rangeHi){
+ const a=atLane(Math.max(rangeLo,saNodes.west),3),b=atLane(Math.min(rangeHi,saNodes.east),3);
+ if(a&&b)branches.push({kind:'siding',name:'Desvío SA',path:[a,b]});
 }
 const signals=[];
 const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'puerto':'limache';
@@ -9715,15 +9707,36 @@ const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'pue
  }}
 }
 const lubrication=[];for(const z of window.lubRanges?.(via)||[]){const path=rangePath(z.lo,z.hi);if(path.length>1)lubrication.push(path);}
-return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,level,detail,medium,single,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
+return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,saNodes,atLane,rangeLo,rangeHi,lo,hi,signals,total,full,level,detail,medium,single,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
 function draw(state){resize();const ctx=g,w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const dpr=Math.min(2,window.devicePixelRatio||1);ctx.fillStyle='rgba(5,14,20,.03)';ctx.fillRect(0,0,w,h);const pad=18*dpr;const points=state.drawPts.concat([state.current],state.stations,state.preventions,state.branches.flatMap(b=>b.path));const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const roomW=Math.max(1,w-2*pad),roomH=Math.max(1,h-2*pad);let scale,anchorY,anchorX,cx=0,cy=0;
 if(state.full){const margin=26*dpr,top=22*dpr,bottom=56*dpr;const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);cx=(minX+maxX)/2;cy=(minY+maxY)/2;scale=Math.min(Math.max(1,w-2*margin)/Math.max(1,maxX-minX),Math.max(1,h-top-bottom)/Math.max(1,maxY-minY));anchorX=w/2;anchorY=(h+top-bottom)/2;}
 else{const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),top=22*dpr,bottom=48*dpr,margin=24*dpr;scale=Math.min(Math.max(1,w-2*margin)/Math.max(state.total*.50,maxX-minX,1),Math.max(1,h-top-bottom)/Math.max(state.total*.85,maxY-minY,1));const fit=(desired,min,max)=>min<=max?Math.max(min,Math.min(max,desired)):(min+max)/2;anchorX=fit(w*.5-state.futureUnit.x*w*.18,margin-minX*scale,w-margin-maxX*scale);anchorY=fit(h*.52-state.futureUnit.y*h*.20,top-minY*scale,h-bottom-maxY*scale);}
 const laneGap=(state.single?0:state.medium?3:state.level===1000?6:8)*dpr;const toScreen=p=>({x:anchorX+(p.x-cx)*scale+(p.lane||0)*(p.nx||0)*laneGap,y:anchorY+(p.y-cy)*scale+(p.lane||0)*(p.ny||0)*laneGap});
 ctx.lineCap='round';ctx.lineJoin='round';
 ctx.beginPath();state.otherPath.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#647f86';ctx.lineWidth=(state.medium?1.4:2)*dpr;ctx.stroke();
-// Infraestructura de fondo: ramal y vía contigua en gris azulado, enlaces sin levantar en discontinuo.
-for(const b of state.branches){ctx.beginPath();b.path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#788c91';ctx.lineWidth=(state.medium?1.2:b.kind==='siding'?2.2:1.6)*dpr;ctx.setLineDash(b.kind==='link'||b.kind==='crossover'?[3*dpr,3*dpr]:[]);ctx.stroke();ctx.setLineDash([]);}
+// Cada enlace une dos carriles adyacentes con igual longitud en pantalla.
+// El nodo V2 compartido se reutiliza exactamente para ambos enlaces del lado este.
+const displayBranches=[...state.branches];
+if(state.saNodes&&!state.single){
+ const {west,east,mid}=state.saNodes, target=Math.hypot(2*laneGap,(state.medium?14:state.level===1000?24:28)*dpr);
+ function node(chain,lane){const p=state.atLane(chain,lane);return p?{chain,lane,p,screen:toScreen(p)}:null;}
+ function nextNode(a,lane,sign){if(!a)return null;const max=sign>0?state.hi-a.chain:a.chain-state.lo;if(max<=0)return null;
+   const distance=n=>Math.hypot(n.screen.x-a.screen.x,n.screen.y-a.screen.y);
+   let l=0,r=Math.min(max,Math.max(1,target/Math.max(scale,1e-9)*2));
+   let end=node(a.chain+sign*r,lane);while(end&&distance(end)<target&&r<max){r=Math.min(max,r*2);end=node(a.chain+sign*r,lane);}
+   if(!end||distance(end)<target-.05)return null;
+   for(let i=0;i<25;i++){const m=(l+r)/2,n=node(a.chain+sign*m,lane);if(!n)return null;if(distance(n)<target)l=m;else r=m;}
+   return node(a.chain+sign*(l+r)/2,lane);
+ }
+ function addLink(a,b){if(!a||!b)return;const delta=b.chain-a.chain;if(!delta)return;const t1=(state.rangeLo-a.chain)/delta,t2=(state.rangeHi-a.chain)/delta,l=Math.max(0,Math.min(t1,t2)),r=Math.min(1,Math.max(t1,t2));if(r<=l)return;
+   const q=f=>({x:a.screen.x+(b.screen.x-a.screen.x)*f,y:a.screen.y+(b.screen.y-a.screen.y)*f});displayBranches.push({kind:'link',screen:[q(l),q(r)]});
+ }
+ const e=node(east,3),junction=nextNode(e,1,1),v1=nextNode(junction,-1,1);addLink(e,junction);addLink(junction,v1);
+ const a=node(west,3),v2=nextNode(a,1,-1);addLink(a,v2);
+ const m=node(mid,-1),cross=nextNode(m,1,1);addLink(m,cross);
+}
+// Infraestructura de fondo en gris; enlaces aproximados, discontinuos.
+for(const b of displayBranches){ctx.beginPath();(b.screen||b.path.map(toScreen)).forEach((q,i)=>{if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#788c91';ctx.lineWidth=(state.medium?1.2:b.kind==='siding'?2.2:1.6)*dpr;ctx.setLineDash(b.kind==='link'||b.kind==='crossover'?[3*dpr,3*dpr]:[]);ctx.stroke();ctx.setLineDash([]);}
 ctx.strokeStyle='rgba(74,118,126,.22)';ctx.lineWidth=(state.single?4:state.medium?3:4.5)*dpr;ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();
 ctx.strokeStyle='rgba(134,242,234,.92)';ctx.lineWidth=(state.single?2.2:state.medium?1.8:2.4)*dpr;ctx.shadowColor='rgba(134,242,234,.20)';ctx.shadowBlur=10*dpr;ctx.beginPath();state.drawPts.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.stroke();ctx.shadowBlur=0;
 for(const path of state.lubrication){ctx.beginPath();path.forEach((p,i)=>{const q=toScreen(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#626b71';ctx.lineWidth=6*dpr;ctx.stroke();ctx.strokeStyle='#424950';ctx.lineWidth=4*dpr;ctx.stroke();}
@@ -9747,8 +9760,39 @@ if(state.confirmed){const q=toScreen(state.current);occupied.push({x:q.x-12*dpr,
 for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.speed)],'#ffe279');}
 for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde',-1);}
 
-// Señales: referencias neutras, no muestran aspectos ni autorizaciones.
-for(const sig of state.signals){const q=toScreen(sig);const side=sig.via==='via1'?-1:1;const tone=sig.tone==='main'?'#a9b8bb':sig.tone==='other'?'#ffd84c':'#ff6c6c';const offset=side*(state.single?18:state.medium?22:26)*dpr;const tx=q.x+offset, ty=q.y+side*2*dpr;ctx.strokeStyle=tone;ctx.lineWidth=1.1*dpr;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(tx-(side>0?4:-4),ty);ctx.stroke();ctx.fillStyle=tone;ctx.beginPath();ctx.arc(q.x,q.y,1.8*dpr,0,Math.PI*2);ctx.fill();mapLabel({x:tx,y:ty},[sig.code],tone,side,true);}
+// Etiquetas de señales: reservar espacio de estaciones, prevenciones, controles y puntero.
+// Cada línea indicadora termina en su propia etiqueta, incluso si se desplaza.
+const sigFont=(state.full?9:state.single?10:state.medium?11:12)*dpr;
+ctx.font='750 '+sigFont+'px system-ui';
+const hostRect=host.getBoundingClientRect();
+for(const el of [document.getElementById('navMiniMapHud'),document.getElementById('navMiniMapNorthWrap')]){
+ const r=el.getBoundingClientRect();occupied.push({x:(r.left-hostRect.left)*dpr-3*dpr,y:(r.top-hostRect.top)*dpr-3*dpr,w:r.width*dpr+6*dpr,h:r.height*dpr+6*dpr});
+}
+const labels=[],margin=4*dpr,space=3*dpr;
+const ordered=state.signals.map(sig=>({sig,q:toScreen(sig)})).sort((a,b)=>Number(a.sig.tone!=='main')-Number(b.sig.tone!=='main')||a.q.y-b.q.y||a.q.x-b.q.x||a.sig.code.localeCompare(b.sig.code));
+for(const {sig,q} of ordered){
+ const side=sig.via==='via1'?-1:1,tone=sig.tone==='main'?'#a9b8bb':sig.tone==='other'?'#ffd84c':'#ff6c6c';
+ const ww=ctx.measureText(sig.code).width+6*dpr,hh=sigFont+5*dpr;
+ const gap=(state.single?24:state.medium?28:32)*dpr;
+ const hit=b=>occupied.some(o=>b.x<o.x+o.w+space&&b.x+b.w+space>o.x&&b.y<o.y+o.h+space&&b.y+b.h+space>o.y);
+ const options=[];for(const dir of [side,-side])for(let col=0;col<4;col++)for(let row=0;row<=Math.ceil(h/hh);row++){
+   for(const dy of row?[row*(hh+space),-row*(hh+space)]:[0]){
+    const x=q.x+(dir>0?gap+col*(ww+space):-gap-ww-col*(ww+space)),y=q.y-hh/2+dy;
+    if(x<margin||x+ww>w-margin||y<margin||y+hh>h-margin)continue;
+    options.push({x,y,w:ww,h:hh,cost:Math.abs(dy)*1.1+col*(ww+space)+(dir===side?0:gap*1.4)});
+   }
+ }
+ options.sort((a,b)=>a.cost-b.cost);let box=options.find(b=>!hit(b));
+ // En mapas muy densos se prueban también las esquinas libres; nunca superponer códigos.
+ if(!box){let best=Infinity;for(let y=margin;y+hh<=h-margin;y+=hh+space)for(let x=margin;x+ww<=w-margin;x+=Math.max(8*dpr,ww/2)){
+   const b={x,y,w:ww,h:hh};if(hit(b))continue;const cost=Math.hypot(x+ww/2-q.x,y+hh/2-q.y);if(cost<best){best=cost;box=b;}
+ }}
+ ctx.fillStyle=tone;ctx.beginPath();ctx.arc(q.x,q.y,1.8*dpr,0,Math.PI*2);ctx.fill();
+ if(!box)continue;occupied.push(box);labels.push({q,box,tone,code:sig.code});
+}
+// Los punteros se trazan antes de los códigos, y se anclan en el borde del recuadro real.
+for(const {q,box,tone} of labels){const tx=Math.max(box.x,Math.min(box.x+box.w,q.x)),ty=Math.max(box.y,Math.min(box.y+box.h,q.y));ctx.strokeStyle=tone;ctx.lineWidth=.85*dpr;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(tx,ty);ctx.stroke();}
+for(const {box,tone,code} of labels){ctx.fillStyle='rgba(9,23,28,.92)';ctx.fillRect(box.x,box.y,box.w,box.h);ctx.fillStyle=tone;ctx.fillText(code,box.x+3*dpr,box.y+box.h/2);}
 if(state.confirmed){const c=toScreen(state.current),fu=state.futureUnit;const color=getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color').trim()||'#ff3030';
 ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(fu.y,fu.x)+Math.PI/2);ctx.scale(dpr,dpr);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#09171c';ctx.fillStyle=color;ctx.stroke();ctx.fill();ctx.restore();}
 const leftW=w*.40;const gradL=ctx.createLinearGradient(0,0,leftW,0);gradL.addColorStop(0,'rgba(6,18,24,.92)');gradL.addColorStop(.62,'rgba(6,18,24,.48)');gradL.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradL;ctx.fillRect(0,0,leftW,h);const boxW=w*.42,boxH=h*.34;const gradTR=ctx.createLinearGradient(w-boxW,0,w-boxW*0.42,boxH);gradTR.addColorStop(0,'rgba(6,18,24,.88)');gradTR.addColorStop(.75,'rgba(6,18,24,.34)');gradTR.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradTR;ctx.fillRect(w-boxW,0,boxW,boxH);}
@@ -9757,13 +9801,18 @@ function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!tri
  toggle.addEventListener('change',()=>{enabled=toggle.checked;if(enabled&&catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}save();syncControls();if(!enabled)deactivate();});
  catToggle.addEventListener('change',()=>{if(catToggle.checked&&enabled){enabled=false;save();syncControls();deactivate();}});
  const setSignalHold=on=>{if(showSignalsHold===on)return;showSignalsHold=on;signalHoldBtn.classList.toggle('active',on);lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());};
- ['pointerdown','mousedown','touchstart'].forEach(ev=>signalHoldBtn.addEventListener(ev,e=>{e.preventDefault();setSignalHold(true);}));
- ['pointerup','pointerleave','pointercancel','mouseup','touchend','touchcancel'].forEach(ev=>signalHoldBtn.addEventListener(ev,e=>{e.preventDefault();setSignalHold(false);}));
+ signalHoldBtn.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();signalHoldBtn.setPointerCapture?.(e.pointerId);setSignalHold(true);});
+ for(const ev of ['pointerup','pointercancel','lostpointercapture'])signalHoldBtn.addEventListener(ev,()=>setSignalHold(false));
+ signalHoldBtn.addEventListener('contextmenu',e=>e.preventDefault());
+ signalHoldBtn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setSignalHold(true);}});
+ signalHoldBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();setSignalHold(false);}});
+ signalHoldBtn.addEventListener('blur',()=>setSignalHold(false));
+ addEventListener('blur',()=>setSignalHold(false));
  btnNorth.addEventListener('click',()=>{orientation=orientation==='north'?'forward':'north';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnIn.addEventListener('click',()=>{zoomIndex=Math.max(0,zoomIndex-1);save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnOut.addEventListener('click',()=>{zoomIndex=Math.min(ZOOMS.length-1,zoomIndex+1);save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  addEventListener('resize',()=>{lastKey='';if(imuOnlyTrip&&enabled)tick(imuOnlyTrip,Date.now());});
- document.addEventListener('visibilitychange',()=>{if(document.hidden)lastKey='';});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){setSignalHold(false);lastKey='';}});
  window.navMiniMapVisualTick=tick;
 })();
 </script>
