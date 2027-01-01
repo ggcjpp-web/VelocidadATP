@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
 <meta name="theme-color" content="#050708" />
-<title>Registro Ferroviario V8.59 · navegación · motor V7.35</title>
+<title>Registro Ferroviario V8.61 · navegación · motor V7.35</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1225,7 +1225,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #imuLive #navTrack .navSpeedChip{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;padding:3px 5px!important;top:3px!important;right:2px!important;height:39%;justify-content:space-evenly}
 #imuLive #navTrack .navSpeedChip .navPkChip{border:0!important;border-top:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;padding:3px 0!important}
 #imuLive #navTrack .navSpeedReading{margin:0!important}
-/* V8.59: acercar el PK al velocímetro sin desplazar los dígitos de velocidad. */
+/* V8.60: acercar el PK al velocímetro sin desplazar los dígitos de velocidad. */
 #imuLive #navTrack .navSpeedChip .navPkChip{transform:translateY(calc(-1 * clamp(5px,2cqh,12px)))}
 #imuLive #navSpeedValue{font-size:clamp(35px,min(17cqw,17cqh),106px)!important}
 #imuLive #navTrack .navPkChip #navPkValue{font-size:clamp(20px,min(8cqw,8cqh),42px)!important}
@@ -1329,19 +1329,20 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
 #navTrack.cat-view #navWorldPreventions .navWorldLabel,#navTrack.cat-view #navWorldAlerts .navWorldLabel{background:#111e24ee!important}
 #navMiniMapScene{position:absolute;inset:0;z-index:2;display:none;pointer-events:none;background:transparent}
 #navMiniMapCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.96}
-#navMiniMapHud{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;align-items:center;pointer-events:auto;z-index:3}
+#navMiniMapHud{position:absolute;right:10px;bottom:10px;display:flex;gap:8px;align-items:flex-end;pointer-events:auto;z-index:3}
 #navMiniMapHud .navMiniPill{display:flex;align-items:center;gap:5px;padding:4px;border-radius:10px;background:rgba(7,19,26,.58);border:1px solid rgba(121,178,183,.18);box-shadow:0 6px 14px rgba(0,0,0,.14);backdrop-filter:blur(10px)}
-#navMiniMapHud button{min-width:30px;height:30px;border-radius:8px;border:1px solid rgba(121,178,183,.18);background:rgba(16,32,38,.76);color:#d9f0ef;font:900 13px/1 system-ui;display:grid;place-items:center;padding:0;cursor:pointer}
-#navMiniMapHud button.active{background:rgba(23,51,58,.88);border-color:rgba(121,227,220,.42);color:#ffffff;box-shadow:0 0 0 1px rgba(121,227,220,.12) inset}
-#navMiniMapHud{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 16px)}
-#navMiniMapHud .navMiniSignalPill{position:absolute;bottom:calc(100% + 5px);right:0;gap:3px}
-#navMiniMapHud .navMiniSignalPill button{font-size:11px;min-width:30px;height:26px}
-#navMiniMapHud .navMiniSignalPill[hidden]{display:none!important}
-#navMiniMapScale{min-width:40px;text-align:center;font-size:11px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
+#navMiniMapHud button,#navMiniMapNorth{min-width:30px;height:30px;border-radius:8px;border:1px solid rgba(121,178,183,.18);background:rgba(16,32,38,.76);color:#d9f0ef;font:900 13px/1 system-ui;display:grid;place-items:center;padding:0;cursor:pointer}
+#navMiniMapHud button.active,#navMiniMapNorth.active{background:rgba(23,51,58,.88);border-color:rgba(121,227,220,.42);color:#ffffff;box-shadow:0 0 0 1px rgba(121,227,220,.12) inset}
+#navMiniMapScale{min-width:40px;text-align:center;font-size:10px;font-weight:900;letter-spacing:.02em;color:#d2eceb}
+#navMiniMapZoomPill{display:flex;flex-direction:column;align-items:center;gap:4px}
+#navMiniMapSignalHold{width:32px;height:70px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
+#navMiniMapSignalHold .sigLamp{width:10px;height:10px;border-radius:50%;margin:0 auto;opacity:.35;border:1px solid rgba(255,255,255,.18)}
+#navMiniMapSignalHold .sigLamp.g{background:#69d2a4}#navMiniMapSignalHold .sigLamp.y{background:#ffd84c}#navMiniMapSignalHold .sigLamp.r{background:#ff6666}
+#navMiniMapNorthWrap{position:absolute;top:10px;right:10px;pointer-events:auto;z-index:3}
 #navTrack.map-view #navMiniMapScene{display:block}
 #navTrack.map-view #navPerspectiveCanvas,#navTrack.map-view .navRail,#navTrack.map-view .navSleeperField,#navTrack.map-view .navDepthGlow,#navTrack.map-view #navCatScene,#navTrack.map-view #navDepthTarget{visibility:hidden}
 #navTrack.map-view #navWorldSignals{pointer-events:none}
-@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}} #navMiniMapHud button:disabled{opacity:.35}
+@media(max-width:420px){#navMiniMapHud{right:8px;bottom:8px;gap:6px}#navMiniMapHud .navMiniPill{padding:3px;gap:3px;border-radius:9px}#navMiniMapHud button,#navMiniMapNorth{min-width:28px;height:28px;border-radius:7px}#navMiniMapScale{min-width:34px;font-size:10px}#navMiniMapNorthWrap{top:8px;right:8px}#navMiniMapSignalHold{width:30px;height:66px}} #navMiniMapHud button:disabled,#navMiniMapNorth:disabled{opacity:.35}
 
 
 /* V8.48: tarjetas de datos observados; nunca cubren la línea vertical ni el velocímetro. */
@@ -1400,7 +1401,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
   </div>
   <section id="imuMode">
     <div class="imuShell">
-      <div class="imuTop"><div class="imuBrand"><span>V8.59</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
+      <div class="imuTop"><div class="imuBrand"><span>V8.61</span></div><div class="topActions"><button id="navDisplaySettingsBtn" type="button" class="topAction" aria-label="Configuración" title="Configuración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.5 2.2 1.8 1 2.2-.7 2 3.5-1.6 1.6v2.1l1.6 1.6-2 3.5-2.2-.7-1.8 1L14 21h-4l-.5-2.2-1.8-1-2.2.7-2-3.5 1.6-1.6v-2.1L3.5 9l2-3.5 2.2.7 1.8-1L10 3Z"/></svg></button><button id="voiceMainBtn" type="button" class="topAction">PREVENCIONES</button><button id="pkToggleBtn" type="button" class="topAction" aria-pressed="false">PK</button></div><button id="imuBackBtn" style="display:none" aria-hidden="true" tabindex="-1">Cambiar modo</button></div>
       <dialog id="navDisplaySettings" aria-label="Configuración">
         <div class="laserSettingsHead">CONFIGURACIÓN</div>
         <label class="laserSettingsRow" for="navLaserColor"><span><span id="navLaserPreview" aria-hidden="true"></span>Color del láser</span><input id="navLaserColor" type="color" value="#ff3030"></label>
@@ -1429,8 +1430,8 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <div class="settingsStripGrid">
           <label class="voiceToggle"><span>PK</span><input type="checkbox" data-strip-pref="pk-boundary" checked></label>
           <label class="voiceToggle"><span>Estaciones</span><input type="checkbox" data-strip-pref="station" checked></label>
-          <label class="voiceToggle"><span>Señales</span><input type="checkbox" data-strip-pref="signal" checked></label>
-          <label class="voiceToggle"><span>Prevenciones</span><input type="checkbox" data-strip-pref="prevention" checked></label>
+          <label class="voiceToggle"><span>Señales</span><input type="checkbox" data-strip-pref="signal"></label>
+          <label class="voiceToggle"><span>Prevenciones</span><input type="checkbox" data-strip-pref="prevention"></label>
         </div>
         <div class="laserSettingsActions"><button id="navSettingsClose" type="button" class="primary">LISTO</button></div>
       </dialog>
@@ -1480,7 +1481,7 @@ body.mode-imu #imuMode:has(#imuLive.show){overflow:hidden!important;padding:max(
         <section id="navCard" aria-label="Navegación del servicio">
           <div class="navHeadline"><span id="navTitle" class="navTitle">ESPERANDO SALIDA</span><span id="navArrival">LLEGADA —</span><span id="navSource" hidden></span></div><div id="navIncidentCounter" aria-label="Posibles ATPtazos"><button id="atpManualCapture" type="button">GUARDAR ATPtazo</button><span>Posibles ATPtazos: <strong id="navAtpCount">0</strong></span></div>
           <div class="navDepthScene" role="progressbar" aria-label="Posición en el tramo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="navTrack">
-            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapHud"><div class="navMiniPill navMiniSignalPill" id="navMiniMapSignalControls" hidden role="group" aria-label="Señales opcionales"><button type="button" id="navMiniMapOtherSignals" aria-label="Señales de la otra vía" title="Señales de la otra vía, en el sentido del viaje" aria-pressed="false">V↔</button><button type="button" id="navMiniMapReverseSignals" aria-label="Señales de sentido contrario" title="Señales de sentido contrario" aria-pressed="false">↶</button></div><div class="navMiniPill" role="group" aria-label="Orientación del minimapa"><button type="button" id="navMiniMapOrientForward" class="active" aria-label="Rumbo arriba">↑</button><button type="button" id="navMiniMapOrientNorth" aria-label="Norte fijo">N</button></div><div class="navMiniPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button></div></div></div>
+            <canvas id="navPerspectiveCanvas" aria-hidden="true"></canvas><div id="navCatScene" hidden aria-hidden="true"><canvas id="navCatCanvas" width="800" height="460"></canvas><span id="navCatMeteo"></span></div><div id="navMiniMapScene" hidden aria-label="Minimapa del trazado"><canvas id="navMiniMapCanvas" width="800" height="460"></canvas><div id="navMiniMapNorthWrap"><button type="button" id="navMiniMapNorth" aria-label="Norte fijo">N</button></div><div id="navMiniMapHud"><button type="button" id="navMiniMapSignalHold" class="navMiniPill" aria-label="Mostrar señales mientras se mantiene presionado" title="Mantener presionado para ver señales"><span class="sigLamp g"></span><span class="sigLamp y"></span><span class="sigLamp r"></span></button><div class="navMiniPill" id="navMiniMapZoomPill" role="group" aria-label="Zoom del minimapa"><button type="button" id="navMiniMapZoomIn" aria-label="Acercar">＋</button><span id="navMiniMapScale">1 km</span><button type="button" id="navMiniMapZoomOut" aria-label="Alejar">−</button></div></div></div>
             <div class="navDepthGlow" aria-hidden="true"></div>
             <div class="navRail left" aria-hidden="true"></div>
             <div class="navRail right" aria-hidden="true"></div>
@@ -9626,10 +9627,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)deactivate(
 'use strict';
 const root=document.getElementById('navTrack'),host=document.getElementById('navMiniMapScene'),canvas=document.getElementById('navMiniMapCanvas');
 const toggle=document.getElementById('navMiniMapEnabled'),catToggle=document.getElementById('navCatEnabled');
-const btnForward=document.getElementById('navMiniMapOrientForward'),btnNorth=document.getElementById('navMiniMapOrientNorth');
+const btnNorth=document.getElementById('navMiniMapNorth');
 const btnIn=document.getElementById('navMiniMapZoomIn'),btnOut=document.getElementById('navMiniMapZoomOut'),scaleEl=document.getElementById('navMiniMapScale');
-const otherBtn=document.getElementById('navMiniMapOtherSignals'),reverseBtn=document.getElementById('navMiniMapReverseSignals'),signalControls=document.getElementById('navMiniMapSignalControls');
-let showOther=false,showReverse=false;
+const signalHoldBtn=document.getElementById('navMiniMapSignalHold');
+let showSignalsHold=false;
 const g=canvas.getContext('2d');
 const PREF_ENABLED='registro.navMiniMap.enabled.v1',PREF_MODE='registro.navMiniMap.mode.v1',PREF_ZOOM='registro.navMiniMap.zoom.v1';
 const ZOOMS=[500,1000,2000,5000,8000,Infinity];
@@ -9639,8 +9640,8 @@ try{enabled=localStorage.getItem(PREF_ENABLED)==='1';}catch(e){}
 try{const m=localStorage.getItem(PREF_MODE);if(m==='north'||m==='forward')orientation=m;}catch(e){}
 try{const raw=localStorage.getItem(PREF_ZOOM),z=Number(raw);if(raw!==null&&Number.isInteger(z)&&z>=0&&z<ZOOMS.length)zoomIndex=z===4&&localStorage.getItem(PREF_ZOOM+'.v858')!=='1'?5:z;}catch(e){}
 function labelZoom(m){if(m===Infinity)return 'Línea';return m>=1000?(String((m/1000)).replace('.0','')+' km'):(m+' m');}
-function signalZoomAllowed(level){return level<=5000;}
-function syncControls(){signalControls.hidden=!signalZoomAllowed(ZOOMS[zoomIndex]);for(const [b,on] of [[otherBtn,showOther],[reverseBtn,showReverse]]){b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));}toggle.checked=enabled;btnForward.setAttribute('aria-pressed',String(orientation==='forward'));btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;btnForward.classList.toggle('active',orientation==='forward');btnNorth.classList.toggle('active',orientation==='north');scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
+function signalZoomAllowed(level){return true;}
+function syncControls(){toggle.checked=enabled;btnNorth.setAttribute('aria-pressed',String(orientation==='north'));btnNorth.classList.toggle('active',orientation==='north');btnIn.disabled=zoomIndex===0;btnOut.disabled=zoomIndex===ZOOMS.length-1;scaleEl.textContent=labelZoom(ZOOMS[zoomIndex]);if(enabled){root.classList.add('map-view');host.hidden=false;}else{root.classList.remove('map-view');host.hidden=true;}}
 function save(){try{localStorage.setItem(PREF_ENABLED,enabled?'1':'0');localStorage.setItem(PREF_MODE,orientation);localStorage.setItem(PREF_ZOOM,String(zoomIndex));localStorage.setItem(PREF_ZOOM+'.v858','1');}catch(e){}}
 function deactivate(){host.hidden=true;root.classList.remove('map-view');lastKey='';}
 function activate(){if(catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}host.hidden=false;root.classList.add('map-view');}
@@ -9701,16 +9702,18 @@ for(const branch of single?[]:navSaDisplayPaths(via)){
  if(path.length>1)branches.push({kind:branch.kind,name:branch.name,path});
 }
 const signals=[];
-// Only optional reference categories, independent of the vertical strip preferences.
 const direction=navDisplayDirection(trip,via),reverse=direction==='limache'?'puerto':'limache';
-const categories=[];if(signalZoomAllowed(level)){if(showOther)categories.push([otherVia,direction]);if(showReverse)categories.push([via,reverse]);if(showOther&&showReverse)categories.push([otherVia,reverse]);}
-for(const [v,d] of categories){for(const sig of navDirectionalSignals(v,d)){
- const chain=navDisplaySignalChain(sig);if(!Number.isFinite(chain))continue;
- const geo=sig.geo||window.navIllustratedPoint(window.navIllustratedGeometry(v),chain);
- const p=v===via?chain:(geo?pkUnifiedProject(geo,via,edges)?.chainageM:NaN);
- if(!Number.isFinite(p)||p<rangeLo||p>rangeHi)continue;
- const xy=atLane(p,v==='via1'?-1:1,{code:sig.code,via:v});if(xy)signals.push(xy);
-}}
+{
+ const categories=[[via,direction,'main']];
+ if(showSignalsHold)categories.push([otherVia,direction,'other'],[via,reverse,'reverse'],[otherVia,reverse,'reverse']);
+ for(const [v,d,tone] of categories){for(const sig of navDirectionalSignals(v,d)){
+   const chain=navDisplaySignalChain(sig);if(!Number.isFinite(chain))continue;
+   const geo=sig.geo||window.navIllustratedPoint(window.navIllustratedGeometry(v),chain);
+   const p=v===via?chain:(geo?pkUnifiedProject(geo,via,edges)?.chainageM:NaN);
+   if(!Number.isFinite(p)||p<rangeLo||p>rangeHi)continue;
+   const xy=atLane(p,v==='via1'?-1:1,{code:sig.code,via:v,tone});if(xy)signals.push(xy);
+ }}
+}
 const lubrication=[];for(const z of window.lubRanges?.(via)||[]){const path=rangePath(z.lo,z.hi);if(path.length>1)lubrication.push(path);}
 return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},futureUnit,stations:nearbyStations,preventions:nearbyPreventions,lubrication,branches,signals,total,full,level,detail,medium,single,confirmed:ctx.confirmed,estimated:clock.source!=='GPS'||ctx.hold};}
 function draw(state){resize();const ctx=g,w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const dpr=Math.min(2,window.devicePixelRatio||1);ctx.fillStyle='rgba(5,14,20,.03)';ctx.fillRect(0,0,w,h);const pad=18*dpr;const points=state.drawPts.concat([state.current],state.stations,state.preventions,state.branches.flatMap(b=>b.path));const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const roomW=Math.max(1,w-2*pad),roomH=Math.max(1,h-2*pad);let scale,anchorY,anchorX,cx=0,cy=0;
@@ -9727,7 +9730,7 @@ for(const path of state.lubrication){ctx.beginPath();path.forEach((p,i)=>{const 
 // La restricción se pinta sobre su extensión, sin triángulos ni símbolos de inicio.
 for(const pr of state.preventions){ctx.beginPath();pr.path.forEach((p,i)=>{const q=toScreen(p);if(!i)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});ctx.strokeStyle='#ffda50';ctx.lineWidth=4*dpr;ctx.stroke();}
 const abbrev={Limache:'LI','Peñablanca':'PE','Sargento Aldea':'SA','Villa Alemana':'VA','La Concepción':'CO','Las Américas':'AM','El Belloto':'EB','El Sol':'SO',Quilpué:'QU',Valencia:'VL','El Salto':'ES',Chorrillos:'CH',Hospital:'HO','Viña del Mar':'VM',Miramar:'MI',Recreo:'RE',Portales:'PO','Barón':'BA',Francia:'FR',Bellavista:'BE',Puerto:'PU'};
-const occupied=[],fontSize=(state.full?9:state.single?10:state.medium?10.5:11.5)*dpr;
+const occupied=[],fontSize=(state.full?8.2:state.single?9.2:state.medium?9.6:10.6)*dpr;
 ctx.textBaseline='middle';ctx.textAlign='left';ctx.font='750 '+fontSize+'px system-ui';
 // Anclaje fijo: las letras permanecen horizontales, sin cambiar de lado al girar.
 function mapLabel(q,lines,color,side=1,optional=false){
@@ -9745,17 +9748,18 @@ for(const pr of state.preventions){const q=toScreen(pr);mapLabel(q,[String(pr.sp
 for(const st of state.stations){const q=toScreen(st);ctx.fillStyle='#b0c3c6';ctx.beginPath();ctx.arc(q.x,q.y,2.6*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[abbrev[st.name]||st.name],'#ccdcde',-1);}
 
 // Señales: referencias neutras, no muestran aspectos ni autorizaciones.
-for(const sig of state.signals){const q=toScreen(sig);ctx.fillStyle='#97aab0';ctx.beginPath();ctx.arc(q.x,q.y,2.2*dpr,0,Math.PI*2);ctx.fill();mapLabel(q,[sig.code],'#a9b8bb',sig.via==='via1'?-1:1,true);}
+for(const sig of state.signals){const q=toScreen(sig);const side=sig.via==='via1'?-1:1;const tone=sig.tone==='main'?'#a9b8bb':sig.tone==='other'?'#ffd84c':'#ff6c6c';const offset=side*(state.single?18:state.medium?22:26)*dpr;const tx=q.x+offset, ty=q.y+side*2*dpr;ctx.strokeStyle=tone;ctx.lineWidth=1.1*dpr;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(tx-(side>0?4:-4),ty);ctx.stroke();ctx.fillStyle=tone;ctx.beginPath();ctx.arc(q.x,q.y,1.8*dpr,0,Math.PI*2);ctx.fill();mapLabel({x:tx,y:ty},[sig.code],tone,side,true);}
 if(state.confirmed){const c=toScreen(state.current),fu=state.futureUnit;const color=getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color').trim()||'#ff3030';
 ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.atan2(fu.y,fu.x)+Math.PI/2);ctx.scale(dpr,dpr);ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(7,8);ctx.lineTo(0,4);ctx.lineTo(-7,8);ctx.closePath();ctx.lineJoin='round';ctx.lineWidth=2;ctx.strokeStyle='#09171c';ctx.fillStyle=color;ctx.stroke();ctx.fill();ctx.restore();}
 const leftW=w*.40;const gradL=ctx.createLinearGradient(0,0,leftW,0);gradL.addColorStop(0,'rgba(6,18,24,.92)');gradL.addColorStop(.62,'rgba(6,18,24,.48)');gradL.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradL;ctx.fillRect(0,0,leftW,h);const boxW=w*.42,boxH=h*.34;const gradTR=ctx.createLinearGradient(w-boxW,0,w-boxW*0.42,boxH);gradTR.addColorStop(0,'rgba(6,18,24,.88)');gradTR.addColorStop(.75,'rgba(6,18,24,.34)');gradTR.addColorStop(1,'rgba(6,18,24,0)');ctx.fillStyle=gradTR;ctx.fillRect(w-boxW,0,boxW,boxH);}
-function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!trip){deactivate();return false;}activate();const state=currentState(trip);if(!state){g.clearRect(0,0,canvas.width,canvas.height);lastKey='';return true;}const key=[trip.id,orientation,zoomIndex,state.confirmed,navMiniRoute.signature,showOther,showReverse,Math.round((navMiniRoute?.stripClock?.p||0)*2)/2,host.clientWidth,host.clientHeight,getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color')].join('|');if(key!==lastKey){draw(state);lastKey=key;}return true;}
+function tick(trip,now){if(!enabled||!imuLiveEl.classList.contains('show')||!trip){deactivate();return false;}activate();const state=currentState(trip);if(!state){g.clearRect(0,0,canvas.width,canvas.height);lastKey='';return true;}const key=[trip.id,orientation,zoomIndex,state.confirmed,navMiniRoute.signature,showSignalsHold,Math.round((navMiniRoute?.stripClock?.p||0)*2)/2,host.clientWidth,host.clientHeight,getComputedStyle(document.documentElement).getPropertyValue('--nav-laser-color')].join('|');if(key!==lastKey){draw(state);lastKey=key;}return true;}
  toggle.checked=enabled;syncControls();
  toggle.addEventListener('change',()=>{enabled=toggle.checked;if(enabled&&catToggle.checked){catToggle.checked=false;catToggle.dispatchEvent(new Event('change',{bubbles:true}));}save();syncControls();if(!enabled)deactivate();});
  catToggle.addEventListener('change',()=>{if(catToggle.checked&&enabled){enabled=false;save();syncControls();deactivate();}});
- for(const [b,change] of [[otherBtn,()=>{showOther=!showOther;}],[reverseBtn,()=>{showReverse=!showReverse;}]])b.addEventListener('click',()=>{change();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
- btnForward.addEventListener('click',()=>{orientation='forward';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
- btnNorth.addEventListener('click',()=>{orientation='north';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
+ const setSignalHold=on=>{if(showSignalsHold===on)return;showSignalsHold=on;signalHoldBtn.classList.toggle('active',on);lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());};
+ ['pointerdown','mousedown','touchstart'].forEach(ev=>signalHoldBtn.addEventListener(ev,e=>{e.preventDefault();setSignalHold(true);}));
+ ['pointerup','pointerleave','pointercancel','mouseup','touchend','touchcancel'].forEach(ev=>signalHoldBtn.addEventListener(ev,e=>{e.preventDefault();setSignalHold(false);}));
+ btnNorth.addEventListener('click',()=>{orientation=orientation==='north'?'forward':'north';save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnIn.addEventListener('click',()=>{zoomIndex=Math.max(0,zoomIndex-1);save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  btnOut.addEventListener('click',()=>{zoomIndex=Math.min(ZOOMS.length-1,zoomIndex+1);save();syncControls();lastKey='';if(imuOnlyTrip)tick(imuOnlyTrip,Date.now());});
  addEventListener('resize',()=>{lastKey='';if(imuOnlyTrip&&enabled)tick(imuOnlyTrip,Date.now());});
