@@ -9386,44 +9386,55 @@ return {drawPts:mainPath,otherPath,via,current:atLane(current,lane)||{x:0,y:0},f
 function mapStraightYard(yard,state,toScreen,laneGap,dpr){
  if(!yard||!laneGap)return null;
  const tracks=Object.fromEntries(yard.branches.map(b=>[b.name,b]));
- const d5=tracks.D5?.points;if(!d5?.length)return null;
- const start=d5[0].chain,end=d5.at(-1).chain,span=end-start;if(Math.abs(span)<1)return null;
+ const order=['D1','D2','D3','D4','D5'];
+ if(order.some(name=>!tracks[name]?.points?.length))return null;
+ const start=Math.min(...order.flatMap(name=>tracks[name].points.map(p=>p.chain)));
+ const end=Math.max(...order.flatMap(name=>tracks[name].points.map(p=>p.chain)));
+ if(!Number.isFinite(start)||!Number.isFinite(end)||Math.abs(end-start)<1)return null;
  const main=c=>{const p=state.atLane(c,-1);return p?toScreen(p):null;};
  const a=main(start),b=main(end);if(!a||!b)return null;
  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return null;
  const ux=dx/len,uy=dy/len,mid=state.atLane((start+end)/2,-1);if(!mid)return null;
  let nx=-uy,ny=ux;if(nx*mid.nx+ny*mid.ny>0){nx=-nx;ny=-ny;}
- const axis=c=>{const t=(c-start)/span;return {x:a.x+dx*t,y:a.y+dy*t};};
- const step=Math.max(3*dpr,1.35*laneGap);let offset=step;
- // Mantener el patio al sur de V1 incluso cuando la principal se curva.
- for(let i=0;i<=32;i++){const c=start+span*i/32,p=main(c),q=axis(c);if(p)offset=Math.max(offset,(p.x-q.x)*nx+(p.y-q.y)*ny+step);}
- const at=(c,slot)=>{const p=axis(c),o=offset+(slot-1)*step;return {x:p.x+nx*o,y:p.y+ny*o,chain:c,nx:-nx,ny:-ny};};
+ const axis=c=>{const t=(c-start)/(end-start);return {x:a.x+dx*t,y:a.y+dy*t};};
+ const step=Math.max(3*dpr,1.30*laneGap),baseOffset=Math.max(step*1.15,step);
+ const at=(c,slot)=>{const p=axis(c),o=baseOffset+(slot-1)*step;return {x:p.x+nx*o,y:p.y+ny*o,chain:c,nx:-nx,ny:-ny};};
+ const clipSeg=(name,kind,a,b,into)=>{const d=b.chain-a.chain;if(!d)return;const t1=(state.rangeLo-a.chain)/d,t2=(state.rangeHi-a.chain)/d,l=Math.max(0,Math.min(t1,t2)),r=Math.min(1,Math.max(t1,t2));if(r<=l)return;const p=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});into.push({name,kind,screen:[p(l),p(r)]});};
  const all={};
- for(let slot=1;slot<=5;slot++){
-   const name='D'+slot,raw=tracks[name]?.points;if(!raw?.length)continue;
-   const lo=raw[0].chain,hi=raw.at(-1).chain;
-   if(slot===5){all[name]=[at(lo,5),at(hi,5)];continue;}
-   // Solo el extremo de unión tiene una diagonal; su nodo final pertenece a D5.
-   const length=Math.abs(hi-lo),taper=Math.min(length*.30,Math.abs(span)*Math.max(12*dpr,(5-slot)*step*1.5)/len);
-   const elbow=hi-Math.sign(hi-lo)*taper;
-   all[name]=[at(lo,slot),at(elbow,slot),at(hi,5)];
- }
- const on=(name,chain)=>{const path=all[name];if(!path)return null;for(let i=1;i<path.length;i++){
-   const a=path[i-1],b=path[i],d=b.chain-a.chain;if(chain<Math.min(a.chain,b.chain)-1e-5||chain>Math.max(a.chain,b.chain)+1e-5)continue;
-   const t=d?Math.max(0,Math.min(1,(chain-a.chain)/d)):0;return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,chain,nx:-nx,ny:-ny};}return null;};
+ const coordToXY=([lat,lon])=>({x:(lon-NAV_BELLOTO_NETWORK.projection.origin[1])*NAV_BELLOTO_NETWORK.projection.eastMetersPerDegree,y:(NAV_BELLOTO_NETWORK.projection.origin[0]-lat)*NAV_BELLOTO_NETWORK.projection.southMetersPerDegree});
+ const nearestBranchChain=(name,coord)=>{const raw=NAV_BELLOTO_NETWORK.originalCoordinates?.[name],pts=tracks[name]?.points;if(!raw?.length||!pts?.length)return null;const target=coordToXY(coord);let best=0,bestD=Infinity;for(let i=0;i<raw.length;i++){const cur=coordToXY(raw[i]),dx=cur.x-target.x,dy=cur.y-target.y,d=dx*dx+dy*dy;if(d<bestD){bestD=d;best=i;}}return pts[Math.min(best,pts.length-1)]?.chain??null;};
+ const mergeStart=nearestBranchChain('D5',[-33.04448950434828,-71.40259691078504]) ?? tracks.D5.points[Math.floor(tracks.D5.points.length*0.45)]?.chain ?? tracks.D5.points[0].chain;
+ const throatEnd=tracks.D1.points.at(-1).chain;
+ const throatSpan=Math.max(1,throatEnd-mergeStart);
+ const join={D5:mergeStart,D4:mergeStart+throatSpan*0.18,D3:mergeStart+throatSpan*0.42,D2:mergeStart+throatSpan*0.68,D1:throatEnd};
+ // Vías rectas paralelas hasta su punto de unión; desde el término real de D5 hacia la cola se arma la escalera.
+ all.D5=[at(tracks.D5.points[0].chain,5),at(join.D5,5)];
+ all.D4=[at(tracks.D4.points[0].chain,4),at(join.D4,4),at(join.D5,5)];
+ all.D3=[at(tracks.D3.points[0].chain,3),at(join.D3,3),at(join.D4,4)];
+ all.D2=[at(tracks.D2.points[0].chain,2),at(join.D2,2),at(join.D3,3)];
+ all.D1=[at(tracks.D1.points[0].chain,1),at(join.D1,1)];
+ // Enlaces: misma longitud base, continuidad y unión común hacia la escalera.
+ const pathPoint=(name,chain)=>{const pts=all[name];if(!pts)return null;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],d=b.chain-a.chain;if(chain<Math.min(a.chain,b.chain)-1e-6||chain>Math.max(a.chain,b.chain)+1e-6)continue;const t=d?Math.max(0,Math.min(1,(chain-a.chain)/d)):0;return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,chain,nx:-nx,ny:-ny};}return pts.at(-1)||null;};
+ const ladderNode={D5:pathPoint('D5',join.D5),D4:pathPoint('D4',join.D4),D3:pathPoint('D3',join.D3),D2:pathPoint('D2',join.D2),D1:pathPoint('D1',join.D1)};
+ const branches=[];
+ for(const name of order){const path=all[name];if(!path)continue;for(let i=1;i<path.length;i++)clipSeg(name,'siding',path[i-1],path[i],branches);}
+ const linkPairs=[
+   ['D4','D5',join.D4,join.D5],
+   ['D3','D4',join.D3,join.D4],
+   ['D2','D3',join.D2,join.D3],
+   ['D1','D2',join.D1,join.D2]
+ ];
+ for(const [upper,lower,from,to] of linkPairs){const a=pathPoint(upper,from),b=pathPoint(lower,to);if(a&&b)clipSeg(`${upper}-${lower}`,'link',a,b,branches);}
+ const extraLinks=[];
  for(const branch of yard.branches.filter(b=>b.kind!=='siding')){
    const raw=branch.points,l=raw[0],r=raw.at(-1);if(!l||!r)continue;
-   const p=state.atLane(l.chain,l.lane),q=branch.name==='Enlace V1–D1'?on('D1',r.chain):null;
-   const endPoint=q||(()=>{const z=state.atLane(r.chain,r.lane);return z?toScreen(z):null;})();
-   if(p&&endPoint)all[branch.name]=[{...toScreen(p),chain:l.chain},{...endPoint,chain:r.chain}];
+   const src=state.atLane(l.chain,l.lane),srcScreen=src?toScreen(src):null;
+   let dst=null;
+   if(branch.name==='Enlace V1–D1')dst=pathPoint('D1',join.D1*0.85+tracks.D1.points[0].chain*0.15);
+   else if(branch.name==='Enlace V2–V1')dst=state.atLane(r.chain,r.lane)?toScreen(state.atLane(r.chain,r.lane)):null;
+   if(srcScreen&&dst)extraLinks.push({name:branch.name,kind:'link',screen:[{x:srcScreen.x,y:srcScreen.y},{x:dst.x,y:dst.y}]});
  }
- const branches=[];
- for(const [name,path] of Object.entries(all))for(let i=1;i<path.length;i++){
-   const a=path[i-1],b=path[i],d=b.chain-a.chain;if(!d)continue;
-   const t1=(state.rangeLo-a.chain)/d,t2=(state.rangeHi-a.chain)/d,l=Math.max(0,Math.min(t1,t2)),r=Math.min(1,Math.max(t1,t2));if(r<=l)continue;
-   const p=t=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});branches.push({name,kind:tracks[name].kind,screen:[p(l),p(r)]});
- }
- return {branches,on};
+ return {branches:[...branches,...extraLinks],on:pathPoint};
 }
 function draw(state){resize();const ctx=g,w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const dpr=Math.min(2,window.devicePixelRatio||1);ctx.fillStyle='rgba(5,14,20,.03)';ctx.fillRect(0,0,w,h);const pad=18*dpr;const points=state.drawPts.concat([state.current],state.stations,state.preventions,state.branches.flatMap(b=>b.path));const xs=points.map(p=>p.x),ys=points.map(p=>p.y);const roomW=Math.max(1,w-2*pad),roomH=Math.max(1,h-2*pad);let scale,anchorY,anchorX,cx=0,cy=0;
 if(state.full){const margin=26*dpr,top=22*dpr,bottom=56*dpr;const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);cx=(minX+maxX)/2;cy=(minY+maxY)/2;scale=Math.min(Math.max(1,w-2*margin)/Math.max(1,maxX-minX),Math.max(1,h-top-bottom)/Math.max(1,maxY-minY));anchorX=w/2;anchorY=(h+top-bottom)/2;}
