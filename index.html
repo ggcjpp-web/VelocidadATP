@@ -9424,6 +9424,7 @@ function mapLimacheYard(layout,state,toScreen,project,laneGap,scale){
  const parallel=(d,rank)=>{const q=master(d),n=normal(d);return {...q,x:q.x+n.x*pitch*rank,y:q.y+n.y*pitch*rank};};
  const ranges={};
  for(const [name,path] of Object.entries(raw)){ranges[name]=[nearest(base,path[0]).q.d,nearest(base,path.at(-1)).q.d];}
+ const localOn=(name,baseD)=>{const r=ranges[name],t=layout.tracks[name],span=Math.max(1e-9,r[1]-r[0]);return Math.max(0,Math.min(t.total,(baseD-r[0])*t.total/span));};
  function makeParallel(name,rank,start=ranges[name][0],end=ranges[name][1]){
    const t=layout.tracks[name],n=Math.max(2,Math.ceil(Math.abs(end-start)/6));
    all[name]=Array.from({length:n+1},(_,i)=>{const f=i/n;return {...parallel(start+(end-start)*f,rank),d:t.total*f};});
@@ -9443,33 +9444,30 @@ function mapLimacheYard(layout,state,toScreen,project,laneGap,scale){
    const rot=Math.atan2(nb.y-na.y,nb.x-na.x)-Math.atan2(ob.y-oa.y,ob.x-oa.x),c=Math.cos(rot),s=Math.sin(rot);
    for(const name of names)for(const p of all[name]){const x=p.x-old.x,y=p.y-old.y;p.x=n.x+x*c-y*s;p.y=n.y+x*s+y*c;}
  }
- // P1–P4: esquema exterior de la curva, con una peineta explícita.
- // No cambiar los datos V7 ni desplazar el eje de la vía de paso.
- // La posición longitudinal se conserva en lo posible; los nodos se
- // escalonan por espacio gráfico, no son posiciones GPS de los cambios.
+ // P1–P4: peineta exterior ordenada. P1 queda como vía colectora y
+ // conecta directamente con la vía de paso; P2 entra en P1 y P4 entra en P3.
  const pStep=pitch/Math.max(scale,.001),pStart=Math.min(ranges.P1[0],ranges.P2[0]),pEnd=ranges.P3[1];
- const p2Node=ranges.P2[1]-pStep*.15;
- const p1Node=Math.max(p2Node+pStep*1.7,ranges.P1[1]);
- const p4Node=Math.max(p1Node+pStep*.85,ranges.P4[1]);
- const p3Node=Math.max(pEnd,p4Node+2.4*pStep);
+ const p2Node=ranges.P2[1]-pStep*.10;
+ const p3Node=Math.max(pEnd,ranges.P3[1]+1.35*pStep);
+ const p4Node=Math.max(ranges.P4[1],p3Node-pStep*.95);
+ const p1Node=Math.max(ranges.P1[1],p3Node-pStep*1.85);
+ const pMainNode=Math.max(p3Node+pStep*.95,p1Node+pStep*1.05);
  const pTrack=(name,rank,a,b)=>{const n=Math.max(2,Math.ceil((b-a)/4));const path=Array.from({length:n+1},(_,i)=>parallel(a+(b-a)*i/n,rank));parts.push({name,kind:'siding',screen:path});return path;};
  const pLink=(name,a,b)=>parts.push({name,kind:'link',screen:[a,b]});
- const p1End=p1Node-1.15*pStep,p2End=p2Node-.9*pStep,p4End=p4Node-.9*pStep;
- const p3Turn=p4Node+.15*pStep,p3Near=p3Node-.9*pStep;
+ const p1End=pMainNode-.7*pStep,p2End=p2Node-.85*pStep,p4End=p4Node-.8*pStep;
+ const p3End=p3Node-.55*pStep;
  const p1=pTrack('P1',-1,pStart,p1End),p2=pTrack('P2',-2,pStart,p2End);
- const p3=pTrack('P3',-3,Math.min(ranges.P3[0],p1Node-1.5*pStep),p3Turn);
+ const p3=pTrack('P3',-3,Math.min(ranges.P3[0],p1Node-1.35*pStep),p3End);
  const p4=pTrack('P4',-4,ranges.P4[0],p4End);
- // La P3 se aproxima al eje tras las otras uniones; transición continua
- // al estilo de una pista de PCB, sin cruzar las otras vías.
- const p3b=parallel(p3Near,-1);p3.push(p3b);
- // P2 se une a P1; P1 se une a P3; P4 se une a P3; P3 a la vía de paso.
+ const p1Main=parallel(pMainNode,-1);p1.push(p1Main);
+ // Enlaces escalonados: P2→P1, P4→P3, P3→P1 y P1→vía de paso.
  pLink('P2 → P1',p2.at(-1),parallel(p2Node,-1));
- pLink('P1 → P3',p1.at(-1),parallel(p1Node,-3));
  pLink('P4 → P3',p4.at(-1),parallel(p4Node,-3));
- pLink('P3 → Vía de paso',p3b,at(all['Vía de paso'],p3Node));
+ pLink('P3 → P1',p3.at(-1),parallel(p1Node,-1));
+ pLink('P1 → Vía de paso',p1Main,at(all['Vía de paso'],pMainNode));
  // Insertar nodos compartidos exactamente en los segmentos de destino.
  function insertPNode(path,d,rank){const q=parallel(d,rank);let i=path.findIndex(p=>p.d>=d);if(i<0)i=path.length;path.splice(i,0,q);}
- insertPNode(p1,p2Node,-1);insertPNode(p3,p1Node,-3);insertPNode(p3,p4Node,-3);
+ insertPNode(p1,p2Node,-1);insertPNode(p1,p1Node,-1);insertPNode(p3,p4Node,-3);insertPNode(all['Vía de paso'],pMainNode,0);
 
  // Taller corto: mismo radio, separación constante; termina libre.
  makeParallel('T4',3);makeParallel('T5',4);makeParallel('T6',5);
@@ -9477,13 +9475,32 @@ function mapLimacheYard(layout,state,toScreen,project,laneGap,scale){
  // coordenadas originales ni agregarlo a los datos de navegación real.
  const t3JoinD=Math.max(ranges.T1[0]+4,t3start-22);
  const t1LocalD=(t3JoinD-ranges.T1[0])/(ranges.T1[1]-ranges.T1[0])*layout.tracks.T1.total;
+ // Orden explícito de enlaces para Limache: primero V2→Desvío LI, luego
+ // Desvío LI→T1, después T2/T3 y finalmente el abanico escalonado T4–T6.
+ const desvioEntryBase=Math.max(ranges['Desvío LI'][0]+10,Math.min(ranges['Desvío LI'][1]-18,ranges['Desvío LI'][0]+.28*(ranges['Desvío LI'][1]-ranges['Desvío LI'][0])));
+ const t1EntryBase=Math.max(desvioEntryBase+14,Math.min(ranges['T1'][1]-18,ranges['T1'][0]+.18*(ranges['T1'][1]-ranges['T1'][0])));
+ const t4EntryBase=Math.max(ranges['T1'][0]+.42*(ranges['T1'][1]-ranges['T1'][0]),t1EntryBase+10);
+ const t5EntryBase=t4EntryBase+10;
+ const t6EntryBase=t5EntryBase+10;
  // Primero construir todas las vías, después resolver los nodos registrados.
  // Los enlaces son tramos cortos de las propias vías; nunca diagonales a otro grupo.
  const cuts={},rendered={};
  const order=['Vía de paso','Desvío LI','T1','T2','T3','T4','T5','T6'];
  for(const name of order){const path=all[name],t=layout.tracks[name];if(!path||!t)continue;
    cuts[name]={start:0,end:t.total};let startNode=null,endNode=null;
-   const joins=name==='T3'?[{via:'T3',conecta_con:'T1',extremo:'inicio',estimatedD:t1LocalD}]:t.joins;
+   const joins=(name==='Desvío LI')
+     ?[{via:'Desvío LI',conecta_con:'Vía de paso',extremo:'inicio',estimatedD:localOn('Vía de paso',desvioEntryBase)}]
+     :(name==='T1')
+       ?[{via:'T1',conecta_con:'Desvío LI',extremo:'inicio',estimatedD:localOn('Desvío LI',t1EntryBase)}]
+       :(name==='T3')
+         ?[{via:'T3',conecta_con:'T1',extremo:'inicio',estimatedD:t1LocalD}]
+         :(name==='T4')
+           ?[{via:'T4',conecta_con:'T1',extremo:'inicio',estimatedD:localOn('T1',t4EntryBase)}]
+           :(name==='T5')
+             ?[{via:'T5',conecta_con:'T1',extremo:'inicio',estimatedD:localOn('T1',t5EntryBase)}]
+             :(name==='T6')
+               ?[{via:'T6',conecta_con:'T1',extremo:'inicio',estimatedD:localOn('T1',t6EntryBase)}]
+               :t.joins;
    for(const j of joins){const parent=rendered[j.conecta_con],original=raw[j.conecta_con];if(!parent||!original)continue;
      const z=j.estimatedD==null?screen({lat:j.coordenadas[0],lon:j.coordenadas[1]}):null,hit=z?nearest(original,z):null;if(!hit&&j.estimatedD==null)continue;
      let targetD=j.estimatedD??hit.q.d;
