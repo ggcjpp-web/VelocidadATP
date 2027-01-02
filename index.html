@@ -9330,41 +9330,70 @@ function mapLimacheYard(layout,state,toScreen,project,laneGap,scale){
  const pitch=2*laneGap,screen=p=>toScreen(project(p)),anchor=state.atLane(layout.anchorChain,3);
  if(!anchor)return [];
  const p0=screen(layout.start),a0=toScreen(anchor),shift={x:a0.x-p0.x,y:a0.y-p0.y};
- const raw={},all={};
+ const raw={},all={},links=[];
  for(const t of Object.values(layout.tracks))raw[t.name]=t.samples.map(p=>({...screen(p),d:p.d}));
  const mix=(a,b,f)=>({x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f});
+ const chaikin=pts=>{
+   if(!pts||pts.length<3)return pts||[];
+   let out=[pts[0]];
+   for(let i=0;i<pts.length-1;i++){
+     const a=pts[i],b=pts[i+1];
+     out.push({x:a.x*.78+b.x*.22,y:a.y*.78+b.y*.22,d:a.d+(b.d-a.d)*.22});
+     out.push({x:a.x*.22+b.x*.78,y:a.y*.22+b.y*.78,d:a.d+(b.d-a.d)*.78});
+   }
+   out.push(pts[pts.length-1]);
+   return out;
+ };
+ const smooth=pts=>{
+   if(!pts||pts.length<4)return pts||[];
+   // Reducir quiebres sin deformar las rectas del taller.
+   let work=pts;
+   const span=Math.hypot(work.at(-1).x-work[0].x,work.at(-1).y-work[0].y);
+   if(work.length>5&&span>26)work=chaikin(work);
+   work[0]={...work[0]};work[work.length-1]={...work[work.length-1]};
+   return work;
+ };
  function nearest(path,p){let best=null;for(let i=1;i<path.length;i++){
    const a=path[i-1],b=path[i],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1e-8)continue;
    const f=Math.max(0,Math.min(1,((p.x-a.x)*dx+(p.y-a.y)*dy)/(len*len))),q=mix(a,b,f),d=(p.x-q.x)**2+(p.y-q.y)**2;
-   if(!best||d<best.d)best={i,f,d,nx:dy/len,ny:-dx/len};
+   if(!best||d<best.d)best={i,f,d,nx:dy/len,ny:-dx/len,tx:dx/len,ty:dy/len};
  }return best;}
- function translate(name,dx,dy){all[name]=raw[name].map(p=>({...p,x:p.x+dx,y:p.y+dy}));}
+ function tangentAt(path,end){
+   if(!path?.length)return {x:1,y:0};
+   const a=end?path[Math.max(0,path.length-2)]:path[0],b=end?path.at(-1):path[Math.min(1,path.length-1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+   return {x:dx/len,y:dy/len};
+ }
+ function translate(name,dx,dy){all[name]=smooth(raw[name].map(p=>({...p,x:p.x+dx,y:p.y+dy})));}
+ function addLink(source,target,parentHit){
+   const tx=tangentAt(parentHit.path,false),sx=tangentAt(source.path,source.end),
+         mag=Math.max(10,Math.min(24,Math.hypot(target.x-source.x,target.y-source.y)*.34));
+   const p0=source,p3=target,p1={x:p0.x+sx.x*mag,y:p0.y+sx.y*mag},p2={x:p3.x-tx.x*mag,y:p3.y-tx.y*mag};
+   const curve=[];for(let i=0;i<=10;i++){const t=i/10,u=1-t;
+     curve.push({x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y});
+   }
+   links.push({name:'link',kind:'link',screen:curve});
+ }
  translate('Vía de paso',shift.x,shift.y);
- // Un desplazamiento rígido por vía: no convertir rectas del taller en arcos.
- // Los rangos se refieren al orden lateral del plano V7; no son PK ni nuevas rutas.
+ // Distribución didáctica: separaciones uniformes y vías rígidas; las uniones
+ // se dibujan aparte como enlaces, tal como en cochera.
  function place(name,parent,rank,fraction){const r=raw[name],ref=raw[parent],placed=all[parent];if(!r?.length||!placed?.length)return;
    const t=layout.tracks[name],p=r.reduce((a,b)=>Math.abs(b.d-t.total*fraction)<Math.abs(a.d-t.total*fraction)?b:a),n=nearest(ref,p);
    if(!n){translate(name,shift.x,shift.y);return;}
    const q=mix(placed[n.i-1],placed[n.i],n.f),dx=q.x+n.nx*pitch*rank-p.x,dy=q.y+n.ny*pitch*rank-p.y;
    translate(name,dx,dy);
-   // Los extremos declarados conservan el nodo de la vía madre. Solo se adapta
-   // la transición de entrada/salida; el resto de la vía permanece rígido.
-   for(const j of t.joins){const base=raw[j.conecta_con],targetPath=all[j.conecta_con];if(!base||!targetPath)continue;
+   const joinList=t.joins?.length?t.joins:([{conecta_con:parent,extremo:'inicio',coordenadas:[t.samples[0].lat,t.samples[0].lon],estado:'inferida'}]);
+   for(const j of joinList){const base=raw[j.conecta_con]||raw[parent],targetPath=all[j.conecta_con]||all[parent];if(!base||!targetPath)continue;
      const z=screen({lat:j.coordenadas[0],lon:j.coordenadas[1]}),hit=nearest(base,z);if(!hit)continue;
-     const target=mix(targetPath[hit.i-1],targetPath[hit.i],hit.f),end=j.extremo==='fin',path=all[name],e=end?path.at(-1):path[0],ox=target.x-e.x,oy=target.y-e.y;
-     const span=Math.min(t.total*.44,Math.max(24,Math.hypot(ox,oy)/Math.max(scale,.001)*1.7));
-     for(const v of path){const u=Math.max(0,Math.min(1,1-(end?t.total-v.d:v.d)/Math.max(span,1)));const weight=u*u*(3-2*u);v.x+=ox*weight;v.y+=oy*weight;}
-     Object.assign(e,target);
+     const target=mix(targetPath[hit.i-1],targetPath[hit.i],hit.f),end=j.extremo==='fin',path=all[name],e=end?path.at(-1):path[0];
+     addLink({...e,path,end},{...target}, {path:targetPath,hit});
    }
  }
- // Mantener separados los grupos de aparcamiento y taller, sin reutilizar
- // un eje curvo común. T3 no recibe ninguna unión artificial.
- place('Desvío LI','Vía de paso',1,.5);
- place('P3','Vía de paso',-3,.25);place('P4','Vía de paso',-4,.25);
- place('P1','Vía de paso',-1,.20);place('P2','Vía de paso',-2,.20);
- place('T1','Vía de paso',2,.50);place('T2','T1',1,.78);place('T3','T1',2,.78);
- place('T4','T1',1,.78);place('T5','T1',2,.78);place('T6','T1',3,.78);
- return Object.entries(all).filter(([,screen])=>screen.length>1).map(([name,screen])=>({name,kind:'siding',screen}));
+ place('Desvío LI','Vía de paso',1,.52);
+ place('P1','Vía de paso',-1,.24);place('P2','Vía de paso',-2,.24);
+ place('P3','Vía de paso',-3,.28);place('P4','P3',-1,.82);
+ place('T1','Vía de paso',2,.56);place('T2','T1',1,.78);place('T3','T1',2,.78);
+ place('T4','T1',3,.78);place('T5','T1',4,.78);place('T6','T1',5,.78);
+ return [...Object.entries(all).filter(([,screen])=>screen.length>1).map(([name,screen])=>({name,kind:'siding',screen})),...links];
 }
 function currentState(trip){const ctx=navMiniRoute?.context,clock=navMiniRoute?.stripClock;if(!trip||!ctx||ctx.id!==String(trip.id||trip.serviceNumber||'')||!Number.isFinite(clock?.p))return null;const via=ctx.via||trip.via||directionToVia(trip.direction),sign=ctx.sign||1;const edges=window.navIllustratedGeometry(via);if(!edges?.length)return null;const current=Math.max(edges[0].startChainageM,Math.min(edges.at(-1).endChainageM,clock.p)),full=ZOOMS[zoomIndex]===Infinity;const total=full?edges.at(-1).endChainageM-edges[0].startChainageM:ZOOMS[zoomIndex],behind=total*1.5,ahead=total*1.5;const allStations=STATIONS_PUERTO_LIMACHE.map(n=>({name:n,chain:stationRailChainageM(n,via)})).filter(s=>Number.isFinite(s.chain));const routeLo=allStations.length?Math.min(...allStations.map(s=>s.chain)):current-total;const routeHi=allStations.length?Math.max(...allStations.map(s=>s.chain)):current+total;let from=full?(sign>0?routeLo:routeHi):current-sign*behind,to=full?(sign>0?routeHi:routeLo):current+sign*ahead;const lo=edges[0].startChainageM,hi=edges.at(-1).endChainageM;if(full){from=sign>0?lo:hi;to=sign>0?hi:lo;}from=Math.max(lo,Math.min(hi,from));to=Math.max(lo,Math.min(hi,to));if(sign>0&&to<from)[from,to]=[to,from];if(sign<0&&from<to)[from,to]=[to,from];const level=ZOOMS[zoomIndex],detail=level<=1000,medium=level===2000,single=!detail&&!medium;
 const smooth=mapSmoothGeometry(via,edges,level),point=smooth.point;
